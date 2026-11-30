@@ -1277,6 +1277,111 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
 .gmlead{font:400 1.02rem/1.5 var(--serif);color:var(--ink-2);margin:14px 0 0}
 @media (max-width:640px){.gm .gmhero{flex-direction:column;align-items:flex-start}.gmart{width:160px}.gmtabs{grid-template-columns:1fr}.gmtabs a small{display:none}}
 
+/* ===== Praxis, 3D und Umschaltknöpfe ===== */
+:root{--tl-e:#2C7A52;--tl-s:#B7791F;--tl-g:#AB2B69}
+/* 3D-Ansicht */
+.t3{position:relative;line-height:0;border-radius:inherit;background:radial-gradient(120% 90% at 50% 0%,#EAF4FA 0%,#D3E6F1 55%,#C2DAE8 100%);overflow:hidden;touch-action:none}
+:root[data-theme="dark"] .t3,.dark .t3{background:radial-gradient(120% 90% at 50% 0%,#1C3346 0%,#132636 60%,#0E1D2B 100%)}
+.t3cv{display:block;width:100%;cursor:grab}
+.t3.drag .t3cv{cursor:grabbing}
+.t3hint{position:absolute;left:14px;bottom:12px;display:inline-flex;align-items:center;gap:6px;line-height:1;padding:7px 11px 7px 9px;border-radius:999px;background:rgba(15,30,46,.78);color:#E9F1F5;font:600 .76rem var(--ui);pointer-events:none;transition:opacity .5s}
+.t3hint svg{width:15px;height:15px}
+.t3hint.gone{opacity:0}
+/* Umschaltknöpfe */
+.qcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0 14px}
+.qcards.five{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.qc{position:relative;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:5px;align-items:center;text-align:left;padding:14px 16px 14px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:border-color .2s,transform .2s,box-shadow .2s;font:inherit}
+.qc:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.qc.on{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 12%,transparent),var(--shadow)}
+.qi{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--panel-2);color:var(--ink-2)}
+.qi svg{width:22px;height:22px}
+.qi .qv{font:600 1.35rem/1 var(--serif);font-style:italic}
+.qc.on .qi{background:var(--ink);color:var(--panel)}
+.qi.tl-e{color:var(--tl-e);background:color-mix(in srgb,var(--tl-e) 12%,var(--panel))}.qi.tl-s{color:var(--tl-s);background:color-mix(in srgb,var(--tl-s) 13%,var(--panel))}.qi.tl-g{color:var(--tl-g);background:color-mix(in srgb,var(--tl-g) 11%,var(--panel))}
+.qc.on .qi.tl-e{background:var(--tl-e);color:#fff}.qc.on .qi.tl-s{background:var(--tl-s);color:#fff}.qc.on .qi.tl-g{background:var(--tl-g);color:#fff}
+.qt{font:650 .98rem/1.3 var(--ui);letter-spacing:-.005em;hyphens:manual;-webkit-hyphens:manual}
+.five .qc{grid-template-columns:36px 1fr;padding:12px;column-gap:10px}.five .qi{width:36px;height:36px}.five .qt{font-size:.92rem}
+.qs{justify-self:start;font:600 .72rem/1 var(--ui);color:var(--ink-3);letter-spacing:.02em}
+.qs.tl-e,.qs.tl-s,.qs.tl-g{padding:4px 8px;border-radius:999px}
+.qs.tl-e{color:var(--tl-e);background:color-mix(in srgb,var(--tl-e) 10%,transparent)}.qs.tl-s{color:var(--tl-s);background:color-mix(in srgb,var(--tl-s) 11%,transparent)}.qs.tl-g{color:var(--tl-g);background:color-mix(in srgb,var(--tl-g) 9%,transparent)}
+.qok{position:absolute;right:10px;top:10px;width:18px;height:18px;color:var(--rise);opacity:0;transform:scale(.6);transition:.3s}
+.qok svg{width:100%;height:100%}
+.qc.seen:not(.on) .qok,.qc.done .qok{opacity:1;transform:none}
+.qc.seen:not(.on):not(.done) .qok{opacity:.35}
+/* Rechenweg */
+.qbox:empty{display:none}
+.calc{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:8px 22px 16px;box-shadow:var(--shadow);margin:4px 0 18px}
+.cl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line-2);animation:clIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .28s)}
+.cl:first-child{border-top:0}
+.ce{font:400 clamp(1.08rem,1.9vw,1.35rem)/1.45 var(--serif);color:var(--ink)}
+.cw{font:500 .86rem/1.45 var(--ui);color:var(--ink-3)}
+.cans{margin-top:8px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--rise) 9%,var(--panel));font:400 1.02rem/1.5 var(--serif);color:var(--ink-2);animation:clIn .5s both;animation-delay:calc(var(--i) * .28s + .1s)}
+.cans b{color:var(--ink);font-family:var(--ui);font-weight:650}
+@keyframes clIn{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:640px){.cl{grid-template-columns:1fr}.calc{padding:6px 16px 14px}}
+.mks .popin{animation:popIn .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
+.mks .drawin{animation:fadeIn .5s both}
+@keyframes popIn{from{transform:scale(0)}}
+@keyframes fadeIn{from{opacity:0}}
+/* Werkzeugkasten */
+.kit{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:8px}
+.kit>small{font:600 .72rem var(--ui);letter-spacing:.05em;color:var(--ink-3)}
+.kr{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--panel-2);opacity:.45;transition:opacity .4s,background .4s}
+.kr.on{opacity:1}
+.kr .ki{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.kr .ki svg{width:18px;height:18px}
+.kr span:not(.ki){font:500 .8rem/1.3 var(--ui);color:var(--ink-3)}
+.kr b{font:650 .95rem/1.2 var(--ui)}
+.kr.tl-e .ki{background:var(--tl-e)}.kr.tl-s .ki{background:var(--tl-s)}.kr.tl-g .ki{background:var(--tl-g)}
+.kr.on.tl-e{background:color-mix(in srgb,var(--tl-e) 9%,var(--panel))}.kr.on.tl-s{background:color-mix(in srgb,var(--tl-s) 10%,var(--panel))}.kr.on.tl-g{background:color-mix(in srgb,var(--tl-g) 8%,var(--panel))}
+.kr.on.tl-e b{color:var(--tl-e)}.kr.on.tl-s b{color:var(--tl-s)}.kr.on.tl-g b{color:var(--tl-g)}
+/* Zuordnen */
+.tsort{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 20px 10px;box-shadow:var(--shadow);margin:8px 0 18px;animation:clIn .5s both}
+.tsort h4{font:650 1.05rem var(--ui);margin:0 0 8px}
+.tsr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2)}
+.tsr .tq{font:400 1.02rem/1.4 var(--serif);color:var(--ink)}
+.tsr.ok .tq{color:var(--ink-3)}
+.tsb{display:flex;gap:6px;flex-wrap:wrap}
+.tsbtn{height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font:600 .82rem var(--ui);color:var(--ink-2);cursor:pointer;transition:.2s}
+.tsbtn:hover{border-color:var(--ink-3)}
+.tsr.ok .tsbtn:not(.ok){opacity:.3;pointer-events:none}
+.tsbtn.ok.tl-e{background:var(--tl-e);border-color:var(--tl-e);color:#fff}.tsbtn.ok.tl-s{background:var(--tl-s);border-color:var(--tl-s);color:#fff}.tsbtn.ok.tl-g{background:var(--tl-g);border-color:var(--tl-g);color:#fff}
+.tsbtn.no{animation:shake .4s;border-color:var(--fall);color:var(--fall)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (max-width:640px){.tsr{grid-template-columns:1fr}}
+/* Galerie im Einstieg */
+.pxstage{padding:0;overflow:hidden}
+.pxgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);min-height:360px}
+.pxl{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line-2)}
+.pxview{flex:1;display:grid;align-content:center;min-height:300px}
+.pxview>.t3{border-radius:0}
+.pxsvg{padding:12px 14px}
+.pxsvg svg{width:100%;height:auto;display:block}
+.pxtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 18px;border-top:1px solid var(--line-2)}
+.pxtools:empty{display:none}
+.pxtools .slider{flex:1 1 260px}
+.pxinfo{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.pxinfo>small{font:600 .72rem var(--ui);letter-spacing:.05em;color:var(--gold)}
+.pxinfo h4{font:650 clamp(1.3rem,2.3vw,1.7rem)/1.1 var(--ui);letter-spacing:-.02em;margin:0}
+.pxinfo p{margin:0;font:400 1.05rem/1.55 var(--serif);color:var(--ink-2)}
+.pxq{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--panel-2)}
+.pxq small{display:block;font:600 .7rem var(--ui);color:var(--ink-3);letter-spacing:.04em;margin-bottom:4px}
+.pxq b{font:600 1rem/1.4 var(--ui)}
+.pxlink{font:600 .88rem var(--ui);color:var(--dx);text-decoration:none}
+.pxlink:hover{text-decoration:underline}
+@media (max-width:860px){.pxgrid{grid-template-columns:1fr}.pxl{border-right:0;border-bottom:1px solid var(--line-2)}}
+/* Schleuder mit Umschaltern */
+.slinfo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin:0 0 14px}
+.sltask{padding:14px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.sltask b{font:650 1.05rem var(--ui)}
+.sltask p{margin:6px 0 0;font:400 1rem/1.5 var(--serif);color:var(--ink-2)}
+.slrule{padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--gold) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));font:400 1rem/1.5 var(--serif);color:var(--ink-2)}
+@media (max-width:760px){.slinfo{grid-template-columns:1fr}}
+.qlead{font:600 1rem var(--ui);margin:22px 0 -6px;color:var(--ink-2)}
+.qnote{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qnote b{font:650 .98rem var(--ui)}.qnote p{margin:6px 0 0;font:400 1rem/1.5 var(--serif);color:var(--ink-2)}
+.side .calc{margin:0;padding:6px 16px 14px}.side .calc .cl{grid-template-columns:1fr}
+
 </style>
 </head>
 <body>
@@ -2874,7 +2979,7 @@ station({
             [`${M('f')}(${xx}) = 3${xx}² − ${xx}`, true], [`${M('g')}(${xx}) = 2${xx} + 5`, false], [`${M('h')}(${xx}) = ${xx} · (${xx} − 4)`, true], [`${M('k')}(${xx}) = 5 − ${xx}²`, true], [`${M('m')}(${xx}) = (${xx} + 1)² − ${xx}²`, false], [`${M('n')}(${xx}) = ${xx}³ + ${xx}²`, false]],
             3, `${xx} · (${xx} − 4) = ${xx}² − 4${xx} ist quadratisch. 5 − ${xx}² auch, hier ist ${M('a')} = −1, ${M('b')} = 0 und ${M('c')} = 5. Die Falle ist (${xx} + 1)² − ${xx}²: Ausmultipliziert bleibt nur 2${xx} + 1 übrig, das ${xx}² hebt sich weg. ${xx}³ + ${xx}² hat den Grad 3.`, () => s.done()));
       },
-      ext: [ext('trivia', 'Warum heißt sie „quadratisch“?', { html: '<p>Das lateinische <i>quadratus</i> heißt viereckig, quadratisch. x² ist die Fläche eines Quadrats mit der Seitenlänge x. Bevor man mit Buchstaben rechnete, hat man solche Aufgaben tatsächlich als Aufgaben über Quadrate und Rechtecke formuliert. Wie das aussah, zeigt Station 13.</p>' }),
+      ext: [ext('trivia', 'Warum heißt sie „quadratisch“?', { html: '<p>Das lateinische <i>quadratus</i> heißt viereckig, quadratisch. x² ist die Fläche eines Quadrats mit der Seitenlänge x. Bevor man mit Buchstaben rechnete, hat man solche Aufgaben tatsächlich als Aufgaben über Quadrate und Rechtecke formuliert. Wie das aussah, zeigt Station 10.</p>' }),
         ext('geschichte', 'Woher das Wort „Parabel“ kommt', { when: 'um 200 v. Chr.', html: '<p>Der griechische Mathematiker Apollonios von Perge schrieb ein großes Werk über Kegelschnitte. Schneidet man einen Kegel mit einer Ebene, die genau so schräg liegt wie seine Seitenlinie, entsteht eine Parabel. Das griechische <i>parabolé</i> heißt „Danebenlegen“, „Vergleich“.</p><p>Dasselbe Wort steckt in der Parabel im Deutschunterricht, einer Erzählung, die etwas mit etwas anderem vergleicht.</p>' })]
     }
   ]
@@ -3200,7 +3305,7 @@ station({
 
 /* ================= 7 · Die Schleuder ================= */
 station({
-  id: 'schleuder', part: 3, short: 'Die Schleuder', title: 'Die Schleuder: Dosenwerfen mit Parabeln',
+  id: 'schleuder', part: 2, short: 'Die Schleuder', title: 'Die Schleuder: Dosenwerfen mit Parabeln',
   hook: { q: 'Wer eine Dose treffen will, muss eine quadratische Funktion einstellen. Weiß er das?', t: 'Jeder Schuss mit der Schleuder fliegt auf einer Parabel. Mit jedem Zug am Gummiband stellt man, ohne es zu merken, die drei Zahlen a, b und c ein. In dieser Station wird sichtbar, welche davon man mit der Höhe, welche mit dem Winkel und welche mit der Kraft verändert. Am Ende dürfen alle selbst schießen.' },
   regie: ['Am Beamer vorführen: ziehen, kurz halten, die Vorschau samt Gleichung besprechen, dann loslassen.', 'Die Tabelle unter dem Spiel sammelt die letzten Schüsse. Gut zum Vergleichen: Was ändert sich, was bleibt gleich?', 'Das freie Spiel am Ende eignet sich für die iPads.'],
   steps: [
@@ -3210,30 +3315,29 @@ station({
       build(el, s) { el.append(sling(s, { level: 0, onWin: () => s.done('<b>Alle drei getroffen.</b> Schau dir die Gleichung deines Treffers an.') }).el); }
     },
     {
-      t: 'Was a, b und c bedeuten', kind: 'entdecke', why: 'Jetzt sind alle Hilfslinien eingeschaltet. Am gelben Griff links schiebst du die Schleuder hinauf und hinunter. Vergleiche nach jedem Schuss die drei Zahlen der Gleichung mit dem Bild.',
-      task: 'Gib drei Schüsse ab: einen flachen, einen steilen und einen von weiter oben.',
-      build(el, s) { let n = 0; el.append(sling(s, { blocks: [], movable: true, h0: 1, show: { axes: true, full: true, vertex: true, zero: true, tangent: true, c: true }, onShot: () => { if (++n >= 3) s.done('<b>Drei Schüsse.</b> Vergleiche a, b und c in der Tabelle.'); } }).el,
-        merke(rule('c: die Abwurfhöhe', 'Bei x = 0, genau an der Schleuder, ist f(0) = c. Steht die Schleuder höher, wird c größer.', 'gold'), rule('b: die Richtung beim Abschuss', 'b ist die Steigung der orangen Linie. b = 1 heißt 45°, b = 0 waagrecht. Steiler ziehen macht b größer.', 'dx'), rule('a: wie kräftig geschossen wird', 'a ist bei jedem Wurf negativ. Je schneller der Knödel nach vorne fliegt, desto näher liegt a bei null und desto weiter wird die Parabel.'))); }
-    },
-    {
-      t: 'c ist die Abwurfhöhe', kind: 'entdecke', why: 'Die Schleuder steht jetzt auf einem Gerüst. Am gelben Griff links kannst du sie hinauf- und hinunterschieben. Schieß zweimal aus verschiedenen Höhen und vergleiche die letzte Zahl der Gleichung.',
-      task: 'Gib Schüsse aus zwei verschiedenen Höhen ab.',
-      build(el, s) { const cs = new Set(); el.append(sling(s, { blocks: [], movable: true, h0: 3, show: { axes: true, full: true, vertex: false, zero: false, tangent: false, c: true }, onShot: sh => { cs.add(sh.c); if (cs.size >= 2) s.done('<b>Zwei Höhen, zwei Werte für c.</b> c ist genau die Höhe, aus der geschossen wird.'); } }).el); }
-    },
-    {
-      t: 'b ist die Richtung beim Abschuss', kind: 'entdecke', why: 'Die orange Linie zeigt die Richtung, in die der Knödel die Schleuder verlässt. Ihre Steigung ist genau b. Ein Schuss unter 45° steigt am Anfang um einen Meter pro Meter: b = 1.',
-      task: 'Schieß so, dass b zwischen 0,9 und 1,1 liegt.',
-      build(el, s) { el.append(sling(s, { blocks: [], show: { axes: true, full: true, vertex: false, zero: false, tangent: true, c: false }, onShot: sh => { if (Math.abs(sh.b - 1) <= .1) s.done(`<b>b = ${fmt(sh.b, 2)}.</b> Das ist ein Abschuss unter etwa 45°.`); } }).el); }
-    },
-    {
-      t: 'a sagt, wie kräftig geschossen wurde', kind: 'entdecke', why: 'Ein kräftiger Schuss ergibt eine weite, flache Parabel, ein schwacher eine enge. Das sieht man an a: Je schneller der Knödel waagrecht fliegt, desto näher liegt a bei null.',
-      task: 'Gib einen Schuss mit |a| unter 0,02 und einen mit |a| über 0,1 ab.',
-      build(el, s) { let w = false, n = false; el.append(sling(s, { blocks: [], show: { axes: true, full: true, vertex: true, zero: true, tangent: false, c: false }, onShot: sh => { if (Math.abs(sh.a) < .02) w = true; if (Math.abs(sh.a) > .1) n = true; if (w && n) s.done('<b>Weit und eng.</b> Vergleiche die beiden a in der Tabelle.'); } }).el); }
-    },
-    {
-      t: 'Der höchste Punkt', kind: 'probiere', why: 'Der Ballon schwebt in rund zehn Metern Höhe. Am besten trifft man ihn, wenn der Scheitel der Parabel genau dort liegt. Die Vorschau zeigt den Scheitel S, bevor du loslässt.',
-      task: 'Triff den Ballon.',
-      build(el, s) { el.append(sling(s, { level: 4, show: { axes: true, full: true, vertex: true, zero: false, tangent: false, c: false }, onWin: () => s.done('<b>Plopp.</b> Der Scheitel lag beim Ballon.') }).el); },
+      t: 'Was die Zahlen im Schuss bedeuten', kind: 'entdecke', why: 'Jeder Knopf stellt eine andere Frage an denselben Schuss. Die Schleuder bleibt gleich, nur die Hilfslinien und der Auftrag wechseln. Vergleiche nach jedem Schuss die Gleichung mit dem Bild.',
+      task: 'Erledige drei der vier Aufträge.',
+      build(el, s) {
+        const done = new Set(), view = h('div', { class: 'slview' }), info = h('div', { class: 'slinfo' }), cache = {};
+        const ok = k => { if (done.has(k)) return; done.add(k); toast(`<b>Auftrag erledigt.</b> ${done.size} von 4.`); cards.el.querySelectorAll('.qc').forEach((b, i) => b.classList.toggle('done', done.has(KEYS[i]))); if (done.size >= 3) s.done('<b>Drei Aufträge.</b> c ist die Abwurfhöhe, b die Richtung, a die Wucht, und der Scheitel ist der höchste Punkt.'); };
+        const MODES = {
+          c: { t: `${M('c')}: die Abwurfhöhe`, task: 'Schieb die Schleuder am gelben Griff links hinauf oder hinunter und schieß aus zwei verschiedenen Höhen.', rule: `Bei ${xx} = 0, genau an der Schleuder, ist ${M('f')}(0) = ${M('c')}. Steht die Schleuder höher, wird ${M('c')} größer.`,
+            make() { const cs = new Set(); return sling(s, { blocks: [], movable: true, h0: 3, show: { axes: true, full: true, vertex: false, zero: false, tangent: false, c: true }, onShot: sh => { cs.add(Math.round(sh.c * 10)); if (cs.size >= 2) ok('c'); } }); } },
+          b: { t: `${M('b')}: die Richtung beim Abschuss`, task: `Die orange Linie zeigt, in welche Richtung der Knödel die Schleuder verlässt. Ihre Steigung ist ${M('b')}. Schieß unter etwa 45°, also mit ${M('b')} zwischen 0,9 und 1,1.`, rule: `${M('b')} = 1 heißt 45°, ${M('b')} = 0 waagrecht. Steiler ziehen macht ${M('b')} größer.`,
+            make() { return sling(s, { blocks: [], show: { axes: true, full: true, vertex: false, zero: false, tangent: true, c: false }, onShot: sh => { if (Math.abs(sh.b - 1) <= .1) ok('b'); } }); } },
+          a: { t: `${M('a')}: die Wucht des Schusses`, task: `Gib einen kräftigen Schuss mit |${M('a')}| unter 0,02 und einen schwachen mit |${M('a')}| über 0,1 ab.`, rule: `${M('a')} ist bei jedem Wurf negativ. Je schneller der Knödel nach vorne fliegt, desto näher liegt ${M('a')} bei null und desto weiter wird die Parabel.`,
+            make() { let w = false, n = false; return sling(s, { blocks: [], show: { axes: true, full: true, vertex: true, zero: true, tangent: false, c: false }, onShot: sh => { if (Math.abs(sh.a) < .02) w = true; if (Math.abs(sh.a) > .1) n = true; if (w && n) ok('a'); } }); } },
+          s: { t: 'S: der höchste Punkt', task: 'Der Ballon schwebt in rund zehn Metern Höhe. Leg den Scheitel S, den die Vorschau zeigt, genau zum Ballon.', rule: 'Der Scheitel ist der höchste Punkt der Bahn. Links davon steigt der Knödel, rechts davon fällt er.',
+            make() { return sling(s, { level: 4, show: { axes: true, full: true, vertex: true, zero: false, tangent: false, c: false }, onWin: () => ok('s') }); } }
+        }, KEYS = ['c', 'b', 'a', 's'];
+        const cards = qcards([
+          { k: 'c', t: 'Aus welcher Höhe?', s: `Parameter ${M('c')}`, ic: '<b class="qv">c</b>' }, { k: 'b', t: 'In welche Richtung?', s: `Parameter ${M('b')}`, ic: '<b class="qv">b</b>' },
+          { k: 'a', t: 'Wie kräftig?', s: `Parameter ${M('a')}`, ic: '<b class="qv">a</b>' }, { k: 's', t: 'Wie hoch höchstens?', s: 'Scheitel S', ic: '<b class="qv">S</b>' }], k => {
+          const m = MODES[k]; if (!cache[k]) cache[k] = m.make(); view.innerHTML = ''; view.append(cache[k].el);
+          info.innerHTML = ''; info.append(h('div', { class: 'sltask' }, h('b', { html: m.t }), h('p', { html: m.task })), h('div', { class: 'slrule', html: m.rule }));
+        });
+        el.append(cards.el, info, view); cards.pick('c');
+      },
       ext: [ext('trivia', 'Was die Flugzeit bestimmt', { html: '<p>Wie lange der Knödel in der Luft ist, hängt nur davon ab, wie schnell er am Anfang <b>nach oben</b> fliegt. Wie schnell er nach vorne fliegt, ändert daran nichts. Ein waagrecht abgefeuerter und ein gleichzeitig fallen gelassener Knödel landen aus derselben Höhe gleichzeitig. Das hat schon Galilei erkannt.</p>' })]
     },
     {
@@ -3243,12 +3347,6 @@ station({
         el.append(fwPlay(s, { ids: ['v1', 'v3', 'v4'], need: 2, doneMsg: '<b>Zwei Level geschafft.</b> Im Spielmodus wartet das Duell.' }).el,
           h('a', { class: 'gamecta fwcta sm', href: '#spiel' }, h('span', { class: 'fwcta-art', html: FW_CTA_ART }), h('div', {}, h('small', {}, 'Spielmodus'), h('b', {}, 'Duell zu zweit und vier Welten'), h('span', {}, 'Zwei Teams, eine Mauer, drei Dosen pro Seite. Wer trifft zuerst?')), h('span', { class: 'btn primary' }, 'Zum Spielmodus')));
       }
-    },
-    {
-      t: 'Freies Spiel: sechs Level', kind: 'spiel', why: 'Sechs Level, jedes mit einer anderen Aufgabe für die Parabel. Nach jedem Schuss steht die Gleichung deiner Bahn da. Mit „Hilfslinien“ erscheinen Achsen, Scheitel und Nullstelle.',
-      task: 'Schaffe drei Level.',
-      build(el, s) { const won = new Set(); el.append(sling(s, { mode: 'play', level: 0, live: false, history: false, onWin: i => { won.add(i); if (won.size >= 3) s.done('<b>Drei Level geschafft.</b>'); } }).el,
-        prose('Tipp für die Mauer: Eine hohe, enge Parabel (großes b, |a| groß) kommt steil von oben. Für das Tor braucht man das Gegenteil: eine flache, weite Bahn mit kleinem b und |a| nahe bei null.')); }
     }
   ]
 });
@@ -3261,43 +3359,31 @@ station({
   regie: ['Den Schlagball werfen lassen, bevor gerechnet wird. Was ist im Modell 2,43, was 48,06?', 'Schritt 3 ist eine Originalaufgabe im Maturaformat (2 aus 5).'],
   steps: [
     {
-      t: 'Der Schlagball', kind: 'entdecke', why: 'Eine Klasse hat einen Weitwurf vermessen. Die Höhe des Balls über dem Boden beschreibt die Funktion h(x) = −0,01x² + 0,43x + 2,43, beides in Metern. Wirf den Ball und fahr dann mit dem Punkt direkt auf der Bahn entlang.',
-      task: 'Zieh den Punkt an die Stelle, an der der Ball am höchsten ist.',
+      t: 'Vier Fragen an einen Wurf', kind: 'entdecke', why: `Eine Klasse hat einen Weitwurf vermessen. Die Höhe des Balls über dem Boden beschreibt h(${xx}) = −0,01${xx}² + 0,43${xx} + 2,43, beides in Metern. Wirf zuerst den Ball. Dann stellt jeder Knopf eine andere Frage an diese eine Bahn.`,
+      task: 'Beantworte alle vier Fragen.',
       build(el, s) {
-        const pl = qplot({ x0: -2, x1: 55, y0: -.5, y1: 9.5, H: 380, pl: 50, ax: { xt: 5, yt: 1, xl: 'Weite in m', yl: 'Höhe in m', xc: ' ', yc: ' ', xf: v => fmt(v, 0), yf: v => fmt(v, 0) } });
+        const pl = qplot({ x0: -2, x1: 55, y0: -.5, y1: 9.5, H: 400, pl: 50, ax: { xt: 5, yt: 1, xl: 'Weite in m', yl: 'Höhe in m', xc: ' ', yc: ' ', xf: v => fmt(v, 0), yf: v => fmt(v, 0) } });
         pl.path('curve', { stroke: 'var(--right)', 'stroke-width': 3.5 }).f(WF, 0, WX);
-        pl.dot('top', { fill: 'var(--dy)', r: 6 }).at(0, 2.43); pl.dot('top', { fill: 'var(--dy)', r: 6 }).at(WX, 0);
         const scene = throwScene(pl, WF, WX, { h0: 2.43, landLabel: fmt(WX, 2) + ' m' }); let thrown = false; s.shown.push(() => { if (!thrown) { thrown = true; setTimeout(scene.go, 650); } });
-        const vl = pl.line('over', { stroke: 'var(--ink-3)', 'stroke-width': 1.6, 'stroke-dasharray': '5 5' }), cur = grip(pl, 'var(--ink)');
-        const rd = lcd([{ cap: 'Schieber' }, { k: 'x', l: 'Weite x', c: 'c1' }, { k: 'h', l: 'Höhe h(x)', c: 'c3 big' }]), say = h('div', { class: 'say' });
-        let x = 10, best = 0;
-        const upd = () => { const y = WF(x); vl.to(x, 0, x, y); cur.at(x, y); rd.set('x', fmt(x, 1) + ' m'); rd.set('h', fmt(y, 2) + ' m'); best = Math.max(best, y);
-          say.innerHTML = Math.abs(x - 21.5) < .26 ? '<b>Der höchste Punkt: 7,05 m bei 21,5 m Weite.</b><small>Links davon steigt der Ball, rechts davon fällt er. Das ist der Scheitel der Parabel.</small>' : x < 21.5 ? 'Hier steigt der Ball noch.<small>Schieb weiter nach rechts.</small>' : 'Hier fällt der Ball schon wieder.<small>Schieb ein Stück zurück.</small>';
-          if (Math.abs(x - 21.5) < .26) s.done(); };
-        const sl = slider('x', 0, 48, .5, x, v => { x = v; upd(); }, v => fmt(v, 1) + ' m'); handles(pl, [{ at: () => [x, WF(x)], move: (px) => { x = snap(px, .5, 0, 48); sl.set(x); upd(); } }]);
-        const throwB = () => scene.go();
-        el.append(h('div', { class: 'cols' }, stage(pl.svg, toolbar(btn(ICON.play + 'Werfen', throwB, 'primary'), sl)), h('div', { class: 'side' }, rd)), h('div', { class: 'block' }, say)); upd();
+        const mk = marks(pl), box = h('div', { class: 'qbox' });
+        const Q = {
+          h0: { tool: 'ein', t: 'Aus welcher Höhe wird geworfen?', draw() { mk.pt(0, 2.43, '#2C7A52', 'h(0) = 2,43', -16, 'start'); },
+            rows: [[`h(0) = −0,01 · 0² + 0,43 · 0 + 2,43 = 2,43`, `Der Abwurf ist bei ${xx} = 0. Die Stelle ist gegeben, also einsetzen.`]], a: `<b>2,43 m.</b> Das ist genau ${M('c')}, die Höhe der Hand beim Loslassen.` },
+          top: { tool: 'sch', t: 'Wie hoch fliegt der Ball höchstens?', draw() { mk.v(21.5, 7.05, '#B7791F'); mk.pt(21.5, 7.05, '#B7791F', 'S(21,5 | 7,05)', -16); },
+            rows: [[`${xx}<sub>S</sub> = −${fr('0,43', '2 · (−0,01)')} = 21,5`, 'Der höchste Wert ist gesucht: der Scheitel.'], ['h(21,5) = −0,01 · 21,5² + 0,43 · 21,5 + 2,43 ≈ 7,05', 'Die Höhe dort durch Einsetzen.']], a: '<b>Etwa 7,05 m hoch, nach 21,5 m Weite.</b> Links davon steigt der Ball, rechts davon fällt er.' },
+          far: { tool: 'gl', t: 'Wie weit fliegt der Ball?', draw() { mk.hl(0, '#AB2B69'); mk.pt(WX, 0, '#AB2B69', '48,06', -16); },
+            rows: [[`−0,01${xx}² + 0,43${xx} + 2,43 = 0`, 'Am Boden ist die Höhe 0. Gesucht ist die Stelle.'], [`${xx}² − 43${xx} − 243 = 0`, 'Mal (−100)'], [`${xx} = 21,5 ± ${SQ('462,25 + 243')} = 21,5 ± ${SQ('705,25')}`, 'Kleine Lösungsformel'], [`${xx}<sub>1</sub> ≈ 48,06, ${xx}<sub>2</sub> ≈ −5,06`, '']], a: '<b>48,06 m weit.</b> Die zweite Lösung −5,06 liegt hinter dem Werfer. Dort war der Ball nie, also streicht man sie.' },
+          five: { tool: 'gl', t: 'Wo ist der Ball genau 5 m hoch?', draw() { mk.hl(5, '#AB2B69'); mk.pt(7.17, 5, '#AB2B69', '7,17', -16); mk.pt(35.83, 5, '#AB2B69', '35,83', -16); },
+            rows: [[`−0,01${xx}² + 0,43${xx} + 2,43 = 5`, 'Die Höhe 5 ist gegeben, gesucht ist die Stelle.'], [`${xx}² − 43${xx} + 257 = 0`, 'Alles auf eine Seite, mal (−100)'], [`${xx} = 21,5 ± ${SQ('462,25 − 257')} = 21,5 ± ${SQ('205,25')}`, 'Kleine Lösungsformel'], [`${xx}<sub>1</sub> ≈ 7,17, ${xx}<sub>2</sub> ≈ 35,83`, '']], a: '<b>Nach 7,17 m und nach 35,83 m.</b> Beide Lösungen passen: einmal im Steigen, einmal im Fallen.' }
+        };
+        const cards = qcards(Object.entries(Q).map(([k, q]) => ({ k, t: q.t, tool: q.tool })), (k, seen) => { mk.clear(); Q[k].draw(); box.innerHTML = ''; box.append(calc(Q[k].rows, Q[k].a)); if (seen.size === 4) s.done('<b>Vier Fragen, eine Bahn.</b> Abwurf durch Einsetzen, Gipfel über den Scheitel, Weite und 5-m-Stellen über Gleichungen.'); });
+        el.append(cards.el, stage(pl.svg, toolbar(btn(ICON.play + 'Werfen', () => { scene.reset(); scene.go(); }, 'primary'), h('span', { class: 'ghint' }, 'Erst werfen, dann fragen.'))), box);
       },
       ext: [ext('trivia', 'Parabelflug: 22 Sekunden schwerelos', { link: 'dlrArt', html: '<p>Für Versuche in Schwerelosigkeit muss man nicht ins All. Ein umgebautes Verkehrsflugzeug, der Airbus A310 ZERO-G, steigt steil nach oben, nimmt dann die Triebwerke fast ganz zurück und fliegt eine Wurfparabel. Für etwa 22 Sekunden fällt alles an Bord gemeinsam mit dem Flugzeug, und Menschen und Geräte schweben.</p><p>An einem Flugtag fliegt das Flugzeug 31 solche Parabeln. Das Deutsche Zentrum für Luft- und Raumfahrt und die Europäische Weltraumorganisation nutzen es für Experimente.</p>', look: 'Die Flugbahn: steiler Anstieg, Parabel, Abfangen.' }),
-        ext('video', 'Parabelflug im Video', { link: 'dlrVid', html: '<p>Die Deutsche Raumfahrtagentur im DLR zeigt, wie eine Parabelflugkampagne abläuft und was Forscherinnen und Forscher in den Sekunden der Schwerelosigkeit untersuchen.</p>' })]
+        ext('video', 'Parabelflug im Video', { link: 'dlrVid', html: '<p>Die Deutsche Raumfahrtagentur im DLR zeigt, wie eine Parabelflugkampagne abläuft und was Forscherinnen und Forscher in den Sekunden der Schwerelosigkeit untersuchen.</p>' }), ext('geschichte', 'Nicht jeder Bogen ist eine Parabel', { link: 'jungius', html: '<p>Galilei vermutete, dass auch eine durchhängende Kette eine Parabel bildet. Der Hamburger Mathematiker Joachim Jungius zeigte, dass das nicht stimmt. Die Kurve der hängenden Kette heißt heute Kettenlinie. Sie sieht einer Parabel sehr ähnlich, ist aber unten etwas flacher und außen steiler.</p><p>Bei einer Hängebrücke dagegen, deren Seile eine gleichmäßig verteilte Fahrbahn tragen, kommt die Form einer Parabel sehr nahe.</p>', look: 'Der Unterschied zwischen weißer und rosa Kurve in der Vorschau.' })]
     },
     {
-      t: 'Was die Zahlen bedeuten', kind: 'denke', why: 'Im Modell steckt mehr als nur eine Kurve. Jede besondere Zahl hat eine Bedeutung im Sport.',
-      task: 'Ordne jede Zahl ihrer Bedeutung zu.',
-      build(el, s) {
-        const pl = qplot({ x0: -2, x1: 55, y0: -.5, y1: 9.5, H: 330, pl: 50, ax: { xt: 5, yt: 1, xl: 'Weite in m', yl: 'Höhe in m', xc: ' ', yc: ' ', xf: v => fmt(v, 0), yf: v => fmt(v, 0) } });
-        pl.path('curve', { stroke: 'var(--right)', 'stroke-width': 3.5 }).f(WF, 0, WX);
-        const tags = [tag(pl, 0, 2.43, 'Abwurf in 2,43 m', 'var(--dx)', -18), tag(pl, 21.5, 7.05, 'Gipfel 7,05 m', 'var(--gold)'), tag(pl, WX, 0, 'Weite 48,06 m', 'var(--dy)', -20)];
-        const scene = throwScene(pl, WF, WX, { h0: 2.43 }); let thrown = false; s.shown.push(() => { if (!thrown) { thrown = true; setTimeout(scene.go, 650); } });
-        requestAnimationFrame(() => { if (s.goal && s.goal.classList.contains('ok')) tags.forEach(t => t.show()); });
-        el.append(stage(pl.svg, toolbar(btn(ICON.play + 'Werfen', () => scene.go(), 'primary'), h('span', { class: 'ghint' }, 'Nach dem Zuordnen erscheinen die Bedeutungen im Bild.'))));
-        el.append(pair('Links antippen, dann rechts das Passende.', [['2,43 (das konstante Glied)', 'c'], ['−0,01 (das Vorzeichen vor x²)', 'a'], ['die Nullstelle 48,06', 'n'], ['der Scheitel (21,5 | 7,05)', 's']], [['Der Ball fliegt 48,06 m weit.', 'n'], ['Der Ball wird in 2,43 m Höhe losgelassen.', 'c'], ['Der Ball steigt höchstens auf 7,05 m.', 's'], ['Die Bahn ist nach unten offen, der Ball kehrt um.', 'a']], () => { s.done(); tags.forEach((t, k) => setTimeout(t.show, k * 250)); }),
-          prose('Die zweite Nullstelle der Funktion liegt bei etwa −5,06. Im Sachzusammenhang bedeutet sie nichts: Der Ball war nie hinter dem Werfer. Solche Lösungen streicht man am Ende einer Aufgabe ausdrücklich.'));
-      },
-      ext: [ext('geschichte', 'Nicht jeder Bogen ist eine Parabel', { link: 'jungius', html: '<p>Galilei vermutete, dass auch eine durchhängende Kette eine Parabel bildet. Der Hamburger Mathematiker Joachim Jungius zeigte, dass das nicht stimmt. Die Kurve der hängenden Kette heißt heute Kettenlinie. Sie sieht einer Parabel sehr ähnlich, ist aber unten etwas flacher und außen steiler.</p><p>Bei einer Hängebrücke dagegen, deren Seile eine gleichmäßig verteilte Fahrbahn tragen, kommt die Form einer Parabel sehr nahe.</p>', look: 'Der Unterschied zwischen weißer und rosa Kurve in der Vorschau.' })]
-    },
-    {
-      t: 'Der Vorzeichenfehler', kind: 'matura', why: 'Eine andere Klasse hat dieselbe Aufgabe modelliert und sich vertan. Ein einziges Vorzeichen genügt, damit der Ball nie landet.',
+      oi: 2, t: 'Der Vorzeichenfehler', kind: 'matura', why: 'Eine andere Klasse hat dieselbe Aufgabe modelliert und sich vertan. Ein einziges Vorzeichen genügt, damit der Ball nie landet.',
       task: 'Kreuze die beiden zutreffenden Aussagen an.',
       build(el, s) {
         el.append(prose(`Eine Gruppe hat für den Schlagball die Funktion ${M('f')}(${xx}) = 0,01${xx}² + 0,43${xx} + 2,43 aufgestellt. Dabei ist mit Sicherheit ein Vorzeichenfehler passiert.`),
@@ -3358,15 +3444,24 @@ station({
         ext('warum', 'Warum der Bremsweg quadratisch wächst', { html: '<p>Ein fahrendes Auto hat Bewegungsenergie, und die wächst mit dem Quadrat der Geschwindigkeit. Doppelt so schnell heißt vierfache Energie. Die Bremsen können pro Meter nur eine bestimmte Menge Energie in Wärme umwandeln. Für die vierfache Energie brauchen sie deshalb ungefähr den vierfachen Weg.</p><p>Der Reaktionsweg dagegen wächst nur linear: In der Schrecksekunde fährt das Auto bei doppelter Geschwindigkeit eben doppelt so weit.</p>' })]
     },
     {
-      t: 'Wie schnell war das Auto?', kind: 'rechne', why: 'Nach einem Unfall misst die Polizei einen Anhalteweg von 40 m. Wie schnell war das Auto unterwegs? Jetzt ist die Geschwindigkeit gesucht, nicht der Weg.',
-      task: 'Finde die Geschwindigkeit durch Probieren.',
+      t: 'Wie schnell war das Auto?', kind: 'rechne', why: 'Nach einem Unfall misst die Polizei einen Anhalteweg von 40 m. Jetzt ist die Geschwindigkeit gesucht, nicht der Weg. Gegeben ist also ein Wert der Funktion, gesucht die Stelle: ein Fall für eine Gleichung. Drei Wege führen zur Antwort.',
+      task: 'Wie schnell war das Auto?',
       build(el, s) {
-        let v = 30; const rd = lcd([{ cap: 'Probieren' }, { k: 'v', l: 'Geschwindigkeit', c: 'c1' }, { k: 'a', l: 'Anhalteweg 0,3v + 0,01v²', c: 'big' }]);
-        const upd = () => { rd.set('v', fmt(v, 0) + ' km/h'); rd.set('a', fmt(AW(v), 1) + ' m'); };
-        el.append(h('div', { class: 'cols half' }, h('div', { class: 'side' }, rd, slider('v', 0, 120, 1, v, x => { v = x; upd(); }, x => fmt(x, 0) + ' km/h')),
-          prose(`Gesucht ist das ${M('v')}, für das 0,3${M('v')} + 0,01${M('v')}² = 40 gilt. Das ist eine <b>quadratische Gleichung</b>. Durch Probieren kommt man hier ans Ziel, weil die Lösung eine glatte Zahl ist. In Station 17 rechnen wir dieselbe Aufgabe mit der Lösungsformel, ganz ohne Probieren.`)),
-          numq('Wie schnell war das Auto?', [{ l: 'v =', a: 50, tol: .5, u: 'km/h' }], 'Bei 50 km/h ist der Reaktionsweg 15 m und der Bremsweg 25 m, zusammen 40 m.', () => s.done()));
-        upd();
+        let v = 30; const pl = qplot({ x0: 0, x1: 100, y0: 0, y1: 70, H: 360, pl: 54, ax: { xt: 10, yt: 10, xl: 'v in km/h', yl: 'Anhalteweg in m', xc: ' ', yc: ' ', xf: q => fmt(q, 0), yf: q => fmt(q, 0) } });
+        pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 3.5 }).f(AW, 0, 100); const mk = marks(pl), G = grip(pl, 'var(--dy)'), vl = pl.line('over', { stroke: 'var(--ink-3)', 'stroke-width': 1.6, 'stroke-dasharray': '4 5' });
+        const panel = h('div', { class: 'side' }), rd = lcd([{ cap: 'Probieren' }, { k: 'v', l: 'Geschwindigkeit', c: 'c1' }, { k: 'a', l: 'Anhalteweg 0,3v + 0,01v²', c: 'big' }]);
+        const sl = slider('v', 0, 100, 1, v, q => { v = q; upd(); }, q => fmt(q, 0) + ' km/h'); let mode = 'try';
+        const upd = () => { rd.set('v', fmt(v, 0) + ' km/h'); rd.set('a', fmt(AW(v), 1) + ' m'); G.at(v, AW(v)); vl.to(v, 0, v, AW(v)); [G, vl].forEach(e => e.style.display = mode === 'try' ? '' : 'none'); };
+        handles(pl, [{ at: () => [v, AW(v)], move: (x) => { if (mode !== 'try') return; v = snap(x, 1, 0, 100); sl.set(v); upd(); } }]);
+        const W = {
+          try: { t: 'Probieren', s: 'mit dem Regler', ic: QIC.try, show() { panel.append(rd, sl, h('p', { class: 'pnote' }, 'Schieb, bis der Anhalteweg genau 40 m ist. Das klappt hier, weil die Lösung eine glatte Zahl ist.')); } },
+          graph: { t: 'Am Graphen ablesen', s: 'Schnitt mit einer Geraden', ic: QIC.gl, show() { mk.hl(40, '#AB2B69'); mk.v(50, 40, '#AB2B69'); mk.pt(50, 40, '#AB2B69', 'v = 50', -16); panel.append(h('div', { class: 'qnote' }, h('b', {}, 'Die Gerade „Anhalteweg = 40“'), h('p', {}, 'Sie schneidet die Kurve bei v = 50. Ablesen geht schnell, ist aber nur so genau wie die Zeichnung.'))); } },
+          formel: { t: 'Mit der Lösungsformel', s: 'genau, ohne Probieren', ic: QIC.for, show() { mk.hl(40, '#AB2B69'); mk.pt(50, 40, '#AB2B69', 'v = 50', -16); panel.append(calc([[`0,01${M('v')}² + 0,3${M('v')} = 40`, 'Anhalteweg gleich 40'], [`${M('v')}² + 30${M('v')} − 4000 = 0`, 'Mal 100, alles auf eine Seite'], [`${M('v')} = −15 ± ${SQ('225 + 4000')} = −15 ± 65`, 'Kleine Lösungsformel'], [`${M('v')}<sub>1</sub> = 50, ${M('v')}<sub>2</sub> = −80`, '']], 'Eine Geschwindigkeit von −80 km/h ergibt hier keinen Sinn. Das Auto fuhr 50 km/h.')); } }
+        };
+        const cards = qcards(Object.entries(W).map(([k, w]) => ({ k, t: w.t, s: w.s, ic: w.ic })), k => { mode = k; mk.clear(); panel.innerHTML = ''; W[k].show(); upd(); });
+        el.append(cards.el, h('div', { class: 'cols' }, stage(pl.svg), panel),
+          numq('Wie schnell war das Auto?', [{ l: 'v =', a: 50, tol: .5, u: 'km/h' }], 'Bei 50 km/h ist der Reaktionsweg 15 m und der Bremsweg 25 m, zusammen 40 m.', () => s.done('<b>50 km/h.</b> Probieren, Ablesen und Rechnen führen zum selben Ergebnis. Nur die Formel klappt auch bei krummen Zahlen.')));
+        cards.pick('try');
       }
     }
   ]
@@ -3375,32 +3470,39 @@ station({
 /* ================= 9 · Gehege und Preis ================= */
 station({
   id: 'max', part: 3, short: 'Das Beste finden', title: 'Das größte Gehege und der beste Preis',
-  hook: { q: 'Mit 20 Metern Zaun ein möglichst großes Rechteck abstecken: Welche Form gewinnt?', t: 'Lang und schmal, kurz und breit oder irgendwas dazwischen? Die Fläche hängt quadratisch von der Seitenlänge ab, und ihr Graph ist eine nach unten offene Parabel. Der Scheitel ist die Antwort. Mit demselben Gedanken findet ein Schulbuffet seinen besten Preis.' },
+  hook: { q: 'Mit 40 Metern Zaun ein möglichst großes Rechteck abstecken: Welche Form gewinnt?', t: 'Lang und schmal, kurz und breit oder irgendwas dazwischen? Die Fläche hängt quadratisch von der Seitenlänge ab, und ihr Graph ist eine nach unten offene Parabel. Der Scheitel ist die Antwort. Mit demselben Gedanken findet ein Schulbuffet seinen besten Preis.' },
   regie: ['Mit echtem Seil oder Schnur vorführen: 2 m Schnur, verschiedene Rechtecke legen.'],
   steps: [
     {
-      t: 'Das Gehege', kind: 'probiere', why: 'Zieh am Punkt auf dem Graphen oder am Regler. Der Zaun ist immer 20 m lang: Zwei Seiten sind x lang, die anderen zwei 10 − x.',
-      task: 'Finde das Rechteck mit der größten Fläche.',
+      t: 'Das Gehege', kind: 'probiere', why: 'Mit 40 m Zaun soll ein rechteckiges Gehege entstehen. Ist eine Seite x Meter lang, ist die andere 20 − x Meter lang, denn zwei Seiten zusammen sind der halbe Umfang. Schieb am Regler und dreh das Modell. Pro Schaf rechnet man mit 8 m².',
+      task: 'Finde mit dem Regler das Rechteck mit der größten Fläche.',
       build(el, s) {
-        let x = 2; const W = 420, H = 344, rs = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'plot' }), k = 26;
-        const rect = S('rect', { fill: 'rgba(91,214,162,.25)', stroke: 'var(--rise)', 'stroke-width': 4, rx: 2 }, rs), tw = S('text', { 'text-anchor': 'middle', class: 'lb' }, rs), th = S('text', { 'text-anchor': 'start', class: 'lb' }, rs), ta = S('text', { 'text-anchor': 'middle', class: 'lb', style: 'font-size:22px;fill:var(--rise)' }, rs);
-        const pl = qplot({ x0: -.5, x1: 11.5, y0: -2, y1: 30, W: 520, H: 400, ax: { xt: 1, yt: 5, xl: 'x in m', yl: 'A in m²', xc: ' ', yc: ' ' } });
-        pl.path('curve', { stroke: 'var(--rise)', 'stroke-width': 3.5 }).f(t => t * (10 - t), 0, 10); const dt = pl.dot('top', { fill: 'var(--ink)', r: 9 });
-        const say = h('div', { class: 'say' });
-        const upd = () => { const y = 10 - x, A = x * y, w = x * k, hh = y * k, ox = (W - w) / 2, oy = 44 + (H - 76 - hh) / 2; setA(rect, { x: ox, y: oy, width: Math.max(1, w), height: Math.max(1, hh) }); setA(tw, { x: W / 2, y: oy + hh + 22 }); tw.textContent = fmt(x, 2) + ' m'; setA(th, { x: ox + w + 8, y: oy + hh / 2 + 5 }); th.textContent = fmt(y, 2) + ' m'; setA(ta, { x: W / 2, y: 28 }); ta.textContent = 'A = ' + fmt(A, 2) + ' m²'; dt.at(x, A); sl.set(x);
-          say.innerHTML = Math.abs(x - 5) < 1e-9 ? '<b>Das Quadrat mit 5 m Seitenlänge: 25 m².</b><small>Jedes andere Rechteck mit 20 m Umfang ist kleiner. Auf dem Graphen ist das der Scheitel.</small>' : `Fläche ${fmt(A, 2)} m².<small>Geht es noch größer?</small>`; if (Math.abs(x - 5) < 1e-9) s.done(); };
-        const sl = slider('x', 0, 10, .25, x, v => { x = v; upd(); }, v => fmt(v, 2) + ' m');
-        pl.drag(p => { x = clamp(Math.round(p.x * 4) / 4, 0, 10); upd(); });
-        el.append(h('div', { class: 'cols half' }, stage(rs, toolbar(sl)), stage(pl.svg)), h('div', { class: 'block' }, say)); upd();
+        let x = 4; const A = t => t * (20 - t), g = fence3d(s, { x, ratio: .66 });
+        const pl = qplot({ x0: -.5, x1: 20.5, y0: -6, y1: 112, H: 400, pl: 50, ax: { xt: 2, yt: 20, xl: 'x in m', yl: 'A in m²', xc: ' ', yc: ' ', xf: q => fmt(q, 0), yf: q => fmt(q, 0) } });
+        pl.path('curve', { stroke: 'var(--rise)', 'stroke-width': 3.5 }).f(A, 0, 20); const dt = grip(pl, 'var(--ink)'), mk = marks(pl), say = h('div', { class: 'say' }), box = h('div', { class: 'qbox' });
+        const upd = user => { g.set('x', x); dt.at(x, A(x)); sl.set(x);
+          say.innerHTML = Math.abs(x - 10) < 1e-9 ? '<b>Das Quadrat mit 10 m Seitenlänge: 100 m², Platz für 12 Schafe.</b><small>Jedes andere Rechteck mit 40 m Zaun ist kleiner. Auf dem Graphen ist das der Scheitel.</small>' : `${fmt(x, 1)} m mal ${fmt(20 - x, 1)} m ergibt ${fmt(A(x), 1)} m², Platz für ${Math.floor(A(x) / 8 + 1e-9)} Schafe.<small>Geht es noch größer?</small>`;
+          if (user && Math.abs(x - 10) < 1e-9) s.done(); };
+        const sl = slider('x', 0, 20, .5, x, q => { x = q; upd(true); }, q => fmt(q, 1) + ' m');
+        handles(pl, [{ at: () => [x, A(x)], move: px => { x = snap(px, .5, 0, 20); upd(true); } }]);
+        const go = to => { const from = x; tween(.7, u => { x = from + (to - from) * ease(u); g.set('x', x); dt.at(x, A(x)); }, () => { x = to; upd(false); }); };
+        const Q = {
+          ein: { tool: 'ein', t: 'Wie groß ist die Fläche bei x = 6?', to: 6, draw() { mk.v(6, 84, '#2C7A52'); mk.pt(6, 84, '#2C7A52', 'A(6) = 84', -16); }, rows: [[`${M('A')}(6) = 6 · (20 − 6) = 6 · 14 = 84`, 'Die Seite ist gegeben: einsetzen.']], a: '<b>84 m²</b>, Platz für 10 Schafe.' },
+          sch: { tool: 'sch', t: 'Wann ist die Fläche am größten?', to: 10, draw() { mk.v(10, 100, '#B7791F'); mk.pt(10, 100, '#B7791F', 'S(10 | 100)', -16); }, rows: [[`${M('A')}(${xx}) = ${xx} · (20 − ${xx}) = −${xx}² + 20${xx}`, `Ausmultipliziert: ${M('a')} = −1, ${M('b')} = 20`], [`${xx}<sub>S</sub> = −${fr('20', '2 · (−1)')} = 10`, 'Der größte Wert ist der Scheitel.'], [`${M('A')}(10) = 10 · 10 = 100`, '']], a: '<b>Das Quadrat 10 m mal 10 m mit 100 m².</b>' },
+          gl: { tool: 'gl', t: 'Wann sind es genau 96 m²?', to: 8, draw() { mk.hl(96, '#AB2B69'); mk.pt(8, 96, '#AB2B69', '8', -16); mk.pt(12, 96, '#AB2B69', '12', -16); }, rows: [[`${xx} · (20 − ${xx}) = 96`, 'Die Fläche ist gegeben, die Seite gesucht.'], [`${xx}² − 20${xx} + 96 = 0`, 'Ausmultiplizieren, alles auf eine Seite'], [`${xx} = 10 ± ${SQ('100 − 96')} = 10 ± 2`, 'Kleine Lösungsformel'], [`${xx}<sub>1</sub> = 12, ${xx}<sub>2</sub> = 8`, '']], a: '<b>8 m mal 12 m.</b> Beide Lösungen beschreiben dasselbe Gehege, einmal längs und einmal quer.' }
+        };
+        const cards = qcards(Object.entries(Q).map(([k, q]) => ({ k, t: q.t, tool: q.tool })), k => { mk.clear(); Q[k].draw(); box.innerHTML = ''; box.append(calc(Q[k].rows, Q[k].a)); go(Q[k].to); });
+        el.append(h('div', { class: 'cols half' }, stage(g.el, toolbar(sl)), stage(pl.svg)), h('div', { class: 'block' }, say),
+          h('p', { class: 'qlead' }, 'Drei Fragen an dasselbe Gehege:'), cards.el, box); upd(false);
       },
       ext: [ext('geschichte', 'Königin Dido und die Ochsenhaut', { when: 'Sage, um 800 v. Chr.', html: '<p>Der Sage nach durfte die Königin Dido an der Küste Nordafrikas so viel Land nehmen, wie eine Ochsenhaut umspannt. Sie schnitt die Haut in dünne Streifen, knüpfte daraus ein langes Band und legte es als Bogen an die Küste. So entstand der Grund für die Stadt Karthago, erzählt unter anderem der römische Dichter Vergil.</p><p>Die Aufgabe, mit einer festen Länge die größte Fläche einzuschließen, heißt seither das Problem der Dido.</p>' }),
         ext('tueftler', 'Ist das Quadrat wirklich das Beste?', { html: '<p>Unter allen <b>Rechtecken</b> mit 20 m Umfang hat das Quadrat die größte Fläche: 25 m². Erlaubt man aber jede Form, gewinnt der Kreis. Ein Kreis mit 20 m Umfang hat den Radius 20 : (2π) ≈ 3,18 m und die Fläche π · 3,18² ≈ 31,8 m². Das zu beweisen ist allerdings deutlich schwieriger.</p>' })]
     },
     {
-      t: 'Der Scheitel ist das Maximum', kind: 'verstehe', why: 'Was du gefunden hast, lässt sich ohne Probieren ausrechnen. Die Fläche ist eine quadratische Funktion, und ihr Scheitel liefert die Antwort.',
+      t: 'Der Scheitel ist das Maximum', kind: 'verstehe', why: 'Beim Gehege war die größte Fläche der Scheitel der Parabel. Das gilt bei jeder Optimierungsaufgabe, in der eine quadratische Funktion steckt.',
       task: 'Rechne das Gehege an der Hauswand.',
       build(el, s) {
-        el.append(stepper([[`${M('A')}(${xx}) = ${xx} · (10 − ${xx})`, 'Fläche = Länge mal Breite'], [`${M('A')}(${xx}) = −${xx}² + 10${xx}`, 'Ausmultipliziert: a = −1, b = 10, c = 0'], ['a &lt; 0: nach unten offen, der Scheitel ist der höchste Punkt', ''], [`${xx}<sub>S</sub> = −${fr('10', '2 · (−1)')} = 5`, 'Symmetrieachse'], [`${M('A')}(5) = 5 · 5 = 25`, 'größte Fläche: 25 m²']]),
+        el.append(
           merke(rule('Größter oder kleinster Wert', `Bei einer nach unten offenen Parabel (${M('a')} &lt; 0) ist der Scheitel der <b>größte</b> Funktionswert, bei einer nach oben offenen der <b>kleinste</b>. Er liegt bei ${xx} = −${fr(M('b'), '2' + M('a'))}.`, 'gold')),
           prose('Jetzt ein Gehege an einer Hauswand: Die Wand ersetzt eine Seite. Die 20 m Zaun reichen für zwei Seiten der Länge x und eine Seite der Länge 20 − 2x.'),
           numq(`${M('A')}(${xx}) = ${xx} · (20 − 2${xx}) = −2${xx}² + 20${xx}. Für welches ${xx} ist die Fläche am größten, und wie groß ist sie?`, [{ l: `${xx} =`, a: 5, u: 'm' }, { l: 'A =', a: 50, u: 'm²' }], `${xx}<sub>S</sub> = −20 : (2 · (−2)) = 5. Die Seite parallel zur Wand ist 20 − 10 = 10 m lang, die Fläche 5 · 10 = 50 m². Die Wand verdoppelt also die Fläche.`, () => s.done()));
@@ -3584,6 +3686,17 @@ station({
           numq('Welche zweite Lösung hat x² + 10x = 39?', [{ l: `${xx} =`, a: -13 }], `${xx} + 5 = −8, also ${xx} = −13. Probe: (−13)² + 10 · (−13) = 169 − 130 = 39.`, () => s.done()),
           prose('Negative Zahlen als Lösungen haben Mathematiker lange abgelehnt: Was sollte eine Seitenlänge von −13 bedeuten? In der reinen Gleichung ist −13 aber genauso richtig wie 3. Ob eine Lösung im Sachzusammenhang passt, entscheidet man erst am Schluss.'));
       }
+    },
+    {
+      t: 'Die Tontafel aus Babylon', kind: 'rechne', why: 'Schon vor fast 4000 Jahren wurden solche Aufgaben gestellt. Auf der Tontafel BM 13901 steht sinngemäß: „Ich habe die Seite meines Quadrats von der Fläche abgezogen: 870.“ (Im Original steht 14,30 im Sechzigersystem.) Wie lang ist die Seite?',
+      task: 'Arbeite alle drei Stufen durch.',
+      build(el, s) {
+        el.append(textTask({
+          a: { q: 'Welche Gleichung beschreibt die Angabe?', o: [[`${xx}² − ${xx} = 870`, true], [`${xx} − ${xx}² = 870`, false], [`4${xx} − ${xx} = 870`, false]], w: 'Die Fläche ist x², davon wird die Seite x abgezogen. 4x wäre der Umfang.' },
+          b: { q: 'Löse die Gleichung.', it: { l: `${xx}² − ${xx} − 870 = 0`, r: [-29, 30], w: 'p = −1, q = −870: x = 0,5 ± √(0,25 + 870) = 0,5 ± 29,5.' } },
+          c: { q: 'Wie lang ist die Seite des Quadrats?', o: [['30', true], ['−29', false], ['30 oder −29', false]], w: 'Eine Seitenlänge ist positiv. Die Babylonier kamen ebenfalls auf 30, die negative Lösung hätten sie gar nicht hingeschrieben.' }
+        }, s));
+      }
     }
   ]
 });
@@ -3741,12 +3854,12 @@ station({
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
         el.append(st, h('div', { class: 'exc' }, h('p', { class: 'q' }, 'Löse in ℝ:'), eq, h('div', { class: 'ansrow', style: 'margin-top:12px' }, h('span', {}, 'L ='), inp, btn('Prüfen', check, 'primary'), btn('Neue Gleichung', make)), fb, hint)); make();
       },
-      ext: [ext('video', 'Drei Herleitungen der Formel', { link: 'pqDrei', html: '<p>Für alle, die mehr wollen: drei verschiedene Wege zur selben Formel, darunter die quadratische Ergänzung aus Station 13.</p>' })]
+      ext: [ext('video', 'Drei Herleitungen der Formel', { link: 'pqDrei', html: '<p>Für alle, die mehr wollen: drei verschiedene Wege zur selben Formel, darunter die quadratische Ergänzung aus Station 10.</p>' })]
     }
   ]
 });
 
-/* ================= 16 · Textaufgaben ================= */
+
 function textTask(o, s) {
   return chain([
     nx => mc(o.a.q, o.a.o, 1, o.a.w, nx),
@@ -3754,74 +3867,6 @@ function textTask(o, s) {
     nx => mc(o.c.q, o.c.o, 1, o.c.w, nx)
   ], () => s.done());
 }
-station({
-  id: 'texte', part: 5, short: 'Textaufgaben', title: 'Vom Satz zur Gleichung',
-  hook: { q: 'Was ist schwieriger: die Gleichung lösen oder sie aufstellen?', t: 'Fast immer das Aufstellen. Diese Station übt jedes Mal denselben Weg in drei Stufen: die Angabe in eine Gleichung übersetzen, die Gleichung lösen, und zum Schluss die wichtigste Frage stellen: Passt das Ergebnis überhaupt zur Angabe?' },
-  regie: ['Bei jeder Aufgabe zuerst nur die Angabe zeigen und die Gleichung gemeinsam suchen lassen.', 'Stufe 3 ausdrücklich besprechen: Diese Entscheidung wird bei der Matura bewertet.'],
-  steps: [
-    {
-      t: 'Der Bremsweg', kind: 'rechne', why: 'Zurück zu Station 9: Der Anhalteweg beträgt 40 m, und nach der Faustformel ist er 0,3v + 0,01v² Meter lang, mit v in km/h. Diesmal wird gerechnet, mit der Lösungsformel statt durch Probieren.',
-      task: 'Arbeite alle drei Stufen durch.',
-      build(el, s) {
-        el.append(textTask({
-          a: { q: 'Welche Gleichung beschreibt die Angabe?', o: [['0,01v² + 0,3v = 40', true], ['0,3v + 0,01v = 40', false], ['(0,3 + 0,01) · v² = 40', false]], w: 'Reaktionsweg 0,3v plus Bremsweg 0,01v² ergibt den Anhalteweg 40 m.' },
-          b: { q: 'Löse die Gleichung. Tipp: Zuerst alles auf eine Seite und mit 100 multiplizieren.', it: { l: 'v² + 30v − 4000 = 0', r: [-80, 50], w: 'Kleine Formel mit p = 30, q = −4000: v = −15 ± √(225 + 4000) = −15 ± 65.' } },
-          c: { q: 'Wie schnell war das Auto?', o: [['50 km/h', true], ['80 km/h', false], ['50 km/h oder 80 km/h, beides passt', false], ['−80 km/h', false]], w: '−80 erfüllt die Gleichung, ist aber keine Geschwindigkeit in diesem Zusammenhang. Die Antwort ist 50 km/h.' }
-        }, s));
-      }
-    },
-    {
-      t: 'Das Gehege mit 96 m²', kind: 'rechne', why: 'Mit 40 m Zaun soll ein rechteckiges Gehege mit genau 96 m² entstehen. Ist eine Seite x Meter lang, ist die andere 20 − x Meter lang, denn zwei Seiten zusammen sind der halbe Umfang.',
-      task: 'Arbeite alle drei Stufen durch.',
-      build(el, s) {
-        el.append(textTask({
-          a: { q: 'Welche Gleichung beschreibt die Angabe?', o: [[`${xx} · (20 − ${xx}) = 96`, true], [`${xx} · (40 − ${xx}) = 96`, false], [`2${xx} + 2 · (20 − ${xx}) = 96`, false]], w: 'Länge mal Breite ergibt die Fläche. 40 − x wäre falsch, weil zwei Seiten zusammen nur 20 m lang sind. Die dritte Gleichung rechnet den Umfang aus.' },
-          b: { q: 'Löse die Gleichung.', it: { l: `${xx}² − 20${xx} + 96 = 0`, r: [8, 12], w: 'Ausmultiplizieren und umstellen ergibt x² − 20x + 96 = 0. Kleine Formel: x = 10 ± √(100 − 96) = 10 ± 2.' } },
-          c: { q: 'Wie sieht das Gehege aus?', o: [['8 m mal 12 m', true], ['Es gibt zwei verschiedene Gehege, eines mit 8 m Seitenlänge und eines mit 12 m', false], ['Nur 8 m ist richtig, 12 m ist eine Scheinlösung', false]], w: 'Beide Lösungen beschreiben dasselbe Rechteck: Ist x = 8, ist die andere Seite 12, und umgekehrt. Hier sind also beide Lösungen sinnvoll, sie sagen nur dasselbe.' }
-        }, s));
-      }
-    },
-    {
-      t: 'Die Tontafel aus Babylon', kind: 'rechne', why: 'Auf der Tontafel BM 13901 steht sinngemäß: „Ich habe die Seite meines Quadrats von der Fläche abgezogen: 870.“ (Im Original steht 14,30 im Sechzigersystem.) Wie lang ist die Seite?',
-      task: 'Arbeite alle drei Stufen durch.',
-      build(el, s) {
-        el.append(textTask({
-          a: { q: 'Welche Gleichung beschreibt die Angabe?', o: [[`${xx}² − ${xx} = 870`, true], [`${xx} − ${xx}² = 870`, false], [`4${xx} − ${xx} = 870`, false]], w: 'Die Fläche ist x², davon wird die Seite x abgezogen. 4x wäre der Umfang.' },
-          b: { q: 'Löse die Gleichung.', it: { l: `${xx}² − ${xx} − 870 = 0`, r: [-29, 30], w: 'p = −1, q = −870: x = 0,5 ± √(0,25 + 870) = 0,5 ± 29,5.' } },
-          c: { q: 'Wie lang ist die Seite des Quadrats?', o: [['30', true], ['−29', false], ['30 oder −29', false]], w: 'Eine Seitenlänge ist positiv. Die Babylonier kamen ebenfalls auf 30, die negative Lösung hätten sie gar nicht hingeschrieben.' }
-        }, s));
-      }
-    },
-    {
-      t: 'Wann ist der Ball 5 m hoch?', kind: 'rechne', why: 'Ein Ball wird senkrecht nach oben geworfen. Seine Höhe nach t Sekunden ist ungefähr h(t) = −5t² + 10t + 1,8 Meter. Wann ist er genau 5 m hoch?',
-      task: 'Arbeite alle drei Stufen durch.',
-      build(el, s) {
-        const pl = qplot({ x0: -.1, x1: 2.3, y0: -.3, y1: 7.5, H: 300, pl: 46, ax: { xt: .5, yt: 1, xl: 't in s', yl: 'h in m', xc: ' ', yc: ' ' } });
-        pl.path('curve', { stroke: 'var(--dx)', 'stroke-width': 3.5 }).f(t => -5 * t * t + 10 * t + 1.8, 0, 2.16); pl.line('over', { stroke: 'var(--gold)', 'stroke-width': 2.5, 'stroke-dasharray': '7 6' }).to(-.1, 5, 2.3, 5);
-        const b = pl.dot('top', { fill: 'var(--dy)', r: 9 }); b.at(0, 1.8);
-        el.append(stage(pl.svg, toolbar(btn(ICON.play + 'Werfen', () => tween(2.4, u => { const t = 2.16 * u; b.at(t, -5 * t * t + 10 * t + 1.8); }), 'primary'))),
-          textTask({
-            a: { q: 'Welche Gleichung beschreibt die Frage?', o: [['−5t² + 10t + 1,8 = 5', true], ['−5t² + 10t + 1,8 = 0', false], ['h(5) ausrechnen', false]], w: 'Gesucht ist die Zeit t, zu der die Höhe 5 ist. h(5) wäre die Höhe nach 5 Sekunden, und = 0 fragt nach der Landung.' },
-            b: { q: 'Löse die Gleichung. Tipp: Alles auf eine Seite, dann durch −5 dividieren.', it: { l: 't² − 2t + 0,64 = 0', r: [.4, 1.6], w: '−5t² + 10t − 3,2 = 0, durch −5: t² − 2t + 0,64 = 0. Kleine Formel: t = 1 ± √(1 − 0,64) = 1 ± 0,6.' } },
-            c: { q: 'Wann ist der Ball 5 m hoch?', o: [['nach 0,4 s', false], ['nach 1,6 s', false], ['nach 0,4 s und nach 1,6 s, einmal steigend und einmal fallend', true]], w: 'Hier passen beide Lösungen: Der Ball fliegt nach 0,4 s auf dem Weg nach oben an der 5-m-Marke vorbei und nach 1,6 s auf dem Weg nach unten. Die gelbe Linie schneidet die Parabel zweimal.' }
-          }, s));
-      }
-    },
-    {
-      t: 'Wo landet der Knödel?', kind: 'rechne', why: 'Ein Schuss aus der Schleuder folgt der Bahn f(x) = −0,05x² + 1,2x + 1,5 (alles in Metern, die Schleuder steht bei x = 0). Wo trifft der Knödel auf den Boden? Zuerst rechnen, dann abfeuern und nachsehen.',
-      task: 'Berechne den Landepunkt und prüfe ihn mit einem Schuss.',
-      build(el, s) {
-        let armed = false; const vx = Math.sqrt(98.1);
-        const G = sling(s, { blocks: [], history: false, live: false, show: { axes: true, full: true, vertex: true, zero: true, tangent: false, c: true }, onShot: sh => { if (armed && Math.abs(sh.a + .05) < 1e-6) s.done(`<b>Gelandet bei ${fmt(sh.land, 2)} m.</b> Genau wie berechnet.`); } });
-        const fireB = btn(ICON.play + 'Abfeuern', () => { armed = true; G.fire(vx, 1.2 * vx, 1.5); }, 'primary'); fireB.disabled = true;
-        el.append(lsg('Löse −0,05x² + 1,2x + 1,5 = 0 in ℝ. Runde auf zwei Nachkommastellen.', [{ l: `−0,05${xx}² + 1,2${xx} + 1,5 = 0`, r: [-1.1909, 25.1909], tol: .02, w: 'Große Formel mit a = −0,05, b = 1,2, c = 1,5: D = 1,44 + 0,3 = 1,74 und √D ≈ 1,319. Also x = (−1,2 ± 1,319) : (−0,1), das ergibt x ≈ −1,19 oder x ≈ 25,19.' }], 1, () => { fireB.disabled = false; toast('Jetzt abfeuern und nachsehen.'); }),
-          h('div', { class: 'ansrow', style: 'margin:12px 0' }, fireB, h('span', { class: 'pnote', style: 'display:inline' }, 'Der Knopf wird frei, sobald die Rechnung stimmt.')), G.el,
-          prose('Die negative Lösung −1,19 liegt hinter der Schleuder. Verlängert man die Parabel nach links, schneidet sie dort den Boden, aber der Knödel war nie dort. Im Sachzusammenhang zählt nur 25,19 m.'));
-      }
-    }
-  ]
-});
-
 /* ================= 17 · Matura und Überblick ================= */
 station({
   id: 'matura', part: 5, short: 'Matura und Überblick', title: 'Matura und Überblick',
@@ -3891,7 +3936,7 @@ const EXPL = {
     1: ['Der Punkt bei x = 1 verrät a', '<p>Wer eine Parabel mit dem Scheitel im Ursprung vor sich hat, muss nur an einer Stelle schauen: bei x = 1. Die Höhe dort ist a. Mit demselben Trick liest man a aus einem Graphen ab, zum Beispiel bei einer Maturaaufgabe.</p>']
   },
   pc: {
-    0: ['c verschiebt, ohne zu verformen', '<p>Zu jedem Funktionswert kommt dieselbe Zahl c dazu. Jeder Punkt der Parabel wandert also um denselben Betrag nach oben oder unten, und die Form bleibt gleich. Die gestrichelte Kurve zeigt das: Sie ist immer deckungsgleich mit der verschobenen.</p><p>Spannend wird es an der waagrechten Achse. Bei a = −1 und c = 4 schneidet die Parabel bei −2 und 2, denn −x² + 4 = 0 heißt x² = 4. Schiebt man weiter hinunter, rücken die Schnittpunkte zusammen, verschmelzen im Scheitel und verschwinden. Dieses Bild kommt in Teil 4 wieder, wenn es um die Zahl der Lösungen geht.</p>'],
+    0: ['c verschiebt, ohne zu verformen', '<p>Zu jedem Funktionswert kommt dieselbe Zahl c dazu. Jeder Punkt der Parabel wandert also um denselben Betrag nach oben oder unten, und die Form bleibt gleich. Die gestrichelte Kurve zeigt das: Sie ist immer deckungsgleich mit der verschobenen.</p><p>Spannend wird es an der waagrechten Achse. Bei a = −1 und c = 4 schneidet die Parabel bei −2 und 2, denn −x² + 4 = 0 heißt x² = 4. Schiebt man weiter hinunter, rücken die Schnittpunkte zusammen, verschmelzen im Scheitel und verschwinden. Dieses Bild kommt in Teil 3 wieder, wenn es um die Zahl der Lösungen geht.</p>'],
     1: ['Der schnellste Blick auf eine Parabel', '<p>Setzt man x = 0 ein, fallen das x²-Glied und das x-Glied weg, übrig bleibt c. Deshalb schneidet jede Parabel die senkrechte Achse im Punkt (0 | c). Bei der Geraden y = kx + d spielte d dieselbe Rolle.</p>']
   },
   pb: {
@@ -3918,10 +3963,10 @@ const EXPL = {
   brems: {
     0: ['Doppelt, dreifach, vierfach', '<p>Bei f(x) = ax² führt das doppelte x zum vierfachen Funktionswert, denn a · (2x)² = 4 · ax². Das dreifache x führt zum neunfachen. Für den Bremsweg heißt das: Mit 100 km/h braucht man 100 m statt 25 m.</p>'],
     1: ['Gerade gegen Parabel', '<p>Der Reaktionsweg wächst linear, weil das Auto in der Schrecksekunde mit unveränderter Geschwindigkeit weiterfährt. Der Bremsweg wächst quadratisch. Bei kleinen Geschwindigkeiten liegt die Gerade über der Parabel, ab 30 km/h ist es umgekehrt, und der Abstand wird schnell größer. Auf lange Sicht überholt jede nach oben offene Parabel jede Gerade.</p>'],
-    2: ['Umgekehrt fragen', '<p>Bisher war die Geschwindigkeit gegeben und der Weg gesucht. Jetzt ist es umgekehrt, und aus der Funktion wird eine Gleichung: 0,3v + 0,01v² = 40. Probieren klappt, ist aber mühsam. Teil 4 zeigt, wie man solche Gleichungen mit einer Formel löst.</p>']
+    2: ['Umgekehrt fragen', '<p>Bisher war die Geschwindigkeit gegeben und der Weg gesucht. Jetzt ist es umgekehrt, und aus der Funktion wird eine Gleichung: 0,3v + 0,01v² = 40. Probieren klappt, ist aber mühsam. Mit der Lösungsformel aus Teil 3 geht es in drei Zeilen.</p>']
   },
   max: {
-    0: ['Warum gerade das Quadrat?', '<p>Die Fläche A(x) = x · (10 − x) ist eine nach unten offene Parabel mit den Nullstellen 0 und 10. Bei 0 und bei 10 ist das Rechteck zu einem Strich geschrumpft. Wegen der Symmetrie liegt der höchste Punkt genau in der Mitte, bei x = 5. Dann sind alle Seiten 5 m lang: ein Quadrat.</p>'],
+    0: ['Warum gerade das Quadrat?', '<p>Die Fläche A(x) = x · (20 − x) ist eine nach unten offene Parabel mit den Nullstellen 0 und 20. Bei 0 und bei 20 ist das Rechteck zu einem Strich geschrumpft. Wegen der Symmetrie liegt der höchste Punkt genau in der Mitte, bei x = 10. Dann sind alle Seiten 10 m lang: ein Quadrat.</p>'],
     2: ['Gewinn ist Preis mal Menge', '<p>Ein höherer Preis bringt mehr pro Stück und vertreibt zugleich Kundschaft. Multipliziert man beides, entsteht eine quadratische Funktion. Ihre Nullstellen sind die Preise ohne Gewinn: Bei 1 € verdient man an keinem Stück etwas, bei 5 € kauft niemand mehr. Der beste Preis liegt genau in der Mitte, bei 3 €.</p>']
   },
   frage: {
@@ -3956,17 +4001,16 @@ const MODEMAP = {
   pc: { L: [0, 10], S: [0, 10, 1] },
   pb: { L: [0, 2, 10], S: [0, 2, 10] },
   detektiv: { L: [1, 2], S: [0, 1, 2] },
-  schleuder: { L: [0, 1, 10, 6], S: [0, 1, 5, 10, 6] },
-  wurf: { L: [0, 1], S: [0, 1, 2] },
-  brems: { L: [0, 1], S: [1, 2] },
+  schleuder: { L: [0, 1, 10], S: [0, 1, 10] },
+  wurf: { L: [0], S: [0, 2] },
+  brems: { L: [0, 1, 2], S: [0, 1, 2] },
   max: { L: [0, 1], S: [0, 1, 2] },
   frage: { L: [0, 1], S: [0, 2] },
   kurz: { L: [0, 1], S: [0, 1, 2] },
-  eckchen: { L: [0], S: [0, 1] },
+  eckchen: { L: [0], S: [0, 1, 2] },
   klein: { L: [1, 2, 3], S: [0, 1, 2, 3] },
   gross: { L: [1], S: [0, 1, 2] },
   training: { L: [0], S: [0, 1] },
-  texte: { L: [0, 4], S: [0, 1, 3, 4] },
   matura: { L: [0, 3], S: [0, 1, 2, 3] }
 };
 
@@ -4025,7 +4069,7 @@ const LW = {
     2: ol('Gesucht ist das v, für das 0,3v + 0,01v² = 40 ist.', 'v = 40 ergibt 12 + 16 = 28, zu wenig. v = 60 ergibt 18 + 36 = 54, zu viel.', 'v = 50 ergibt 15 + 25 = 40. Das Auto fuhr 50 km/h.')
   },
   max: {
-    0: ol('Die Seiten sind x und 10 − x, die Fläche ist A(x) = x · (10 − x) = −x² + 10x.', 'Die größte Fläche liegt im Scheitel: x<sub>S</sub> = −10 : (2 · (−1)) = 5.', 'Zieh auf x = 5. Das ist ein Quadrat mit 5 m Seitenlänge und 25 m² Fläche.'),
+    0: ol('Die Seiten sind x und 20 − x, die Fläche ist A(x) = x · (20 − x) = −x² + 20x.', 'Die größte Fläche liegt im Scheitel: x<sub>S</sub> = −20 : (2 · (−1)) = 10.', 'Schieb auf x = 10. Das ist ein Quadrat mit 10 m Seitenlänge und 100 m² Fläche.'),
     2: ol('Pro Stück bleiben p − 1 Euro Gewinn, verkauft werden 100 − 20p Stück.', 'G(p) = (p − 1) · (100 − 20p) ist null bei p = 1 und bei p = 5.', 'Der Scheitel liegt genau in der Mitte, bei p = 3. Dort ist G(3) = 2 · 40 = 80 €.')
   },
   frage: {
@@ -4679,6 +4723,337 @@ function showGame(k) {
   document.querySelector('.tb-n').textContent = '◆'; document.querySelector('.tb-t').textContent = 'Spielmodus · Meisenschleuder'; document.title = 'Spielmodus · ' + MOD.t; document.body.classList.remove('menu');
   window.scrollTo(0, 0);
 }
+
+
+/* ================= Kleine 3D-Engine: Canvas, Perspektive, Maler-Algorithmus ================= */
+const T3_ROT = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function t3view(s, o) {
+  o = Object.assign({ ratio: .6, yaw: .6, pitch: .45, dist: 16, fov: .9, target: [0, 0, 1], auto: .1, minP: .06, maxP: 1.4, cy: .56 }, o);
+  const cv = h('canvas', { class: 't3cv' }), hint = h('span', { class: 't3hint', html: T3_ROT + 'Ziehen zum Drehen' });
+  const wrap = h('div', { class: 't3', role: 'img', 'aria-label': o.label || '3D-Modell' }, cv, hint);
+  const ctx = cv.getContext('2d'); let W = 800, H = 480, dpr = 1, yaw = o.yaw, pitch = o.pitch, drag = null, idle = 9, moved = false;
+  const resize = () => { const w = wrap.clientWidth; if (!w) return; dpr = Math.min(2, window.devicePixelRatio || 1); W = w; H = Math.round(w * o.ratio); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; };
+  try { new ResizeObserver(resize).observe(wrap); } catch (_) { }
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; try { cv.setPointerCapture(e.pointerId); } catch (_) { } wrap.classList.add('drag'); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * .009; pitch = clamp(drag.pitch + (e.clientY - drag.y) * .006, o.minP, o.maxP); idle = 0; if (!moved) { moved = true; hint.classList.add('gone'); } });
+  const up = () => { drag = null; wrap.classList.remove('drag'); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const L = (() => { const v = [.35, -.55, .78], n = Math.hypot(...v); return v.map(q => q / n); })();
+  let cY, sY, cP, sP, T, C, F;
+  const Q = [], LB = [];
+  const P = {
+    /* Polygon mit flacher Schattierung; col = [r,g,b] */
+    poly(pts, col, op = {}) {
+      const a = pts[0], b = pts[1], c = pts[2], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const nl = Math.hypot(...n) || 1; n = n.map(q => q / nl);
+      const toC = [C[0] - a[0], C[1] - a[1], C[2] - a[2]], front = n[0] * toC[0] + n[1] * toC[1] + n[2] * toC[2] >= 0;
+      if (!front) { if (op.cull) return; n = n.map(q => -q); }
+      const base = !front && op.back ? op.back : col, lam = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]), k = (op.amb ?? .5) + (op.dif ?? .55) * lam;
+      const pr = pts.map(proj); if (pr.some(p => p[2] < .3)) return;
+      Q.push({ t: 'p', d: pr.reduce((s2, p) => s2 + p[2], 0) / pr.length + (op.bias || 0), pr, fill: `rgba(${base.map(c2 => Math.min(255, Math.round(c2 * k))).join(',')},${op.a ?? 1})`, line: op.line });
+    },
+    line(pts, css, w = 2, op = {}) { const pr = pts.map(proj); if (pr.some(p => p[2] < .3)) return; Q.push({ t: 'l', d: pr.reduce((s2, p) => s2 + p[2], 0) / pr.length + (op.bias || 0), pr, css, w, dash: op.dash, cap: op.cap }); },
+    ball(p, r, css, op = {}) { const q = proj(p); if (q[2] < .3) return; Q.push({ t: 'b', d: q[2] + (op.bias || 0), q, r: r * F / q[2], css, ring: op.ring }); },
+    label(p, txt, op = {}) { const q = proj(p); if (q[2] < .3) return; LB.push({ q, txt, op }); },
+    get yaw() { return yaw; }, get pitch() { return pitch; }, cam: () => C
+  };
+  function proj(p) {
+    const dx = p[0] - T[0], dy = p[1] - T[1], dz = p[2] - T[2];
+    const x1 = dx * cY - dy * sY, y1 = dx * sY + dy * cY, depth = y1 * cP - dz * sP + o.dist, upv = y1 * sP + dz * cP;
+    return [W / 2 + x1 * F / depth, H * o.cy - upv * F / depth, depth];
+  }
+  function render(t, dt) {
+    if (!wrap.isConnected || !W || wrap.offsetParent === null) return;
+    if (cv.width !== Math.round(W * dpr) || !cv.height) resize();
+    idle += dt; if (!drag && idle > 2.5 && o.auto && !RM.matches) yaw += o.auto * dt;
+    cY = Math.cos(yaw); sY = Math.sin(yaw); cP = Math.cos(pitch); sP = Math.sin(pitch); T = o.target; F = H / (2 * Math.tan(o.fov / 2));
+    C = [T[0] - o.dist * cP * sY, T[1] - o.dist * cP * cY, T[2] + o.dist * sP];
+    Q.length = 0; LB.length = 0; o.draw(P, t, dt);
+    Q.sort((p, q) => q.d - p.d);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
+    for (const e of Q) {
+      if (e.t === 'p') { ctx.beginPath(); e.pr.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = e.fill; ctx.fill(); ctx.strokeStyle = e.line || e.fill; ctx.lineWidth = e.line ? 1.2 : .7; ctx.stroke(); }
+      else if (e.t === 'l') { ctx.beginPath(); e.pr.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.strokeStyle = e.css; ctx.lineWidth = e.w; ctx.lineCap = e.cap || 'round'; ctx.setLineDash(e.dash || []); ctx.stroke(); ctx.setLineDash([]); }
+      else { ctx.beginPath(); ctx.arc(e.q[0], e.q[1], Math.max(.8, e.r), 0, Math.PI * 2); ctx.fillStyle = e.css; ctx.fill(); if (e.ring) { ctx.strokeStyle = e.ring; ctx.lineWidth = 1.5; ctx.stroke(); } }
+    }
+    for (const l of LB) {
+      const op = l.op, fs = op.size || 14; ctx.font = `${op.w || 650} ${fs}px "Schibsted Grotesk", system-ui, sans-serif`; ctx.textAlign = op.anchor || 'center'; ctx.textBaseline = 'middle';
+      const x = l.q[0] + (op.dx || 0), y = l.q[1] + (op.dy || 0);
+      if (op.pill) { const w = ctx.measureText(l.txt).width + 16, x0 = op.anchor === 'start' ? x - 8 : op.anchor === 'end' ? x - w + 8 : x - w / 2; ctx.fillStyle = op.pill; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - fs * .85, w, fs * 1.7, 8) : ctx.rect(x0, y - fs * .85, w, fs * 1.7); ctx.fill(); }
+      else { ctx.lineWidth = 4; ctx.strokeStyle = op.halo || 'rgba(255,255,255,.85)'; ctx.strokeText(l.txt, x, y); }
+      ctx.fillStyle = op.col || '#0F1E2E'; ctx.fillText(l.txt, x, y);
+    }
+  }
+  s.tick((dt, t) => render(t, Math.min(dt, .05)));
+  requestAnimationFrame(() => { resize(); render(0, 0); });
+  return { el: wrap, set(k, v) { if (k === 'yaw') yaw = v; else if (k === 'pitch') pitch = v; else o[k] = v; }, poke() { idle = 0; } };
+}
+/* Grundkörper */
+const T3 = {
+  ring(cx, cy, z, r, n = 40) { const p = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z]); } return p; },
+  cyl(P, c, r, z0, z1, col, n = 20, op = {}) { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2; P.poly([[c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), z0], [c[0] + r * Math.cos(b), c[1] + r * Math.sin(b), z0], [c[0] + r * Math.cos(b), c[1] + r * Math.sin(b), z1], [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), z1]], col, op); } if (op.top !== false) P.poly(T3.ring(c[0], c[1], z1, r, n), op.topCol || col, Object.assign({}, op, { bias: -.01 })); },
+  box(P, x0, y0, z0, x1, y1, z1, col, op = {}) {
+    const v = (x, y, z) => [x, y, z];
+    P.poly([v(x0, y0, z1), v(x1, y0, z1), v(x1, y1, z1), v(x0, y1, z1)], col, op);
+    P.poly([v(x0, y0, z0), v(x1, y0, z0), v(x1, y0, z1), v(x0, y0, z1)], col, op);
+    P.poly([v(x1, y1, z0), v(x0, y1, z0), v(x0, y1, z1), v(x1, y1, z1)], col, op);
+    P.poly([v(x0, y1, z0), v(x0, y0, z0), v(x0, y0, z1), v(x0, y1, z1)], col, op);
+    P.poly([v(x1, y0, z0), v(x1, y1, z0), v(x1, y1, z1), v(x1, y0, z1)], col, op);
+  }
+};
+const K3 = { stone: [214, 206, 192], stoneD: [176, 168, 154], water: [96, 168, 214], grass: [140, 197, 125], grassD: [118, 176, 104], wood: [150, 104, 62], metal: [222, 228, 234], metalB: [150, 160, 170], dark: [52, 60, 70], sand: [236, 214, 150], wool: [246, 244, 238] };
+
+/* ---------- Springbrunnen ---------- */
+function fountain3d(s, o = {}) {
+  const st = Object.assign({ p: 1, cut: false }, o), R = 6.3, Z0 = .34, NOZ = 2.5;
+  const jet = (p, r) => Z0 + (-0.5 / (p * p) * r * r + 2 * r + NOZ);
+  const land = p => { const a = -0.5 / (p * p); return (-2 - Math.sqrt(4 - 4 * a * NOZ)) / (2 * a); };
+  const v = t3view(s, { label: 'Springbrunnen in 3D', target: [0, 0, 1.8], dist: 15.5, pitch: .38, yaw: .5, cy: .6, ratio: o.ratio || .58, draw(P, t) {
+    const N = 48, gr = T3.ring(0, 0, 0, 10, N); P.poly(gr, [226, 221, 210], { bias: 60, amb: .8, dif: .2 });
+    for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, b = (i + 1) / N * Math.PI * 2, q = (r, an, z) => [r * Math.cos(an), r * Math.sin(an), z];
+      P.poly([q(R, a, 0), q(R, b, 0), q(R, b, .55), q(R, a, .55)], K3.stoneD, { amb: .55 });
+      P.poly([q(R, a, .55), q(R, b, .55), q(R + .35, b, .55), q(R + .35, a, .55)], K3.stone, { amb: .7 });
+      P.poly([q(R + .35, a, 0), q(R + .35, b, 0), q(R + .35, b, .55), q(R + .35, a, .55)], K3.stoneD, { amb: .55, cull: true }); }
+    P.poly(T3.ring(0, 0, Z0, R, N), K3.water, { bias: 30, amb: .75, dif: .3, a: .95 });
+    T3.cyl(P, [0, 0], .45, Z0, 1.6, K3.stone, 18, { topCol: K3.stoneD });
+    T3.cyl(P, [0, 0], 1.1, 1.6, 1.85, K3.stone, 24, { topCol: K3.water });
+    T3.cyl(P, [0, 0], .18, 1.85, NOZ + Z0, K3.metalB, 12);
+    const n = 10, lp = land(st.p);
+    for (let j = 0; j < n; j++) {
+      const an = j / n * Math.PI * 2 - Math.PI / 2 + .15, hi = st.cut && j === 0, pts = [];
+      for (let k = 0; k <= 22; k++) { const r = lp * k / 22; pts.push([r * Math.cos(an), r * Math.sin(an), jet(st.p, r)]); }
+      P.line(pts, hi ? '#E8A317' : 'rgba(120,186,236,.8)', hi ? 4.5 : 3.2);
+      for (let d = 0; d < 5; d++) { const u = ((t * .45 + d / 5 + j * .13) % 1), r = lp * u; P.ball([r * Math.cos(an), r * Math.sin(an), jet(st.p, r)], .09, hi ? '#F2C14E' : 'rgba(220,240,255,.95)'); }
+      P.ball([lp * Math.cos(an), lp * Math.sin(an), Z0 + .02], .18 + .06 * Math.sin(t * 6 + j), 'rgba(255,255,255,.75)');
+    }
+    if (st.cut) {
+      const an = -Math.PI / 2 + .15, ca = Math.cos(an), sa = Math.sin(an), E = 7;
+      P.poly([[0, 0, 0], [E * ca, E * sa, 0], [E * ca, E * sa, 5.6], [0, 0, 5.6]], [255, 255, 255], { a: .22, amb: 1, dif: 0, bias: -1 });
+      P.line([[0, 0, Z0], [E * ca, E * sa, Z0]], 'rgba(15,30,46,.6)', 1.6); P.line([[0, 0, Z0], [0, 0, 5.6]], 'rgba(15,30,46,.6)', 1.6);
+      for (let m = 1; m <= 6; m++) P.label([m * ca, m * sa, Z0 + .05], String(m), { size: 11, col: '#33475B' });
+      P.label([E * .9 * ca, E * .9 * sa, 4.9], `h(x) = ${fmt(-0.5 / (st.p * st.p), 2)}x² + 2x + 2,5`, { size: 15, col: '#fff', pill: 'rgba(15,30,46,.86)' });
+      P.label([lp * ca, lp * sa, Z0 + .5], `trifft bei ${fmt(lp, 1)} m auf`, { size: 12, col: '#8A5A00', dy: -10 });
+    }
+  } });
+  return { el: v.el, set(k, val) { st[k] = val; v.poke(); } };
+}
+/* ---------- Parabolantenne ---------- */
+function dish3d(s, o = {}) {
+  const st = Object.assign({ rays: true, cut: true }, o), f = .95, R = 2.6, Zv = 1.5, zf = r => Zv + r * r / (4 * f), Fz = Zv + f;
+  const v = t3view(s, { label: 'Parabolantenne in 3D', target: [0, 0, 2.3], dist: 9.5, pitch: .62, yaw: .9, cy: .58, ratio: o.ratio || .58, draw(P, t) {
+    P.poly(T3.ring(0, 0, 0, 4.5, 40), [214, 222, 214], { bias: 40, amb: .85, dif: .15 });
+    T3.cyl(P, [0, 0], .16, 0, Zv, K3.metalB, 12, { top: false });
+    T3.cyl(P, [0, 0], .7, 0, .12, K3.dark, 20);
+    const NR = 9, NS = 40;
+    for (let i = 0; i < NR; i++) for (let j = 0; j < NS; j++) {
+      const r0 = R * i / NR, r1 = R * (i + 1) / NR, a0 = j / NS * Math.PI * 2, a1 = (j + 1) / NS * Math.PI * 2, q = (r, a) => [r * Math.cos(a), r * Math.sin(a), zf(r)];
+      P.poly([q(r0, a0), q(r1, a0), q(r1, a1), q(r0, a1)], [236, 240, 244], { back: [168, 178, 188], amb: .52, dif: .5 });
+    }
+    [0, 2.1, 4.2].forEach(a => P.line([[R * Math.cos(a), R * Math.sin(a), zf(R)], [0, 0, Fz]], '#56606B', 2.5));
+    P.ball([0, 0, Fz], .17, '#2B333B', { ring: '#F2C14E' });
+    if (st.cut) { const pts = []; for (let k = 0; k <= 40; k++) { const x = -R + 2 * R * k / 40; pts.push([x, 0, zf(x) + .02]); } P.line(pts, '#12829A', 4, { bias: -2 }); P.label([R * .95, 0, zf(R) + .35], 'Querschnitt: eine Parabel', { size: 13, col: '#0E6A7E', anchor: 'start', dx: 6 }); }
+    P.label([0, 0, Fz + .45], 'Brennpunkt', { size: 13, col: '#8A5A00' });
+    if (st.rays) {
+      const list = [[.6, .3], [1.3, 1.5], [2, 2.6], [1.7, 4], [.9, 5.1], [2.3, .9], [1.5, 3.3], [2.4, 5.6]];
+      list.forEach(([r, a], i) => {
+        const u = (t * .32 + i * .125) % 1, top = 6.2, x = r * Math.cos(a), y = r * Math.sin(a), zd = zf(r), seg1 = top - zd, seg2 = Math.hypot(r, Fz - zd), tot = seg1 + seg2, d = u * tot * 1.15;
+        if (d < seg1) { P.line([[x, y, top], [x, y, top - d]], 'rgba(242,193,78,.85)', 2.4); P.ball([x, y, top - d], .07, '#F2C14E'); }
+        else { const k = Math.min(1, (d - seg1) / seg2); P.line([[x, y, top], [x, y, zd]], 'rgba(242,193,78,.55)', 2); P.line([[x, y, zd], [x * (1 - k), y * (1 - k), zd + (Fz - zd) * k]], 'rgba(242,193,78,.95)', 2.4, { bias: -1 }); if (k < 1) P.ball([x * (1 - k), y * (1 - k), zd + (Fz - zd) * k], .07, '#F2C14E', { bias: -1 }); }
+      });
+    }
+  } });
+  return { el: v.el, set(k, val) { st[k] = val; v.poke(); } };
+}
+/* ---------- Gehege mit Zaun und Schafen ---------- */
+function fence3d(s, o = {}) {
+  const st = Object.assign({ x: 6, total: 40, labels: true, sheep: true }, o);
+  const v = t3view(s, { label: 'Gehege in 3D', target: [0, 0, .5], dist: 22, pitch: .72, yaw: .55, auto: .05, cy: .52, ratio: o.ratio || .62, maxP: 1.45, draw(P) {
+    const half = st.total / 2, w = Math.max(.05, st.x), d = Math.max(.05, half - st.x), x0 = -w / 2, x1 = w / 2, y0 = -d / 2, y1 = d / 2, G = 11.5;
+    P.poly([[-G, -G, 0], [G, -G, 0], [G, G, 0], [-G, G, 0]], K3.grass, { bias: 80, amb: .82, dif: .2 });
+    P.poly([[x0, y0, .01], [x1, y0, .01], [x1, y1, .01], [x0, y1, .01]], K3.sand, { bias: 60, amb: .85, dif: .15 });
+    const posts = []; const side = (ax, ay, bx, by) => { const len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(len / 2)); for (let i = 0; i < n; i++) posts.push([ax + (bx - ax) * i / n, ay + (by - ay) * i / n]); };
+    side(x0, y0, x1, y0); side(x1, y0, x1, y1); side(x1, y1, x0, y1); side(x0, y1, x0, y0);
+    posts.forEach(([px, py]) => T3.box(P, px - .12, py - .12, 0, px + .12, py + .12, 1.25, K3.wood, { amb: .55 }));
+    [.55, 1.05].forEach(z => P.line([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]], '#8A5A2B', 3));
+    if (st.sheep) {
+      const A = w * d, n = Math.floor(A / 8 + 1e-9), cols = Math.max(1, Math.round(Math.sqrt(n * w / d))), rows = Math.ceil(n / cols);
+      for (let i = 0; i < n; i++) { const c = i % cols, r = Math.floor(i / cols), sx = x0 + w * (c + .5) / cols, sy = y0 + d * (r + .5) / rows;
+        P.ball([sx, sy, .62], .62, '#FAF8F2', { ring: 'rgba(120,110,95,.55)' }); P.ball([sx + .62, sy, .9], .27, '#3A3330'); }
+    }
+    if (st.labels) {
+      P.label([0, y0 - .9, .2], `x = ${fmt(w, 1)} m`, { size: 14, col: '#fff', pill: 'rgba(15,30,46,.85)' });
+      P.label([x1 + .9, 0, .2], `${fmt(d, 1)} m`, { size: 14, col: '#fff', pill: 'rgba(171,43,105,.9)', anchor: 'start' });
+      P.label([0, 0, 4.2], `A = ${fmt(w * d, 1)} m²`, { size: 17, col: '#0F1E2E', pill: 'rgba(255,255,255,.92)' });
+    }
+  } });
+  return { el: v.el, set(k, val) { st[k] = val; v.poke(); } };
+}
+
+/* ---------- Große Umschaltknöpfe ---------- */
+const QIC = {
+  ein: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v14M6 11l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  sch: '<svg viewBox="0 0 24 24" fill="none"><path d="M3 20C6 6 18 6 21 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>',
+  gl: '<svg viewBox="0 0 24 24" fill="none"><path d="M3 19C7 3 17 3 21 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2 13h20" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+  try: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2-5 4 10 2-5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  for: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12h3l3 7 4-15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const TOOL = { ein: ['Einsetzen', 'tl-e'], sch: ['Scheitel', 'tl-s'], gl: ['Gleichung lösen', 'tl-g'] };
+function qcards(items, onPick, o = {}) {
+  const el = h('div', { class: 'qcards' + (o.cls ? ' ' + o.cls : ''), role: 'tablist' }), seen = new Set(); let cur = null;
+  const bs = items.map(it => { const b = h('button', { type: 'button', class: 'qc', role: 'tab', 'aria-selected': 'false' },
+    h('span', { class: 'qi ' + (it.tool ? TOOL[it.tool][1] : ''), html: it.ic || (it.tool ? QIC[it.tool] : '') }), h('span', { class: 'qt', html: it.t }), it.tool ? h('span', { class: 'qs ' + TOOL[it.tool][1] }, TOOL[it.tool][0]) : it.s ? h('span', { class: 'qs', html: it.s }) : null, h('span', { class: 'qok', html: OK_ICON }));
+    b.onclick = () => pick(it.k); el.append(b); return b; });
+  function pick(k) { cur = k; seen.add(k); bs.forEach((b, i) => { const on = items[i].k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.classList.toggle('seen', seen.has(items[i].k)); }); onPick(k, seen); }
+  return { el, pick, seen, get cur() { return cur; } };
+}
+/* Markierungen im Graphen: senkrechte und waagrechte Linie, Punkt */
+function marks(pl) {
+  const g = S('g', { class: 'mks' }, pl.g.top), X = pl.X.bind(pl), Y = pl.Y.bind(pl);
+  return {
+    clear() { g.innerHTML = ''; },
+    v(x, y, col) { S('line', { x1: X(x), x2: X(x), y1: Y(Math.max(0, pl.y0)), y2: Y(y), stroke: col, 'stroke-width': 2.5, 'stroke-dasharray': '6 5', class: 'drawin' }, g); },
+    hl(y, col) { S('line', { x1: X(pl.x0), x2: X(pl.x1), y1: Y(y), y2: Y(y), stroke: col, 'stroke-width': 2.5, 'stroke-dasharray': '8 6', class: 'drawin' }, g); S('text', { x: X(pl.x1) - 8, y: Y(y) - 8, 'text-anchor': 'end', class: 'lb', style: `fill:${col}`, text: '= ' + fmt(y, 1) }, g); },
+    pt(x, y, col, txt, dy = -16, anc = 'middle') { if (x < pl.x0 || x > pl.x1) return; S('circle', { cx: X(x), cy: Y(y), r: 7, fill: col, stroke: 'var(--halo)', 'stroke-width': 2.5, class: 'popin' }, g); if (txt) S('text', { x: X(x), y: Y(y) + dy, 'text-anchor': anc, class: 'lb', style: `fill:${col}`, text: txt }, g); }
+  };
+}
+/* Ein Rechenweg mit allen Zeilen auf einmal, Zeile für Zeile eingeblendet */
+function calc(rows, ans) {
+  const el = h('div', { class: 'calc' });
+  rows.forEach((r, i) => el.append(h('div', { class: 'cl', style: `--i:${i}` }, h('div', { class: 'ce', html: r[0] }), r[1] ? h('div', { class: 'cw', html: r[1] }) : null)));
+  if (ans) el.append(h('div', { class: 'cans', style: `--i:${rows.length}`, html: ans }));
+  return el;
+}
+
+/* ================= Teil 4 · Einstieg: Wo Parabeln arbeiten ================= */
+const FB = x => -.5 * x * x + 2 * x + 2.5;
+station({
+  id: 'praxis', part: 4, short: 'Parabeln in der Praxis', title: 'Wo Parabeln arbeiten',
+  hook: { q: 'Was haben ein Springbrunnen, eine Satellitenschüssel und ein Bremsweg gemeinsam?', t: 'In allen dreien steckt ein x². Diese Station zeigt, wo quadratische Funktionen im Alltag vorkommen und welche Fragen man an sie stellt. Die Antworten liefern der Scheitel und die quadratischen Gleichungen aus dem letzten Teil.' },
+  steps: [
+    {
+      t: 'Parabeln im Alltag', kind: 'entdecke', why: 'Fünf Beispiele, fünfmal steckt ein x² dahinter. Tippe auf ein Beispiel. Die 3D-Modelle lassen sich mit dem Finger oder der Maus drehen.',
+      task: 'Schau dir mindestens drei Beispiele an.',
+      build(el, s) {
+        const view = h('div', { class: 'pxview' }), info = h('div', { class: 'pxinfo' }), tools = h('div', { class: 'pxtools' });
+        const cache = {};
+        const EX = {
+          brunnen: { t: 'Springbrunnen', x: 'Jeder Wasserstrahl ist eine Wurfparabel. Mehr Druck heißt: Das Wasser fliegt schneller, und <span class="m">a</span> rückt näher an null. Die Parabel wird weiter.', q: 'Wo trifft der Strahl auf das Wasser? Wie hoch steigt er?', go: 'Drei Fragen, drei Werkzeuge',
+            make() { const f = fountain3d(s, { cut: true }); const sl = slider('Wasserdruck', .7, 1.1, .05, 1, v => f.set('p', v), v => fmt(v * 100, 0) + ' %'); const cb = h('label', { class: 'fwsw' }, h('input', { type: 'checkbox', checked: true }), h('span', {}, 'Einen Strahl herausschneiden')); cb.querySelector('input').onchange = e => f.set('cut', e.target.checked); return { el: f.el, tools: [sl, cb] }; } },
+          antenne: { t: 'Parabolantenne', x: 'Die Schüssel entsteht, wenn sich eine Parabel um ihre Achse dreht. Jeder Schnitt durch die Mitte ist wieder eine Parabel. Darum treffen sich alle Strahlen, die gerade hereinkommen, in einem einzigen Punkt, dem Brennpunkt. Dort sitzt der Empfänger.', q: 'Wo muss der Empfänger sitzen?', go: null,
+            make() { const d = dish3d(s); const b1 = h('label', { class: 'fwsw' }, h('input', { type: 'checkbox', checked: true }), h('span', {}, 'Strahlen')), b2 = h('label', { class: 'fwsw' }, h('input', { type: 'checkbox', checked: true }), h('span', {}, 'Querschnitt')); b1.querySelector('input').onchange = e => d.set('rays', e.target.checked); b2.querySelector('input').onchange = e => d.set('cut', e.target.checked); return { el: d.el, tools: [b1, b2] }; } },
+          brems: { t: 'Bremsweg', x: 'Der Bremsweg wächst mit dem Quadrat der Geschwindigkeit: B(v) = 0,01 · v². Doppelt so schnell heißt viermal so weit.', q: 'Wie schnell war ein Auto, das nach 40 m stand?', st: 'brems',
+            make() { return { el: brakeBars(s), tools: [] }; } },
+          gehege: { t: 'Fläche und Zaun', x: 'Mit 40 m Zaun ein Rechteck abstecken: Ist eine Seite x lang, ist die andere 20 − x. Die Fläche A(x) = x · (20 − x) ist eine quadratische Funktion.', q: 'Welches Rechteck hat die größte Fläche? Wann sind es genau 96 m²?', st: 'max',
+            make() { const g = fence3d(s, { x: 6, ratio: .58 }); let t0 = 0; s.tick((dt) => { if (!g.el.isConnected) return; t0 += dt; g.set('x', 10 + 7 * Math.sin(t0 * .35)); }); return { el: g.el, tools: [] }; } },
+          preis: { t: 'Gewinn und Preis', x: 'Wer teurer verkauft, verdient an jedem Stück mehr, verkauft aber weniger. Der Gewinn ist das Produkt aus beidem und wird zur Parabel.', q: 'Bei welchem Preis ist der Gewinn am größten?', st: 'max',
+            make() { return { el: profitMini(s), tools: [] }; } }
+        };
+        const cards = qcards([
+          { k: 'brunnen', t: 'Spring&shy;brunnen', s: '3D', ic: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 20V9M12 9C9 4 4 6 3 13M12 9c3-5 8-3 9 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
+          { k: 'antenne', t: 'Parabol&shy;antenne', s: '3D', ic: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 6c0 7 6 12 14 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8 14l6-6M14 8l1-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
+          { k: 'brems', t: 'Bremsweg', s: 'Animation', ic: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="13" height="6" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="13" cy="17.5" r="1.8" fill="currentColor"/><path d="M18 13h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
+          { k: 'gehege', t: 'Fläche und Zaun', s: '3D', ic: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8-4 8 4-8 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 8v8l8 4 8-4V8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' },
+          { k: 'preis', t: 'Gewinn und Preis', s: 'Graph', ic: '<svg viewBox="0 0 24 24" fill="none"><path d="M3 19C7 5 17 5 21 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' }
+        ], (k, seen) => {
+          const E = EX[k]; if (!cache[k]) cache[k] = E.make();
+          view.innerHTML = ''; view.append(cache[k].el); tools.innerHTML = ''; cache[k].tools.forEach(t => tools.append(t));
+          info.innerHTML = ''; info.append(h('small', {}, 'Wo steckt das x²?'), h('h4', {}, E.t), h('p', { html: E.x }), h('div', { class: 'pxq' }, h('small', {}, 'Typische Frage'), h('b', { html: E.q })));
+          if (E.st) { const d = ST.find(q => q.id === E.st); if (d) info.append(h('a', { class: 'pxlink', href: '#' + d.id }, `Station ${d.nr} · ${d.short} →`)); }
+          if (seen.size >= 3) s.done('<b>Drei Beispiele.</b> Im nächsten Schritt geht es um die Fragen, die man an solche Parabeln stellt.');
+        }, { cls: 'five' });
+        el.append(cards.el, h('div', { class: 'stage pxstage' }, h('div', { class: 'pxgrid' }, h('div', { class: 'pxl' }, view, tools), info)));
+        cards.pick('brunnen');
+      },
+      ext: [ext('trivia', 'Die Parabel als Spiegel', { html: '<p>Taschenlampen, Autoscheinwerfer und Sonnenöfen nutzen denselben Trick in umgekehrter Richtung: Sitzt die Lichtquelle im Brennpunkt eines Parabolspiegels, verlässt das Licht den Spiegel als paralleles Bündel. So reicht der Scheinwerfer weit nach vorne.</p>' })]
+    },
+    {
+      t: 'Drei Fragen, drei Werkzeuge', kind: 'verstehe', why: `Der Strahl des Springbrunnens folgt h(${xx}) = −0,5${xx}² + 2${xx} + 2,5. Dabei ist ${xx} der Abstand vom Rohr und h die Höhe über dem Wasser, beides in Metern. An diese eine Funktion lassen sich ganz verschiedene Fragen stellen.`,
+      task: 'Öffne alle vier Fragen und ordne danach die neuen Fragen zu.',
+      build(el, s) {
+        const pl = qplot({ x0: -1.6, x1: 6.4, y0: -.6, y1: 5.6, H: 380, pl: 46, ax: { xt: 1, yt: 1, xl: 'Abstand x in m', yl: 'Höhe in m', xc: ' ', yc: ' ', xf: v => fmt(v, 0), yf: v => fmt(v, 0) } });
+        const X = pl.X.bind(pl), Y = pl.Y.bind(pl), art = S('g', {}, pl.g.grid);
+        S('rect', { x: X(-1.6), y: Y(0), width: X(6.4) - X(-1.6), height: 26, fill: 'color-mix(in srgb,#60A8D6 30%,transparent)' }, art);
+        S('rect', { x: X(0) - 9, y: Y(2.5), width: 18, height: Y(0) - Y(2.5), rx: 3, fill: 'color-mix(in srgb,var(--ink-3) 40%,transparent)' }, art); S('rect', { x: X(0) - 16, y: Y(2.5) - 4, width: 32, height: 7, rx: 3, fill: 'color-mix(in srgb,var(--ink-3) 55%,transparent)' }, art);
+        pl.path('curve', { stroke: '#4E9CD6', 'stroke-width': 4 }).f(FB, 0, 5);
+        const drops = []; for (let i = 0; i < 9; i++) drops.push(S('circle', { r: 4, fill: '#9CD0F2', stroke: '#4E9CD6', 'stroke-width': 1 }, pl.g.top));
+        s.tick((dt, t) => drops.forEach((d, i) => { const x = ((t * .35 + i / 9) % 1) * 5; setA(d, { cx: X(x), cy: Y(FB(x)) }); }));
+        const mk = marks(pl);
+        const box = h('div', { class: 'qbox' }), kit = h('div', { class: 'kit' });
+        const KIT = { ein: ['Stelle gegeben', 'einsetzen'], sch: ['größter oder kleinster Wert gesucht', 'Scheitel'], gl: ['Wert gegeben, Stelle gesucht', 'Gleichung lösen'] };
+        const drawKit = seen => { kit.innerHTML = ''; kit.append(h('small', {}, 'Werkzeugkasten')); Object.entries(KIT).forEach(([k, [a, b]]) => { const on = [...seen].some(q => Q[q].tool === k); kit.append(h('div', { class: 'kr ' + TOOL[k][1] + (on ? ' on' : '') }, h('span', { class: 'ki', html: QIC[k] }), h('span', {}, a), h('b', {}, b))); }); };
+        const Q = {
+          q1: { tool: 'ein', t: 'Wie hoch ist der Strahl 3 m vom Rohr entfernt?', draw() { mk.v(3, 4, '#2C7A52'); mk.pt(3, 4, '#2C7A52', 'h(3) = 4', -16); },
+            rows: [[`h(3) = −0,5 · 3² + 2 · 3 + 2,5`, `Die Stelle ${xx} = 3 ist gegeben, also einsetzen.`], ['= −4,5 + 6 + 2,5 = 4', '']], a: '<b>4 m hoch.</b> Einsetzen reicht, eine Gleichung braucht es nicht.' },
+          q2: { tool: 'sch', t: 'Wie hoch steigt der Strahl höchstens?', draw() { mk.v(2, 4.5, '#B7791F'); mk.pt(2, 4.5, '#B7791F', 'S(2 | 4,5)', -16); },
+            rows: [[`${xx}<sub>S</sub> = −${fr('2', '2 · (−0,5)')} = 2`, `Höchster Wert gesucht: Das ist der Scheitel, ${xx}<sub>S</sub> = −${fr(M('b'), '2' + M('a'))}.`], ['h(2) = −0,5 · 4 + 4 + 2,5 = 4,5', 'Die Höhe dort durch Einsetzen.']], a: '<b>4,5 m hoch, und zwar 2 m vom Rohr entfernt.</b>' },
+          q3: { tool: 'gl', t: 'Wo trifft der Strahl auf das Wasser?', draw() { mk.hl(0, '#AB2B69'); mk.pt(5, 0, '#AB2B69', 'x = 5', -16); mk.pt(-1, 0, 'var(--ink-3)', '−1', -16); },
+            rows: [[`−0,5${xx}² + 2${xx} + 2,5 = 0`, `Die Höhe 0 ist gegeben, gesucht ist die Stelle. Das ist eine quadratische Gleichung.`], [`${xx}² − 4${xx} − 5 = 0`, 'Mal (−2), damit vor x² eine 1 steht.'], [`${xx} = 2 ± ${SQ('4 + 5')} = 2 ± 3`, 'Kleine Lösungsformel'], [`${xx}<sub>1</sub> = 5, ${xx}<sub>2</sub> = −1`, '']], a: '<b>5 m vom Rohr entfernt.</b> −1 liegt hinter dem Rohr, dort war das Wasser nie. Diese Lösung passt nicht zur Sache.' },
+          q4: { tool: 'gl', t: 'Wo ist der Strahl genau 4 m hoch?', draw() { mk.hl(4, '#AB2B69'); mk.pt(1, 4, '#AB2B69', 'x = 1', -16); mk.pt(3, 4, '#AB2B69', 'x = 3', -16); },
+            rows: [[`−0,5${xx}² + 2${xx} + 2,5 = 4`, 'Die Höhe 4 ist gegeben, gesucht ist die Stelle.'], [`−0,5${xx}² + 2${xx} − 1,5 = 0`, 'Alles auf eine Seite.'], [`${xx}² − 4${xx} + 3 = 0`, 'Mal (−2)'], [`${xx} = 2 ± ${SQ('4 − 3')} = 2 ± 1`, 'Kleine Lösungsformel']], a: '<b>Bei 1 m und bei 3 m.</b> Beide passen: einmal auf dem Weg nach oben, einmal auf dem Weg nach unten. Und 3 m kennst du schon von der ersten Frage. Einsetzen und Gleichung lösen sind Umkehrungen voneinander.' }
+        };
+        const cards = qcards(Object.entries(Q).map(([k, q]) => ({ k, t: q.t, tool: q.tool })), (k, seen) => {
+          mk.clear(); Q[k].draw(); box.innerHTML = ''; box.append(calc(Q[k].rows, Q[k].a)); drawKit(seen);
+          if (seen.size === 4) quiz.hidden = false;
+        });
+        const quiz = h('div', { class: 'tsort', hidden: true }), qitems = [
+          ['Wie lang ist der Bremsweg bei 80 km/h?', 'ein'], ['Bei welchem Preis ist der Gewinn am größten?', 'sch'], ['Wie schnell war ein Auto mit 40 m Anhalteweg?', 'gl'],
+          ['Wann landet der geworfene Ball?', 'gl'], ['Welche Fläche hat das Gehege, wenn eine Seite 6 m lang ist?', 'ein'], ['Wie hoch kommt das Flugzeug beim Parabelflug höchstens?', 'sch']];
+        let right = 0; quiz.append(h('h4', {}, 'Welches Werkzeug passt?'));
+        qitems.forEach(([q, k]) => { const row = h('div', { class: 'tsr' }, h('span', { class: 'tq' }, q)), bb = h('div', { class: 'tsb' }); let done = false;
+          ['ein', 'sch', 'gl'].forEach(t => { const b = h('button', { type: 'button', class: 'tsbtn ' + TOOL[t][1] }, TOOL[t][0]); b.onclick = () => { if (done) return; if (t === k) { done = true; b.classList.add('ok'); row.classList.add('ok'); if (++right === qitems.length) s.done('<b>Alle sechs richtig.</b> Vor jeder Rechnung steht die Frage: Was ist gegeben, was ist gesucht?'); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 700); } }; bb.append(b); });
+          row.append(bb); quiz.append(row); });
+        drawKit(new Set());
+        el.append(cards.el, h('div', { class: 'cols' }, stage(pl.svg), h('div', { class: 'side' }, kit)), box, quiz);
+        cards.pick('q1');
+      }
+    }
+  ]
+});
+/* kleine Szenen für den Einstieg */
+function brakeBars(s) {
+  const W = 640, H = 300, sv = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'plot brkb' }), k = 4.6, X0 = 110;
+  const rows = [[30, 9], [50, 25], [100, 100]].map(([v, b], i) => { const y = 60 + i * 80, g = S('g', {}, sv);
+    S('text', { x: 18, y: y + 6, class: 'lb', text: v + ' km/h' }, g);
+    S('rect', { x: X0, y: y - 16, width: 100 * k, height: 32, rx: 8, fill: 'color-mix(in srgb,var(--ink-3) 10%,transparent)' }, g);
+    const bar = S('rect', { x: X0, y: y - 16, width: 0, height: 32, rx: 8, fill: i === 2 ? '#E5487A' : i === 1 ? '#F2A6C4' : '#F7CBDC' }, g);
+    const car = S('g', {}, g); S('rect', { x: -30, y: y - 12, width: 30, height: 16, rx: 5, fill: '#2F6FD6' }, car); S('circle', { cx: -23, cy: y + 6, r: 4, fill: '#0F1E2E' }, car); S('circle', { cx: -7, cy: y + 6, r: 4, fill: '#0F1E2E' }, car);
+    const t = S('text', { x: X0, y: y + 38, class: 'lb', text: '' }, g); return { b, bar, car, t }; });
+  S('text', { x: W / 2, y: 24, 'text-anchor': 'middle', class: 'lb', style: 'fill:var(--ink-2)', text: 'Bremsweg nach der Faustformel (v : 10)²' }, sv);
+  let t0 = 0; s.tick(dt => { if (!sv.isConnected) return; t0 += dt; const u = clamp(((t0 % 6) - .3) / 2.6, 0, 1), e = 1 - Math.pow(1 - u, 2);
+    rows.forEach(r => { const w = r.b * k * e; r.bar.setAttribute('width', w); r.car.setAttribute('transform', `translate(${X0 + w} 0)`); r.t.textContent = e > .98 ? fmt(r.b, 0) + ' m' : ''; r.t.setAttribute('x', X0 + w - 30); }); });
+  return h('div', { class: 'pxsvg' }, sv);
+}
+function profitMini(s) {
+  const G = q => (q - 1) * (100 - 20 * q), pl = qplot({ x0: .5, x1: 5.5, y0: -40, y1: 100, H: 340, pl: 54, ax: { xt: 1, yt: 20, xl: 'Preis in €', yl: 'Gewinn in €', xc: ' ', yc: ' ' } });
+  pl.path('curve', { stroke: 'var(--gold)', 'stroke-width': 4 }).f(G); const d = grip(pl, 'var(--ink)'), tx = pl.text('top', { class: 'lb', 'text-anchor': 'middle' });
+  let t0 = 0; s.tick(dt => { if (!pl.svg.isConnected) return; t0 += dt; const p = 3 + 1.6 * Math.sin(t0 * .6); d.at(p, G(p)); tx.at(p, G(p), fmt(p, 2) + ' € → ' + fmt(G(p), 0) + ' €', 0, -22); });
+  return h('div', { class: 'pxsvg' }, pl.svg);
+}
+
+/* ================= Reihenfolge und Teile ================= */
+(() => {
+  const ORDER = ['strahl', 'normal', 'pa', 'pc', 'pb', 'detektiv', 'schleuder', 'frage', 'kurz', 'eckchen', 'klein', 'gross', 'praxis', 'wurf', 'brems', 'max', 'training', 'matura'];
+  const PT = { schleuder: 2, frage: 3, kurz: 3, eckchen: 3, klein: 3, gross: 3, praxis: 4, wurf: 4, brems: 4, max: 4, training: 5, matura: 5 };
+  for (let i = ST.length - 1; i >= 0; i--) if (!ORDER.includes(ST[i].id)) ST.splice(i, 1);
+  ST.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); ['praxis', 'max'].forEach(id => { const d = ST.find(q => q.id === id); if (d) d.d3 = true; }); ST.forEach((d, i) => { d.nr = i + 1; if (PT[d.id]) d.part = PT[d.id]; });
+  const pt = n => PARTS.find(p => p.nr === n);
+  Object.assign(pt(2), { sub: 'a, b und c: Jede Zahl der Funktionsgleichung hat ihre eigene Aufgabe. Zum Schluss fliegt eine Meise genau die Parabel, die man eintippt.' });
+  Object.assign(pt(3), { title: 'Quadratische Gleichungen', sub: 'Wo hat die Parabel eine bestimmte Höhe? Vom Eckchen der Babylonier bis zu den beiden Lösungsformeln.' });
+  Object.assign(pt(4), { title: 'Quadratik in der Praxis', sub: 'Springbrunnen, Würfe, Bremswege, Flächen und Preise. Immer wieder dieselben drei Fragen, und für jede gibt es ein Werkzeug.' });
+  Object.assign(pt(5), { title: 'Üben und Matura', sub: 'Den kürzesten Lösungsweg erkennen und Aufgaben im Stil der Matura.' });
+  Object.assign(MODEMAP, { praxis: { L: [0, 1], S: [0, 1] } });
+  Object.assign(KERN, {
+    'praxis:0': { h: 'Überall, wo etwas fliegt, bremst oder optimiert wird, steckt ein x².', s: 'Wurf, Strahl, Bremsweg, Fläche, Gewinn: jedes Mal eine quadratische Funktion.' },
+    'praxis:1': { h: 'Stelle gegeben: einsetzen. Wert gegeben: Gleichung lösen. Höchster Wert: Scheitel.', s: 'Vor jeder Rechnung steht die Frage, was gegeben und was gesucht ist.', v: true }
+  });
+  Object.assign(KERN, {
+    'wurf:0': { h: 'Eine Bahn, vier Fragen.', s: `Abwurf: einsetzen. Gipfel: Scheitel. Weite und 5-m-Stellen: Gleichung lösen.` },
+    'brems:2': { h: 'Weg gegeben, Tempo gesucht: eine quadratische Gleichung.', s: 'Probieren, Ablesen und Rechnen geben 50 km/h. Nur die Formel klappt immer.', v: true },
+    'max:0': { h: 'Bei gleichem Zaun gewinnt das Quadrat.', s: '10 m mal 10 m ergibt 100 m². Mehr Fläche ist mit 40 m Zaun nicht möglich.', v: true },
+    'schleuder:1': { h: `${V('c')} ist die Abwurfhöhe, ${V('b')} die Richtung, ${V('a')} die Wucht.`, s: `Wer fester schießt, bringt ${V('a')} näher an null, und die Bahn wird weiter.` }
+  });
+  REGIE_L.praxis = ['Zuerst die Klasse eigene Beispiele sammeln lassen, dann die Galerie zeigen.', 'Bei „Drei Fragen“ vor jedem Knopf fragen: Was ist gegeben, was ist gesucht? Erst dann aufdecken.'];
+})();
 
 boot();
 

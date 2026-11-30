@@ -1382,6 +1382,92 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
 .qnote b{font:650 .98rem var(--ui)}.qnote p{margin:6px 0 0;font:400 1rem/1.5 var(--serif);color:var(--ink-2)}
 .side .calc{margin:0;padding:6px 16px 14px}.side .calc .cl{grid-template-columns:1fr}
 
+/* ===== Scheitelform und Formen ===== */
+.ka{color:var(--dy)}.kx{color:var(--dx)}.ky{color:var(--gold)}.kc{color:#B7791F}.kn{color:#AB2B69}
+:root[data-theme="dark"] .kc{color:#E3B53C}:root[data-theme="dark"] .kn{color:#F07BB0}
+.sfeq{padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font:400 clamp(1.35rem,2.4vw,1.8rem)/1.3 var(--serif);color:var(--ink)}
+.sfeq small{display:block;margin-top:10px;font:500 .9rem/1.4 var(--ui);color:var(--ink-3)}
+.sfeq.sm{font-size:clamp(1.2rem,2vw,1.5rem)}
+.sfeq .kx,.sfeq .ky,.sfeq .ka{font-weight:600;transition:color .3s}
+.sfrule{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--dx) 10%,var(--panel)),color-mix(in srgb,var(--dy) 9%,var(--panel)));border:1px solid var(--line)}
+.sfrule small{font:600 .72rem var(--ui);letter-spacing:.05em;color:var(--ink-3)}
+.sfrule div{font:400 1.2rem/1.4 var(--serif);margin:6px 0}
+.sfrule p{margin:0;font:500 .86rem/1.45 var(--ui);color:var(--ink-2)}
+.parr{animation:fadeIn .4s both}
+/* Null-Tabelle */
+.ztab{display:grid;gap:4px;margin:4px 0 8px;overflow-x:auto}
+.zr{display:grid;grid-template-columns:minmax(90px,auto) repeat(9,minmax(40px,1fr));gap:4px}
+.zr span{display:grid;place-items:center;height:40px;border-radius:10px;background:var(--panel);border:1px solid var(--line-2);font:500 1rem var(--serif);color:var(--ink-2);transition:background .3s,color .3s}
+.zr .zh{background:var(--panel-2);font-size:.95rem;padding:0 8px}
+.zr span.z{background:var(--dx);color:#fff;border-color:var(--dx);font-weight:650}
+/* Drei Formen */
+.fcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+.fcard{display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);box-shadow:var(--shadow);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s;position:relative;overflow:hidden}
+.fcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fc);opacity:.35;transition:opacity .2s}
+.fcard:hover{transform:translateY(-1px)}
+.fcard.on{border-color:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 18%,transparent),var(--shadow)}
+.fcard.on::before{opacity:1}
+.fcard small{font:650 .74rem var(--ui);letter-spacing:.04em;color:var(--fc)}
+.ff{font:400 clamp(1.05rem,1.7vw,1.28rem)/1.35 var(--serif);min-height:1.4em}
+.fz{font:500 .82rem/1.4 var(--ui);color:var(--ink-3)}
+.fno{font:500 .85rem var(--ui);color:var(--ink-3)}
+@media (max-width:760px){.fcards{grid-template-columns:1fr}}
+/* Formen-Karte */
+.fmap{display:block;width:100%;max-width:860px;height:auto;margin:0 auto}
+.fnode{height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:16px;background:var(--panel);border:2px solid var(--fc);box-shadow:0 10px 24px -16px rgba(15,30,46,.45);text-align:center;padding:6px 10px}
+.fnode small{font:650 .74rem var(--ui);letter-spacing:.04em;color:var(--fc)}
+.fnode div{font:400 1.02rem/1.3 var(--serif);color:var(--ink)}
+.nw{white-space:nowrap}
+.fedge{cursor:pointer;opacity:.35;transition:opacity .25s}
+.fedge:hover,.fedge.seen{opacity:.6}
+.fedge.on{opacity:1}
+.fedge.on .fl{stroke-width:5;stroke-dasharray:10 8;animation:fdash .8s linear infinite}
+@keyframes fdash{to{stroke-dashoffset:-18}}
+.qcards.six{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fway{display:flex;flex-direction:column;gap:2px;margin:14px 0 6px}
+.fway small{font:600 .74rem var(--ui);color:var(--ink-3);letter-spacing:.03em}
+.fway b{font:650 1.15rem var(--ui)}
+/* Abkürzungen */
+.frule{margin:4px 0 12px;padding:18px 22px;border-radius:16px;background:var(--ink);color:var(--panel)}
+.frule small{font:600 .72rem var(--ui);letter-spacing:.05em;opacity:.7}
+.frule div{font:400 clamp(1.3rem,2.3vw,1.7rem)/1.4 var(--serif);margin-top:4px}
+.frule .m{color:inherit}
+.ftr{display:grid;gap:10px}
+.ftr>.btn{justify-self:start}
+.fcount{margin:12px 0;font:500 .92rem var(--ui);color:var(--ink-3)}.fcount b{color:var(--ink);font-size:1.1rem}
+/* Lernzettel */
+.lz{border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow);padding:26px 28px;color:var(--ink)}
+.lz header small{font:600 .72rem var(--ui);letter-spacing:.05em;color:var(--ink-3)}
+.lz h3{font:650 clamp(1.3rem,2.4vw,1.75rem)/1.15 var(--ui);letter-spacing:-.02em;margin:6px 0 18px}
+.lz h4{font:650 1rem var(--ui);margin:0 0 8px}
+.lz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lz3>div{border-radius:14px;padding:14px 16px;border:1.5px solid color-mix(in srgb,var(--fc) 45%,var(--line));background:color-mix(in srgb,var(--fc) 6%,var(--panel))}
+.lz3 small{font:650 .74rem var(--ui);color:var(--fc);letter-spacing:.04em}
+.lz3 p{margin:6px 0 0;font:400 .92rem/1.45 var(--ui);color:var(--ink-2)}
+.lz3 .lzf{font:400 1.08rem/1.35 var(--serif);color:var(--ink)}
+.lz3 .lze{font:400 .95rem/1.35 var(--serif);color:var(--ink-3)}
+.lzn{margin:12px 0 16px;font:400 1rem/1.5 var(--serif);color:var(--ink-2)}
+.lz2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+.lz table{width:100%;border-collapse:collapse;font:400 .9rem/1.4 var(--ui)}
+.lz td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.lz td:last-child{font-family:var(--serif);font-size:.98rem}
+.lz ul{margin:0;padding-left:18px;display:grid;gap:6px;font:400 .95rem/1.45 var(--serif);color:var(--ink-2)}
+.lz ul b{font-family:var(--ui);color:var(--ink);font-weight:600}
+@media (max-width:760px){.lz3,.lz2{grid-template-columns:1fr}.lz{padding:20px}}
+#lzprint{display:none}
+@media print{
+  body.print-lz>*:not(#lzprint){display:none !important}
+  body.print-lz #lzprint{display:block !important}
+  body.print-lz{background:#fff !important;display:block !important;margin:0 !important;padding:0 !important;font-size:12px}
+  body.print-lz #lzprint{width:100% !important;max-width:none !important;position:static !important}
+  #lzprint .lz h3{font-size:20px;margin:4px 0 12px}
+  #lzprint .lz3 .lzf{font-size:15px}#lzprint .lz3 p,#lzprint .lz ul,#lzprint .lz table{font-size:12.5px}
+  #lzprint .lz3,#lzprint .lz2{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr)) !important}#lzprint .lz2{--cols:2}#lzprint .lz td:last-child{font-size:13px}#lzprint .lzn{font-size:13px}
+  #lzprint .lz{box-shadow:none;border:0;padding:0;color:#000}
+  #lzprint .lz3>div{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+
 </style>
 </head>
 <body>
@@ -2979,7 +3065,7 @@ station({
             [`${M('f')}(${xx}) = 3${xx}² − ${xx}`, true], [`${M('g')}(${xx}) = 2${xx} + 5`, false], [`${M('h')}(${xx}) = ${xx} · (${xx} − 4)`, true], [`${M('k')}(${xx}) = 5 − ${xx}²`, true], [`${M('m')}(${xx}) = (${xx} + 1)² − ${xx}²`, false], [`${M('n')}(${xx}) = ${xx}³ + ${xx}²`, false]],
             3, `${xx} · (${xx} − 4) = ${xx}² − 4${xx} ist quadratisch. 5 − ${xx}² auch, hier ist ${M('a')} = −1, ${M('b')} = 0 und ${M('c')} = 5. Die Falle ist (${xx} + 1)² − ${xx}²: Ausmultipliziert bleibt nur 2${xx} + 1 übrig, das ${xx}² hebt sich weg. ${xx}³ + ${xx}² hat den Grad 3.`, () => s.done()));
       },
-      ext: [ext('trivia', 'Warum heißt sie „quadratisch“?', { html: '<p>Das lateinische <i>quadratus</i> heißt viereckig, quadratisch. x² ist die Fläche eines Quadrats mit der Seitenlänge x. Bevor man mit Buchstaben rechnete, hat man solche Aufgaben tatsächlich als Aufgaben über Quadrate und Rechtecke formuliert. Wie das aussah, zeigt Station 10.</p>' }),
+      ext: [ext('trivia', 'Warum heißt sie „quadratisch“?', { html: '<p>Das lateinische <i>quadratus</i> heißt viereckig, quadratisch. x² ist die Fläche eines Quadrats mit der Seitenlänge x. Bevor man mit Buchstaben rechnete, hat man solche Aufgaben tatsächlich als Aufgaben über Quadrate und Rechtecke formuliert. Wie das aussah, zeigt Station 11.</p>' }),
         ext('geschichte', 'Woher das Wort „Parabel“ kommt', { when: 'um 200 v. Chr.', html: '<p>Der griechische Mathematiker Apollonios von Perge schrieb ein großes Werk über Kegelschnitte. Schneidet man einen Kegel mit einer Ebene, die genau so schräg liegt wie seine Seitenlinie, entsteht eine Parabel. Das griechische <i>parabolé</i> heißt „Danebenlegen“, „Vergleich“.</p><p>Dasselbe Wort steckt in der Parabel im Deutschunterricht, einer Erzählung, die etwas mit etwas anderem vergleicht.</p>' })]
     }
   ]
@@ -3854,7 +3940,7 @@ station({
         inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
         el.append(st, h('div', { class: 'exc' }, h('p', { class: 'q' }, 'Löse in ℝ:'), eq, h('div', { class: 'ansrow', style: 'margin-top:12px' }, h('span', {}, 'L ='), inp, btn('Prüfen', check, 'primary'), btn('Neue Gleichung', make)), fb, hint)); make();
       },
-      ext: [ext('video', 'Drei Herleitungen der Formel', { link: 'pqDrei', html: '<p>Für alle, die mehr wollen: drei verschiedene Wege zur selben Formel, darunter die quadratische Ergänzung aus Station 10.</p>' })]
+      ext: [ext('video', 'Drei Herleitungen der Formel', { link: 'pqDrei', html: '<p>Für alle, die mehr wollen: drei verschiedene Wege zur selben Formel, darunter die quadratische Ergänzung aus Station 11.</p>' })]
     }
   ]
 });
@@ -4725,6 +4811,252 @@ function showGame(k) {
 }
 
 
+/* ================= Scheitelform und Formen-Übersicht ================= */
+const KC = { a: 'var(--dy)', s: 'var(--dx)', y: 'var(--gold)', c: '#B7791F', n: '#AB2B69' };
+const nf2 = v => fmt(v, 2);
+/* Gleichungen in drei Formen, farbig */
+function sfHtml(a, xs, ys, noF) {
+  const A = Math.abs(a - 1) < 1e-9 ? '' : Math.abs(a + 1) < 1e-9 ? '−' : `${nf2(a)} · `;
+  const br = Math.abs(xs) < 1e-9 ? xx + '²' : `<span class="nw">(${xx} <span class="kx">${xs > 0 ? '−' : '+'} ${nf2(Math.abs(xs))}</span>)²</span>`;
+  const yt = Math.abs(ys) < 1e-9 ? '' : ` <span class="ky nw">${ys > 0 ? '+' : '−'} ${nf2(Math.abs(ys))}</span>`;
+  return `${noF ? '' : M('f') + '(' + xx + ') = '}<span class="ka">${A}</span>${br}${yt}`;
+}
+function gfHtml(a, b, c, noF) {
+  const A = Math.abs(a - 1) < 1e-9 ? '' : Math.abs(a + 1) < 1e-9 ? '−' : nf2(a);
+  let r = `<span class="ka">${A}</span>${xx}²`;
+  if (Math.abs(b) > 1e-9) r += `${b < 0 ? ' − ' : ' + '}${Math.abs(Math.abs(b) - 1) < 1e-9 ? '' : nf2(Math.abs(b))}${xx}`;
+  if (Math.abs(c) > 1e-9) r += ` <span class="kc">${c < 0 ? '−' : '+'} ${nf2(Math.abs(c))}</span>`;
+  return `${noF ? '' : M('f') + '(' + xx + ') = '}${r}`;
+}
+function pfHtml(a, x1, x2, noF) {
+  const A = Math.abs(a - 1) < 1e-9 ? '' : Math.abs(a + 1) < 1e-9 ? '−' : `${nf2(a)} · `, fx = v => Math.abs(v) < 1e-9 ? xx : `(${xx} <span class="kn">${v > 0 ? '−' : '+'} ${fmt(Math.abs(v), 2)}</span>)`;
+  return `${noF ? '' : M('f') + '(' + xx + ') = '}<span class="ka">${A}</span>${Math.abs(x1 - x2) < 1e-9 ? fx(x1) + '²' : fx(x1) + ' · ' + fx(x2)}`;
+}
+const SUB = (v, s) => `${M(v)}<sub>${s}</sub>`, XS = SUB('x', 'S'), YS = SUB('y', 'S');
+/* Pfeil im Graphen */
+function parrow(pl, g, x1, y1, x2, y2, col, txt, dy = -10) {
+  const X1 = pl.X(x1), Y1 = pl.Y(y1), X2 = pl.X(x2), Y2 = pl.Y(y2), an = Math.atan2(Y2 - Y1, X2 - X1), L = Math.hypot(X2 - X1, Y2 - Y1); if (L < 6) return;
+  const e = S('g', { class: 'parr' }, g);
+  S('line', { x1: X1, y1: Y1, x2: X2 - 9 * Math.cos(an), y2: Y2 - 9 * Math.sin(an), stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round' }, e);
+  S('path', { d: `M${X2} ${Y2}l${-13 * Math.cos(an - .45)} ${-13 * Math.sin(an - .45)}l${13 * Math.cos(an - .45) - 13 * Math.cos(an + .45)} ${13 * Math.sin(an - .45) - 13 * Math.sin(an + .45)}Z`, fill: col }, e);
+  if (txt) S('text', { x: (X1 + X2) / 2, y: (Y1 + Y2) / 2 + dy, 'text-anchor': 'middle', class: 'lb', style: `fill:${col}`, text: txt }, e);
+}
+/* Schnellauswahl: Frage mit drei Antworten */
+function quickPick(items, onAll) {
+  const el = h('div', { class: 'tsort' }); let right = 0;
+  items.forEach(([q, opts, ok]) => { const row = h('div', { class: 'tsr' }, h('span', { class: 'tq', html: q })), bb = h('div', { class: 'tsb' }); let done = false;
+    opts.forEach((o, i) => { const b = h('button', { type: 'button', class: 'tsbtn', html: o }); b.onclick = () => { if (done) return; if (i === ok) { done = true; b.classList.add('ok', 'tl-s'); row.classList.add('ok'); if (++right === items.length && onAll) onAll(); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 700); } }; bb.append(b); });
+    row.append(bb); el.append(row); });
+  return el;
+}
+
+station({
+  id: 'sform', part: 2, short: 'Die Scheitelform', title: 'Die Scheitelform: den Scheitel direkt ablesen',
+  hook: { q: 'Gibt es eine Schreibweise, in der man den Scheitel einer Parabel sofort sieht?', t: 'Ja. Man baut die Parabel aus der Normalparabel: verschieben, strecken, noch einmal verschieben. Jeder dieser Handgriffe hinterlässt eine Zahl in der Gleichung, und am Ende steht der Scheitel mitten drin.' },
+  steps: [
+    {
+      t: 'Aus x² wird die Scheitelform', kind: 'entdecke', why: `Die Normalparabel ${M('y')} = ${xx}² hat ihren Scheitel in (0 | 0). Drei Handgriffe bringen sie an jede beliebige Stelle. Tippe die drei Schritte der Reihe nach an und schau, was sich in der Gleichung ändert.`,
+      task: 'Zieh danach den Scheitel und den rosa Griff so, dass deine Parabel auf der grünen Zielparabel liegt.',
+      build(el, s) {
+        const pl = qplot({ x0: -6, x1: 6, y0: -5, y1: 7, H: 440 }); ghost(pl);
+        const tgt = { a: -.5, xs: -2, ys: 4 }, Ft = x => tgt.a * (x - tgt.xs) ** 2 + tgt.ys;
+        pl.path('under', { stroke: 'var(--rise)', 'stroke-width': 3.5, 'stroke-dasharray': '10 7', opacity: .8 }).f(Ft);
+        pl.text('top', { class: 'lb', style: 'fill:var(--rise)', 'text-anchor': 'middle' }).at(-2, 4, 'Ziel', 0, -14);
+        let cur = { a: 1, xs: 0, ys: 0 }, busy = false;
+        const curve = pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 4 }), ar = S('g', {}, pl.g.top);
+        const gS = grip(pl, KC.s), gA = grip(pl, KC.a), vl = pl.line('over', { stroke: KC.s, 'stroke-width': 1.6, 'stroke-dasharray': '4 5' });
+        const eq = h('div', { class: 'sfeq' }), cap = h('div', { class: 'say' });
+        const draw = () => { const p = cur; curve.f(x => p.a * (x - p.xs) ** 2 + p.ys); gS.at(p.xs, p.ys); gA.at(p.xs + 1, p.ys + p.a); vl.to(p.xs, -5, p.xs, 7); eq.innerHTML = sfHtml(p.a, p.xs, p.ys) + `<small>Scheitel S(<span class="kx">${nf2(p.xs)}</span> | <span class="ky">${nf2(p.ys)}</span>)</small>`; };
+        const go = (p, done) => { const from = Object.assign({}, cur); busy = true; tween(1.1, u => { const e = ease(u); cur = { a: lerp(from.a, p.a, e), xs: lerp(from.xs, p.xs, e), ys: lerp(from.ys, p.ys, e) }; draw(); }, () => { cur = Object.assign({}, p); draw(); busy = false; done && done(); }); };
+        const ST3 = {
+          s1: { p: { a: 1, xs: 3, ys: 0 }, arr: () => parrow(pl, ar, 0, -.6, 3, -.6, KC.s, '3 nach rechts', 22), c: `<b>Aus ${xx}² wird (${xx} − 3)².</b><small>Jeder Punkt wandert 3 nach rechts, auch der Scheitel. Warum steht ein Minus da? Bei ${xx} = 3 muss die Klammer null werden, so wie ${xx}² bei ${xx} = 0 null ist: (3 − 3)² = 0.</small>` },
+          s2: { p: { a: .5, xs: 3, ys: 0 }, arr: () => { parrow(pl, ar, 4.2, 1, 4.2, .5, KC.a, 'halb so hoch', 0); }, c: `<b>Der Faktor ${M('a')} = 0,5 staucht die Parabel.</b><small>Jeder Funktionswert wird halbiert, genau wie bei ${M('a')} · ${xx}². Der Scheitel bleibt liegen, denn dort ist die Klammer null, und 0,5 · 0 = 0.</small>` },
+          s3: { p: { a: .5, xs: 3, ys: -2 }, arr: () => parrow(pl, ar, 3, 0, 3, -2, KC.y, '2 nach unten', 0), c: `<b>Zum Schluss alles um 2 nach unten.</b><small>Das wirkt wie ${M('c')} bei ${xx}² + ${M('c')}. Jetzt steht der Scheitel S(3 | −2) direkt in der Gleichung: 3 in der Klammer, −2 am Ende.</small>` }
+        };
+        const cards = qcards([{ k: 's1', t: 'Nach rechts schieben', s: 'Schritt 1', ic: '<b class="qv">1</b>' }, { k: 's2', t: 'Strecken oder stauchen', s: 'Schritt 2', ic: '<b class="qv">2</b>' }, { k: 's3', t: 'Nach oben oder unten', s: 'Schritt 3', ic: '<b class="qv">3</b>' }], k => {
+          const prev = { s1: { a: 1, xs: 0, ys: 0 }, s2: ST3.s1.p, s3: ST3.s2.p }[k]; ar.innerHTML = ''; cur = Object.assign({}, prev); draw(); cap.innerHTML = ST3[k].c; setTimeout(() => { ST3[k].arr(); go(ST3[k].p); }, 250);
+        });
+        const rule = h('div', { class: 'sfrule', html: `<small>Die Scheitelform</small><div>${M('f')}(${xx}) = <span class="ka">${M('a')}</span> · (${xx} − <span class="kx">${XS}</span>)² + <span class="ky">${YS}</span></div><p>Scheitel S(<span class="kx">${XS}</span> | <span class="ky">${YS}</span>), Öffnung und Streckung <span class="ka">${M('a')}</span></p>` });
+        const check = () => { if (Math.abs(cur.a - tgt.a) < 1e-9 && Math.abs(cur.xs - tgt.xs) < 1e-9 && Math.abs(cur.ys - tgt.ys) < 1e-9) s.done(`<b>Getroffen: ${sfHtml(-.5, -2, 4, true)}.</b> Der Scheitel (−2 | 4) steckt als „+ 2“ in der Klammer und als „+ 4“ am Ende.`); };
+        handles(pl, [{ at: () => [cur.xs, cur.ys], move: (x, y) => { if (busy) return; ar.innerHTML = ''; cur.xs = snap(x, .5, -5, 5); cur.ys = snap(y, .5, -4.5, 6.5); draw(); check(); } },
+          { at: () => [cur.xs + 1, cur.ys + cur.a], move: (x, y) => { if (busy) return; ar.innerHTML = ''; let a = snap(y - cur.ys, .25, -3, 3); if (Math.abs(a) < .1) a = cur.a > 0 ? .25 : -.25; cur.a = a; draw(); check(); } }]);
+        const reset = btn('Zurück zu x²', () => { ar.innerHTML = ''; go({ a: 1, xs: 0, ys: 0 }); cap.innerHTML = ''; });
+        el.append(cards.el, h('div', { class: 'cols' }, stage(pl.svg, toolbar(reset, h('span', { class: 'ghint' }, 'Blauer Griff: Scheitel. Rosa Griff: a.'))), h('div', { class: 'side' }, eq, rule)), h('div', { class: 'block' }, cap)); draw();
+      },
+      ext: [ext('tueftler', 'Die Scheitelform aus der allgemeinen Form herleiten', { html: `<p>Mit der quadratischen Ergänzung aus dem „fehlenden Eckchen“ lässt sich jede Funktion a·x² + b·x + c in die Scheitelform bringen:</p><p>a·x² + b·x + c = a·(x² + (b/a)·x) + c = a·(x + b/(2a))² − b²/(4a) + c</p><p>Daran sieht man: x<sub>S</sub> = −b/(2a) und y<sub>S</sub> = c − b²/(4a). Genau die Formel für die Symmetrieachse aus Station 5.</p>` })]
+    },
+    {
+      t: 'Warum steht in der Klammer ein Minus?', kind: 'denke', why: `Der häufigste Fehler bei der Scheitelform: Aus (${xx} + 2)² wird ein Scheitel bei +2 gelesen. Schieb den Regler und schau, wo die Klammer null wird.`,
+      task: 'Lies bei allen vier Gleichungen den Scheitel ab.',
+      build(el, s) {
+        let xs = 3; const pl = qplot({ x0: -5, x1: 5, y0: -1, y1: 9, H: 340 }); ghost(pl);
+        const cv = pl.path('curve', { stroke: KC.s, 'stroke-width': 4 }), d0 = pl.dot('top', { fill: KC.s, r: 8 });
+        const tb = h('div', { class: 'ztab' }), eq = h('div', { class: 'sfeq sm' });
+        const upd = () => { cv.f(x => (x - xs) ** 2); d0.at(xs, 0); eq.innerHTML = `${M('y')} = ${Math.abs(xs) < 1e-9 ? xx + '²' : `(${xx} <span class="kx">${xs > 0 ? '−' : '+'} ${fmt(Math.abs(xs), 0)}</span>)²`}<small>Die Klammer wird null bei ${xx} = <span class="kx">${fmt(xs, 0)}</span>. Dort liegt der Scheitel.</small>`;
+          tb.innerHTML = ''; const r1 = h('div', { class: 'zr' }, h('span', { class: 'zh', html: xx })), r2 = h('div', { class: 'zr' }, h('span', { class: 'zh', html: Math.abs(xs) < 1e-9 ? xx + '²' : `(${xx} ${xs > 0 ? '−' : '+'} ${fmt(Math.abs(xs), 0)})²` }));
+          for (let x = -4; x <= 4; x++) { const z = x === xs; r1.append(h('span', { class: z ? 'z' : '' }, fmt(x, 0))); r2.append(h('span', { class: z ? 'z' : '' }, fmt((x - xs) ** 2, 0))); }
+          tb.append(r1, r2); };
+        const sl = slider(XS, -4, 4, 1, xs, v => { xs = v; upd(); }, v => fmt(v, 0));
+        el.append(h('div', { class: 'cols' }, stage(pl.svg, toolbar(sl)), h('div', { class: 'side' }, eq)), tb,
+          h('p', { class: 'qlead' }, 'Wo liegt der Scheitel?'),
+          quickPick([
+            [`${M('f')}(${xx}) = (${xx} − 5)² + 1`, ['S(5 | 1)', 'S(−5 | 1)', 'S(1 | 5)'], 0],
+            [`${M('f')}(${xx}) = (${xx} + 4)² − 3`, ['S(4 | −3)', 'S(−4 | −3)', 'S(−4 | 3)'], 1],
+            [`${M('f')}(${xx}) = 2 · (${xx} + 1)²`, ['S(1 | 0)', 'S(2 | −1)', 'S(−1 | 0)'], 2],
+            [`${M('f')}(${xx}) = −${xx}² + 6`, ['S(0 | 6)', 'S(6 | 0)', 'S(0 | −6)'], 0]], () => s.done('<b>Alle vier richtig.</b> In der Klammer steht immer das Gegenteil des Scheitels: (x − 5) heißt 5, (x + 4) heißt −4.')));
+        upd();
+      }
+    },
+    {
+      t: 'Hin und zurück rechnen', kind: 'rechne', why: 'Dieselbe Parabel lässt sich in zwei Formen anschreiben. Die allgemeine Form zeigt den Schnitt mit der y-Achse (0 | c), die Scheitelform den Scheitel. Beide Richtungen gehen mit Werkzeugen, die du schon hast.',
+      task: 'Rechne beide Übungen.',
+      build(el, s) {
+        const pl = qplot({ x0: -1.5, x1: 7, y0: -3, y1: 5.5, H: 320 }); const F = x => .5 * (x - 3) ** 2 - 2;
+        pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 3.5 }).f(F); const mk = marks(pl);
+        const box = h('div', { class: 'qbox' }), ex = h('div', {}), ok = new Set();
+        const W = {
+          hin: { t: 'Scheitelform → allgemeine Form', s: 'ausmultiplizieren', ic: '<b class="qv">→</b>', draw() { mk.pt(3, -2, KC.s, 'S(3 | −2)', 22); },
+            rows: [[sfHtml(.5, 3, -2), 'Gegeben'], [`= 0,5 · (${xx}² − 6${xx} + 9) − 2`, '2. binomische Formel: (x − 3)² = x² − 6x + 9'], [`= 0,5${xx}² − 3${xx} + 4,5 − 2`, 'Klammer mit 0,5 multiplizieren'], [gfHtml(.5, -3, 2.5), 'Zusammenfassen']], a: '<b>a bleibt 0,5.</b> Jetzt sieht man c = 2,5, den Schnittpunkt mit der y-Achse.',
+            q: () => numq(`Schreib ${sfHtml(2, 1, 3)} in der allgemeinen Form ${M('a')}${xx}² + ${M('b')}${xx} + ${M('c')} an.`, [{ l: `${M('a')} =`, a: 2 }, { l: `${M('b')} =`, a: -4 }, { l: `${M('c')} =`, a: 5 }], `2 · (x² − 2x + 1) + 3 = 2x² − 4x + 2 + 3 = 2x² − 4x + 5.`, () => { ok.add('hin'); fin(); }) },
+          zur: { t: 'Allgemeine Form → Scheitelform', s: `${XS} = −b : (2a), dann einsetzen`, ic: '<b class="qv">←</b>', draw() { mk.pt(0, 2.5, KC.c, '(0 | 2,5)', -14, 'start'); mk.v(3, -2, KC.s); mk.pt(3, -2, KC.s, 'S(3 | −2)', 22); },
+            rows: [[gfHtml(.5, -3, 2.5), 'Gegeben: a = 0,5, b = −3'], [`${XS} = −${fr('−3', '2 · 0,5')} = 3`, 'Symmetrieachse aus Station 5'], [`${YS} = ${M('f')}(3) = 0,5 · 9 − 9 + 2,5 = −2`, 'Einsetzen'], [sfHtml(.5, 3, -2), 'a bleibt, S einsetzen']], a: '<b>Das ist der schnellste Weg zur Scheitelform:</b> Scheitelstelle mit der Formel, Scheitelhöhe durch Einsetzen.',
+            q: () => numq(`Bring ${gfHtml(2, -8, 5)} in die Scheitelform ${M('a')} · (${xx} − ${XS})² + ${YS}.`, [{ l: `${M('a')} =`, a: 2 }, { l: `${XS} =`, a: 2 }, { l: `${YS} =`, a: -3 }], `${XS} = 8 : 4 = 2, ${YS} = 2 · 4 − 16 + 5 = −3. Also f(x) = 2 · (x − 2)² − 3.`, () => { ok.add('zur'); fin(); }) }
+        };
+        const fin = () => { if (ok.size === 2) s.done('<b>Hin und zurück.</b> Ausmultiplizieren führt zur allgemeinen Form, die Scheitelformel zurück zur Scheitelform.'); };
+        const qs = {};
+        const cards = qcards(Object.entries(W).map(([k, w]) => ({ k, t: w.t, s: w.s, ic: w.ic })), k => { mk.clear(); W[k].draw(); box.innerHTML = ''; box.append(calc(W[k].rows, W[k].a)); ex.innerHTML = ''; if (!qs[k]) qs[k] = W[k].q(); ex.append(qs[k]); });
+        el.append(cards.el, h('div', { class: 'cols' }, stage(pl.svg), h('div', { class: 'side' }, box)), ex); cards.pick('hin');
+      }
+    }
+  ]
+});
+
+/* ================= Drei Formen, ein Graph (nach den Lösungsformeln) ================= */
+const FEX = { a: .5, xs: 3, ys: -2, b: -3, c: 2.5, x1: 1, x2: 5 };
+station({
+  id: 'formen', part: 3, short: 'Drei Formen, ein Graph', title: 'Drei Formen, ein Graph: der Lernzettel',
+  hook: { q: 'Warum schreibt man dieselbe Parabel auf drei verschiedene Arten an?', t: 'Weil jede Form eine andere Frage sofort beantwortet. Die allgemeine Form zeigt, wo die Parabel die y-Achse schneidet, die Scheitelform den höchsten oder tiefsten Punkt, die Nullstellenform die Schnittpunkte mit der x-Achse. Wer zwischen den Formen wechseln kann, rechnet weniger.' },
+  steps: [
+    {
+      t: 'Drei Formen, eine Parabel', kind: 'entdecke', why: 'Zieh den Scheitel und stell mit dem Regler a ein. Alle drei Gleichungen beschreiben immer dieselbe Parabel. Tippe eine Form an: Im Graphen leuchtet auf, was man an ihr direkt ablesen kann.',
+      task: 'Tippe alle drei Formen an und schieb die Parabel so, dass die Nullstellenform verschwindet.',
+      build(el, s) {
+        let a = .5, xs = 3, ys = -2, form = 's', noZero = false; const seen = new Set();
+        const pl = qplot({ x0: -4, x1: 9, y0: -6, y1: 7, H: 440 }), cv = pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 4 }), mk = marks(pl), gS = grip(pl, KC.s);
+        const cards = {}, wrap = h('div', { class: 'fcards' });
+        const DEF = { g: ['Allgemeine Form', 'zeigt direkt: den Schnittpunkt mit der y-Achse (0 | c)', KC.c], s: ['Scheitelform', 'zeigt direkt: den Scheitel S', KC.s], n: ['Nullstellenform', 'zeigt direkt: die Nullstellen', KC.n] };
+        Object.entries(DEF).forEach(([k, [t, z, col]]) => { const f = h('div', { class: 'ff' }), c = h('button', { type: 'button', class: 'fcard', style: `--fc:${col}` }, h('small', {}, t), f, h('span', { class: 'fz' }, z)); c.onclick = () => { form = k; seen.add(k); upd(); }; cards[k] = { c, f }; wrap.append(c); });
+        const upd = () => {
+          const b = -2 * a * xs, c = a * xs * xs + ys, D = -ys / a; cv.f(x => a * (x - xs) ** 2 + ys); gS.at(xs, ys); mk.clear();
+          cards.g.f.innerHTML = gfHtml(a, b, c); cards.s.f.innerHTML = sfHtml(a, xs, ys);
+          if (D < -1e-9) { cards.n.f.innerHTML = '<span class="fno">gibt es nicht: keine Nullstellen</span>'; noZero = true; }
+          else { const r = Math.sqrt(Math.max(0, D)), x1 = xs - r, x2 = xs + r, nice = Math.abs(r * 100 - Math.round(r * 100)) < 1e-6; cards.n.f.innerHTML = pfHtml(a, x1, x2) + (nice ? '' : ' <span class="fno">(gerundet)</span>'); }
+          Object.entries(cards).forEach(([k, q]) => q.c.classList.toggle('on', k === form));
+          if (form === 'g') { mk.pt(0, c, KC.c, `(0 | ${nf2(c)})`, -14, 'start'); }
+          if (form === 's') { mk.v(xs, ys, KC.s); mk.pt(xs, ys, KC.s, `S(${nf2(xs)} | ${nf2(ys)})`, ys > 4 ? 26 : -16); }
+          if (form === 'n') { if (D >= -1e-9) { const r = Math.sqrt(Math.max(0, D)); mk.hl(0, KC.n); [xs - r, xs + r].forEach(x => mk.pt(x, 0, KC.n, fmt(x, 2), -16)); } }
+          if (seen.size === 3 && noZero) s.done('<b>Genau.</b> Liegt der Scheitel auf der falschen Seite der x-Achse, gibt es keine Nullstellen, und die Nullstellenform lässt sich nicht anschreiben. Die anderen beiden Formen gibt es immer.');
+        };
+        handles(pl, [{ at: () => [xs, ys], move: (x, y) => { xs = snap(x, .5, -3, 8); ys = snap(y, .5, -5.5, 6); upd(); } }]);
+        const sl = slider(M('a'), -2, 2, .25, a, v => { a = Math.abs(v) < .1 ? .25 : v; upd(); });
+        seen.add('s');
+        el.append(wrap, stage(pl.svg, toolbar(sl, h('span', { class: 'ghint' }, 'Den Scheitel kannst du direkt im Graphen ziehen.')))); upd();
+      }
+    },
+    {
+      t: 'Von einer Form in die andere', kind: 'verstehe', why: `Sechs Wege führen zwischen den drei Formen hin und her. Alle Beispiele gehören zur selben Parabel: ${sfHtml(.5, 3, -2)}. Tippe einen Pfeil an.`,
+      task: 'Sieh dir mindestens vier Wege an.',
+      build(el, s) {
+        const W = 760, H = 320, sv = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'plot fmap' }), box = h('div', { class: 'qbox' });
+        const N = { g: { x: 380, y: 52, t: 'Allgemeine Form', f: gfHtml(.5, -3, 2.5), col: KC.c }, s: { x: 140, y: 266, t: 'Scheitelform', f: sfHtml(.5, 3, -2), col: KC.s }, n: { x: 620, y: 266, t: 'Nullstellenform', f: pfHtml(.5, 1, 5), col: KC.n } };
+        const P = {
+          'sg': { t: 'ausmultiplizieren', rows: [[sfHtml(.5, 3, -2), ''], [`= 0,5 · (${xx}² − 6${xx} + 9) − 2`, 'binomische Formel'], [`= ${gfHtml(.5, -3, 2.5, true)}`, '']], a: 'Geht immer. Binomische Formel, dann zusammenfassen.' },
+          'gs': { t: `${XS} = −b : (2a)`, rows: [[`${XS} = −${fr('−3', '2 · 0,5')} = 3`, 'Scheitelstelle mit der Formel'], [`${YS} = ${M('f')}(3) = −2`, 'Scheitelhöhe durch Einsetzen'], [sfHtml(.5, 3, -2), 'a bleibt gleich']], a: 'Der schnellste Weg. Alternativ geht es mit der quadratischen Ergänzung.' },
+          'gn': { t: 'Lösungsformel', rows: [[`0,5${xx}² − 3${xx} + 2,5 = 0`, 'Nullstellen gesucht'], [`${xx}² − 6${xx} + 5 = 0`, 'durch a = 0,5 dividieren'], [`${xx} = 3 ± ${SQ('9 − 5')} = 3 ± 2`, 'kleine Lösungsformel'], [pfHtml(.5, 1, 5), 'a vor die Klammern']], a: 'Klappt nur, wenn es Nullstellen gibt. Das a nicht vergessen.' },
+          'ng': { t: 'ausmultiplizieren', rows: [[pfHtml(.5, 1, 5), ''], [`= 0,5 · (${xx}² − 5${xx} − ${xx} + 5)`, 'jeder mit jedem'], [`= ${gfHtml(.5, -3, 2.5, true)}`, '']], a: 'Geht immer, wenn die Nullstellenform da ist.' },
+          'sn': { t: 'Wurzel ziehen', rows: [[`0,5 · (${xx} − 3)² − 2 = 0`, 'Nullstellen gesucht'], [`(${xx} − 3)² = 4`, '+ 2, dann durch 0,5'], [`${xx} − 3 = ±2`, 'Wurzel ziehen, beide Vorzeichen'], [`${xx}<sub>1</sub> = 1, ${xx}<sub>2</sub> = 5`, '']], a: 'Ohne Lösungsformel! Kurz: x = x<sub>S</sub> ± √(−y<sub>S</sub> : a).' },
+          'ns': { t: 'Mitte der Nullstellen', rows: [[`${XS} = ${fr('1 + 5', '2')} = 3`, 'Der Scheitel liegt genau in der Mitte.'], [`${YS} = ${M('f')}(3) = 0,5 · 2 · (−2) = −2`, 'Einsetzen'], [sfHtml(.5, 3, -2), '']], a: 'Symmetrie: Die Achse geht genau durch die Mitte der beiden Nullstellen.' }
+        };
+        const arrows = {}, NAME = { g: 'allgemeine Form', s: 'Scheitelform', n: 'Nullstellenform' };
+        const edge = (from, to) => { const A = N[from], B = N[to], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, off = 13, sh = Math.abs(dy) < 1 ? .27 : .3;
+          const x1 = A.x + dx * sh + nx * off, y1 = A.y + dy * sh + ny * off, x2 = A.x + dx * (1 - sh) + nx * off, y2 = A.y + dy * (1 - sh) + ny * off, an = Math.atan2(y2 - y1, x2 - x1), col = N[to].col;
+          const g = S('g', { class: 'fedge' }, sv);
+          S('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 22 }, g);
+          S('line', { x1, y1, x2: x2 - 6 * Math.cos(an), y2: y2 - 6 * Math.sin(an), stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round', class: 'fl' }, g);
+          S('path', { d: `M${x2} ${y2}l${-13 * Math.cos(an - .42)} ${-13 * Math.sin(an - .42)}L${x2 - 13 * Math.cos(an + .42)} ${y2 - 13 * Math.sin(an + .42)}Z`, fill: col }, g);
+          g.addEventListener('click', () => cards.pick(from + to)); arrows[from + to] = g; };
+        ['sg', 'gs', 'gn', 'ng', 'sn', 'ns'].forEach(k => edge(k[0], k[1]));
+        const cards = qcards(['sg', 'gs', 'gn', 'ng', 'sn', 'ns'].map(k => ({ k, t: `${NAME[k[0]]} → ${NAME[k[1]]}`, s: P[k].t, ic: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' })), (k, seen2) => {
+          Object.entries(arrows).forEach(([q, a]) => { a.classList.toggle('on', q === k); a.classList.toggle('seen', seen2.has(q)); });
+          box.innerHTML = ''; box.append(h('div', { class: 'fway' }, h('small', {}, `${N[k[0]].t} → ${N[k[1]].t}`), h('b', { html: P[k].t })), calc(P[k].rows, P[k].a));
+          if (seen2.size >= 4) s.done('<b>Vier Wege.</b> Ausmultiplizieren geht immer. Für den Scheitel genügt die Scheitelformel, für die Nullstellen die Lösungsformel oder das Wurzelziehen.');
+        }, { cls: 'six' });
+        Object.values(N).forEach(n => { const fo = S('foreignObject', { x: n.x - 125, y: n.y - 38, width: 250, height: 76 }, sv); fo.append(h('div', { class: 'fnode', style: `--fc:${n.col}` }, h('small', {}, n.t), h('div', { html: n.f }))); });
+        el.append(stage(sv), cards.el, box); cards.pick('gs');
+      }
+    },
+    {
+      t: 'Schnell gerechnet', kind: 'rechne', why: 'Vier Abkürzungen sparen bei Tests und bei der Matura viel Zeit. Wähle eine aus, lies die Regel und das Beispiel, dann probier sie an neuen Zahlen.',
+      task: 'Löse drei Aufgaben mit den Abkürzungen.',
+      build(el, s) {
+        let right = 0; const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        const T = {
+          pq: { t: `Scheitel von ${xx}² + ${M('p')}${xx} + ${M('q')}`, rule: `S(−${fr(M('p'), '2')} | ${M('q')} − (${fr(M('p'), '2')})²)`, ex: [[`${xx}² − 6${xx} + 5`, 'p = −6, q = 5'], [`${XS} = −${fr('−6', '2')} = 3`, ''], [`${YS} = 5 − 3² = −4`, ''], ['S(3 | −4)', '']],
+            gen() { const xs = pick([-4, -3, -2, -1, 1, 2, 3, 4]), ys = R(-6, 6), p = -2 * xs, q = xs * xs + ys; return { q: `Scheitel von ${gfHtml(1, p, q)}?`, f: [{ l: `${XS} =`, a: xs }, { l: `${YS} =`, a: ys }], w: `${XS} = −(${fmt(p, 0)}) : 2 = ${fmt(xs, 0)}, ${YS} = ${fmt(q, 0)} − ${fmt(xs * xs, 0)} = ${fmt(ys, 0)}` }; } },
+          abc: { t: `Scheitel von ${M('a')}${xx}² + ${M('b')}${xx} + ${M('c')}`, rule: `${XS} = −${fr(M('b'), '2' + M('a'))}, ${YS} = ${M('f')}(${XS})`, ex: [[`2${xx}² + 8${xx} + 3`, 'a = 2, b = 8'], [`${XS} = −${fr('8', '2 · 2')} = −2`, ''], [`${YS} = 2 · 4 − 16 + 3 = −5`, 'einsetzen'], ['S(−2 | −5)', '']],
+            gen() { const a = pick([2, -1, 3, -2, .5, -.5]), xs = pick([-3, -2, -1, 1, 2, 3]), ys = R(-5, 5), b = -2 * a * xs, c = a * xs * xs + ys; return { q: `Scheitel von ${gfHtml(a, b, c)}?`, f: [{ l: `${XS} =`, a: xs }, { l: `${YS} =`, a: ys }], w: `${XS} = −(${nf2(b)}) : (2 · ${nf2(a)}) = ${fmt(xs, 0)}, ${YS} = f(${fmt(xs, 0)}) = ${fmt(ys, 0)}` }; } },
+          sn: { t: 'Nullstellen aus der Scheitelform', rule: `${xx} = ${XS} ± ${SQ('−' + YS + ' : ' + M('a'))}`, ex: [[sfHtml(2, 1, -8), ''], [`${xx} = 1 ± ${SQ('8 : 2')} = 1 ± 2`, ''], [`${xx}<sub>1</sub> = −1, ${xx}<sub>2</sub> = 3`, ''], ['Steht unter der Wurzel etwas Negatives, gibt es keine Nullstellen.', '']],
+            gen() { const a = pick([1, 2, -1, .5, -2]), xs = R(-3, 3), d = pick([1, 2, 3]), ys = -a * d * d; return { q: `Nullstellen von ${sfHtml(a, xs, ys)}? (kleinere zuerst)`, f: [{ l: `${xx}<sub>1</sub> =`, a: xs - d }, { l: `${xx}<sub>2</sub> =`, a: xs + d }], w: `${xx} = ${fmt(xs, 0)} ± √(${nf2(-ys)} : ${nf2(a)}) = ${fmt(xs, 0)} ± ${d}` }; } },
+          ns: { t: 'Scheitel aus den Nullstellen', rule: `${XS} = ${fr(xx + '<sub>1</sub> + ' + xx + '<sub>2</sub>', '2')}, dann ${YS} = ${M('f')}(${XS})`, ex: [[pfHtml(1, -2, 6), 'Nullstellen −2 und 6'], [`${XS} = ${fr('−2 + 6', '2')} = 2`, 'Mitte'], [`${YS} = (2 + 2)(2 − 6) = −16`, 'einsetzen'], ['S(2 | −16)', '']],
+            gen() { const a = pick([1, -1, 2, .5]), x1 = R(-5, 1), x2 = x1 + 2 * R(1, 4), xs = (x1 + x2) / 2, ys = a * (xs - x1) * (xs - x2); return { q: `Scheitel von ${pfHtml(a, x1, x2)}?`, f: [{ l: `${XS} =`, a: xs }, { l: `${YS} =`, a: ys }], w: `${XS} = (${fmt(x1, 0)} + ${fmt(x2, 0)}) : 2 = ${fmt(xs, 0)}, ${YS} = f(${fmt(xs, 0)}) = ${nf2(ys)}` }; } }
+        };
+        const box = h('div', { class: 'fquick' }), cnt = h('div', { class: 'fcount' });
+        const showCnt = () => { cnt.innerHTML = `<b>${right}</b> von 3 Aufgaben gelöst`; };
+        const cards = qcards(Object.entries(T).map(([k, t]) => ({ k, t: t.t, s: 'Abkürzung', ic: '<svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' })), k => {
+          const t = T[k], tr = h('div', { class: 'ftr' });
+          const next = () => { const g = t.gen(); tr.innerHTML = ''; tr.append(numq(g.q, g.f, g.w, () => { right++; showCnt(); if (right >= 3) s.done('<b>Drei Aufgaben gelöst.</b> Mit den Abkürzungen geht es ohne große Formel.'); }), btn('Neue Aufgabe', next)); };
+          box.innerHTML = ''; box.append(h('div', { class: 'frule' }, h('small', {}, 'Regel'), h('div', { html: t.rule })), calc(t.ex.map(r => [r[0], r[1]]), null), h('p', { class: 'qlead' }, 'Jetzt du:'), tr); next();
+        });
+        el.append(cards.el, box, cnt); showCnt(); cards.pick('pq');
+      }
+    },
+    {
+      t: 'Der Lernzettel', kind: 'verstehe', why: 'Alles auf einem Blatt: die drei Formen, die Wege dazwischen, die Abkürzungen und die typischen Fehler. Zum Ausdrucken oder als PDF zum Lernen.',
+      build(el) {
+        const lz = h('article', { class: 'lz' });
+        lz.innerHTML = `
+<header><small>OpenMath · 5. Klasse · Quadratische Funktionen</small><h3>Lernzettel: drei Formen und ihre Abkürzungen</h3></header>
+<section class="lz3">
+  <div style="--fc:${KC.c}"><small>Allgemeine Form</small><p class="lzf">${M('f')}(${xx}) = ${M('a')}${xx}² + ${M('b')}${xx} + ${M('c')}</p><p>Direkt ablesbar: <b>(0 | ${M('c')})</b>, Schnitt mit der y-Achse</p><p class="lze">0,5${xx}² − 3${xx} + 2,5</p></div>
+  <div style="--fc:${KC.s}"><small>Scheitelform</small><p class="lzf">${M('f')}(${xx}) = ${M('a')} · (${xx} − ${XS})² + ${YS}</p><p>Direkt ablesbar: <b>Scheitel S(${XS} | ${YS})</b></p><p class="lze">0,5 · (${xx} − 3)² − 2</p></div>
+  <div style="--fc:${KC.n}"><small>Nullstellenform</small><p class="lzf">${M('f')}(${xx}) = ${M('a')} · (${xx} − ${xx}<sub>1</sub>) · (${xx} − ${xx}<sub>2</sub>)</p><p>Direkt ablesbar: <b>Nullstellen ${xx}<sub>1</sub>, ${xx}<sub>2</sub></b>. Gibt es nur, wenn es Nullstellen gibt.</p><p class="lze">0,5 · (${xx} − 1) · (${xx} − 5)</p></div>
+</section>
+<p class="lzn">In allen drei Formen ist <b>${M('a')}</b> dieselbe Zahl: ${M('a')} &gt; 0 nach oben offen, ${M('a')} &lt; 0 nach unten offen.</p>
+<section class="lz2">
+  <div><h4>Umrechnen</h4><table><tr><td>Scheitelform → allgemeine Form</td><td>ausmultiplizieren (binomische Formel)</td></tr><tr><td>allgemeine Form → Scheitelform</td><td>${XS} = −${fr(M('b'), '2' + M('a'))}, ${YS} = ${M('f')}(${XS})</td></tr><tr><td>allgemeine Form → Nullstellen</td><td>durch ${M('a')} dividieren, kleine Lösungsformel</td></tr><tr><td>Scheitelform → Nullstellen</td><td>${xx} = ${XS} ± ${SQ('−' + YS + ' : ' + M('a'))}</td></tr><tr><td>Nullstellen → Scheitel</td><td>${XS} = Mitte der Nullstellen</td></tr><tr><td>Nullstellenform → allgemeine Form</td><td>ausmultiplizieren</td></tr></table></div>
+  <div><h4>Abkürzungen</h4><ul><li><b>${xx}² + ${M('p')}${xx} + ${M('q')}</b>: S(−${fr(M('p'), '2')} | ${M('q')} − (${fr(M('p'), '2')})²)</li><li><b>${M('a')}${xx}² + ${M('b')}${xx} + ${M('c')}</b>: ${XS} = −${fr(M('b'), '2' + M('a'))}, ${YS} durch Einsetzen</li><li><b>Wie viele Nullstellen?</b> Scheitel unterhalb der x-Achse und nach oben offen (oder oberhalb und nach unten offen): zwei. Scheitel auf der Achse: eine. Sonst keine.</li><li><b>Kleine Lösungsformel</b>: ${xx} = −${fr(M('p'), '2')} ± ${SQ('(' + fr(M('p'), '2') + ')² − ' + M('q'))}</li></ul></div>
+</section>
+<section class="lz2">
+  <div><h4>Welche Form wofür?</h4><ul><li>Höchster oder tiefster Wert gesucht → Scheitelform oder ${XS} = −${fr(M('b'), '2' + M('a'))}</li><li>Nullstellen gesucht → Nullstellenform, sonst Lösungsformel</li><li>Schnitt mit der y-Achse → ${M('c')} der allgemeinen Form</li><li>Graph skizzieren → Scheitel, ${M('a')} und (0 | ${M('c')})</li></ul></div>
+  <div><h4>Typische Fehler</h4><ul><li>(${xx} + 2)² hat den Scheitel bei −2, nicht bei 2.</li><li>Vor der kleinen Lösungsformel durch ${M('a')} dividieren.</li><li>Beim Wurzelziehen ± nicht vergessen.</li><li>Am Schluss: Passt die Lösung zur Sache?</li></ul></div>
+</section>`;
+        const pr = btn('<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 14h10v7H7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Lernzettel drucken oder als PDF speichern', () => {
+          const cl = lz.cloneNode(true), host = h('div', { id: 'lzprint' }, cl); document.body.append(host); document.body.classList.add('print-lz');
+          const done = () => { document.body.classList.remove('print-lz'); host.remove(); window.removeEventListener('afterprint', done); };
+          window.addEventListener('afterprint', done); try { window.print(); } catch (_) { toast('Drucken ist hier gesperrt. Auf der GitHub-Seite des Moduls klappt es.'); } setTimeout(done, 1500);
+        }, 'primary');
+        el.append(lz, h('div', { class: 'ansrow', style: 'margin:14px 0' }, pr));
+      }
+    }
+  ]
+});
+
+(() => {
+  const pb = ST.find(d => d.id === 'pb'), sf = ST.find(d => d.id === 'sform');
+  if (pb && sf) { const i = pb.steps.findIndex(q => q.oi === 10); if (i >= 0) { const st = pb.steps.splice(i, 1)[0]; st.oi = 3; st.t = 'Die Meise fliegt die Scheitelform'; st.why = `Jetzt die Probe aufs Exempel: ${M('a')} = −0,1 ist fest, du tippst nur den Scheitel ein, und die Meise fliegt genau diese Parabel.`; const b0 = st.build; st.build = (el, s) => { const tmp = h('div'); b0(tmp, s); [...tmp.children].filter(c => c.classList.contains('stage') || c.querySelector && c.querySelector('.fwst')).forEach(c => el.append(c)); if (!el.children.length) [...tmp.children].forEach(c => el.append(c)); }; sf.steps.push(st); } }
+})();
+
+
 /* ================= Kleine 3D-Engine: Canvas, Perspektive, Maler-Algorithmus ================= */
 const T3_ROT = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function t3view(s, o) {
@@ -5032,8 +5364,8 @@ function profitMini(s) {
 
 /* ================= Reihenfolge und Teile ================= */
 (() => {
-  const ORDER = ['strahl', 'normal', 'pa', 'pc', 'pb', 'detektiv', 'schleuder', 'frage', 'kurz', 'eckchen', 'klein', 'gross', 'praxis', 'wurf', 'brems', 'max', 'training', 'matura'];
-  const PT = { schleuder: 2, frage: 3, kurz: 3, eckchen: 3, klein: 3, gross: 3, praxis: 4, wurf: 4, brems: 4, max: 4, training: 5, matura: 5 };
+  const ORDER = ['strahl', 'normal', 'pa', 'pc', 'pb', 'sform', 'detektiv', 'schleuder', 'frage', 'kurz', 'eckchen', 'klein', 'gross', 'formen', 'praxis', 'wurf', 'brems', 'max', 'training', 'matura'];
+  const PT = { sform: 2, formen: 3, schleuder: 2, frage: 3, kurz: 3, eckchen: 3, klein: 3, gross: 3, praxis: 4, wurf: 4, brems: 4, max: 4, training: 5, matura: 5 };
   for (let i = ST.length - 1; i >= 0; i--) if (!ORDER.includes(ST[i].id)) ST.splice(i, 1);
   ST.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); ['praxis', 'max'].forEach(id => { const d = ST.find(q => q.id === id); if (d) d.d3 = true; }); ST.forEach((d, i) => { d.nr = i + 1; if (PT[d.id]) d.part = PT[d.id]; });
   const pt = n => PARTS.find(p => p.nr === n);
@@ -5041,8 +5373,16 @@ function profitMini(s) {
   Object.assign(pt(3), { title: 'Quadratische Gleichungen', sub: 'Wo hat die Parabel eine bestimmte Höhe? Vom Eckchen der Babylonier bis zu den beiden Lösungsformeln.' });
   Object.assign(pt(4), { title: 'Quadratik in der Praxis', sub: 'Springbrunnen, Würfe, Bremswege, Flächen und Preise. Immer wieder dieselben drei Fragen, und für jede gibt es ein Werkzeug.' });
   Object.assign(pt(5), { title: 'Üben und Matura', sub: 'Den kürzesten Lösungsweg erkennen und Aufgaben im Stil der Matura.' });
-  Object.assign(MODEMAP, { praxis: { L: [0, 1], S: [0, 1] } });
+  Object.assign(MODEMAP, { praxis: { L: [0, 1], S: [0, 1] }, pb: { L: [0, 2], S: [0, 2] }, sform: { L: [0, 2, 3], S: [0, 1, 2, 3] }, formen: { L: [0, 1, 3], S: [0, 1, 2, 3] } });
   Object.assign(KERN, {
+    'sform:0': { h: `Scheitelform: ${V('f')}(${V('x')}) = ${V('a')} · (${V('x')} − ${V('x')}<sub>S</sub>)² + ${V('y')}<sub>S</sub>`, s: `Aus ${V('x')}² entsteht sie in drei Handgriffen: nach rechts schieben, strecken, nach oben schieben. Der Scheitel S(${V('x')}<sub>S</sub> | ${V('y')}<sub>S</sub>) steht direkt in der Gleichung.` },
+    'sform:1': { h: 'In der Klammer steht das Gegenteil des Scheitels.', s: `(${V('x')} − 3) heißt ${V('x')}<sub>S</sub> = 3, (${V('x')} + 2) heißt ${V('x')}<sub>S</sub> = −2. Die Klammer wird dort null, wo der Scheitel liegt.`, v: true },
+    'sform:2': { h: `Hin: ausmultiplizieren. Zurück: ${V('x')}<sub>S</sub> = ${FR('−' + V('b'), '2' + V('a'))}, dann einsetzen.`, s: `${V('a')} bleibt in beiden Formen gleich.` },
+    'sform:3': KERN['pb:10'],
+    'formen:0': { h: 'Jede Form verrät auf einen Blick etwas anderes.', s: 'Allgemeine Form: (0 | c). Scheitelform: der Scheitel. Nullstellenform: die Nullstellen.' },
+    'formen:1': { h: 'Ausmultiplizieren geht immer.', s: `Für den Scheitel reicht ${V('x')}<sub>S</sub> = ${FR('−' + V('b'), '2' + V('a'))}, für die Nullstellen die Lösungsformel oder das Wurzelziehen aus der Scheitelform.` },
+    'formen:2': { h: 'Abkürzungen sparen Rechenzeit.', s: `Scheitel von ${V('x')}² + ${V('p')}${V('x')} + ${V('q')} liegt bei ${V('x')} = ${FR('−' + V('p'), '2')}. Nullstellen aus der Scheitelform durch Wurzelziehen.` },
+    'formen:3': { h: 'Ein Blatt für alles.', s: 'Formen, Wege, Abkürzungen, Fehlerfallen.' },
     'praxis:0': { h: 'Überall, wo etwas fliegt, bremst oder optimiert wird, steckt ein x².', s: 'Wurf, Strahl, Bremsweg, Fläche, Gewinn: jedes Mal eine quadratische Funktion.' },
     'praxis:1': { h: 'Stelle gegeben: einsetzen. Wert gegeben: Gleichung lösen. Höchster Wert: Scheitel.', s: 'Vor jeder Rechnung steht die Frage, was gegeben und was gesucht ist.', v: true }
   });
@@ -5052,6 +5392,8 @@ function profitMini(s) {
     'max:0': { h: 'Bei gleichem Zaun gewinnt das Quadrat.', s: '10 m mal 10 m ergibt 100 m². Mehr Fläche ist mit 40 m Zaun nicht möglich.', v: true },
     'schleuder:1': { h: `${V('c')} ist die Abwurfhöhe, ${V('b')} die Richtung, ${V('a')} die Wucht.`, s: `Wer fester schießt, bringt ${V('a')} näher an null, und die Bahn wird weiter.` }
   });
+  REGIE_L.sform = ['Die drei Handgriffe zuerst mit der Hand in der Luft zeigen lassen: nach rechts, flacher, nach unten.', 'Beim Minus in der Klammer die Tabelle stehen lassen: Wo wird die Klammer null?'];
+  REGIE_L.formen = ['Den Lernzettel am Ende ausdrucken oder als PDF verteilen.', 'Beim Diagramm die Klasse zuerst raten lassen, welcher Weg der kürzeste ist.'];
   REGIE_L.praxis = ['Zuerst die Klasse eigene Beispiele sammeln lassen, dann die Galerie zeigen.', 'Bei „Drei Fragen“ vor jedem Knopf fragen: Was ist gegeben, was ist gesucht? Erst dann aufdecken.'];
 })();
 

@@ -1617,6 +1617,24 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
 .bcard.gate .bopt{padding:8px 11px;font-size:.92rem}
 @media (max-width:700px){.bcard.gate .bopts{grid-template-columns:1fr}}
 
+/* ================= Parameter-Detektiv ================= */
+.ovp.dt{gap:8px}
+.ovp.dt>*{flex-shrink:0}
+.dtrule{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--dy) 9%,transparent);border:1px solid color-mix(in srgb,var(--dy) 28%,transparent);font:400 1rem/1.35 var(--serif)}
+.dtrule small{display:block;font:500 .74rem/1.35 var(--ui);color:var(--ink-3);margin-top:3px}
+.dtrule.sm{font-size:1rem;padding:7px 10px}
+.dtpick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dtpick button{min-height:40px;padding:4px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 .84rem var(--ui);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .2s,background .2s}
+.dtpick button i{font-family:var(--serif)}
+.dtpick button[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,var(--panel))}
+.dtpick button.ok::after{content:"✓";color:var(--rise);font-weight:800}
+.dtpick button.no::after{content:"?";color:var(--fall);font-weight:800}
+.dtpick button:focus-visible{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--left) 22%,transparent)}
+.dtcmp{margin:0;font:500 .8rem/1.4 var(--ui);color:var(--ink-2)}
+.dtres{font:400 1.12rem/1.4 var(--serif);padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--dx) 8%,transparent)}
+.ovp.dt .ovl{padding:5px 0}
+.dq .dqh{font:500 .76rem/1.3 var(--ui);color:var(--ink-3);margin-top:-3px}
+
 </style>
 </head>
 <body>
@@ -2459,8 +2477,6 @@ const KERN = {
   'pc:0': { h: `${V('c')} schiebt die Parabel hinauf oder hinunter.`, s: `Die Form bleibt gleich. Die Parabel schneidet die senkrechte Achse im ${G('punkt', `Punkt (0 | ${V('c')})`)}.` },
   'pb:0': { h: `${V('b')} schiebt den Scheitel schräg.`, s: 'Zur Seite und zugleich nach unten. Die Form bleibt die der Normalparabel.' },
   'pb:2': { h: `Symmetrieachse: ${V('x')} = ${FR('−' + V('b'), '2' + V('a'))}`, s: `Der ${G('bruch', 'Bruchstrich')} heißt „dividiert durch“. Setzt man diese Stelle in ${V('f')} ein, erhält man den ${G('scheitel', 'Scheitel')}.` },
-  'detektiv:1': { h: `Scheitel und ${V('a')} legen die Parabel fest.`, s: `Der rosa Griff setzt den ${G('scheitel', 'Scheitel')}, der gelbe die Weite.` },
-  'detektiv:2': { h: 'Drei Blicke genügen.', s: `Oben oder unten offen: ${V('a')}. Schnitt mit der senkrechten Achse: ${V('c')}. Lage des Scheitels: ${V('b')}.` },
   'schleuder:0': { h: 'Jeder Schuss fliegt auf einer Parabel.', s: `Ihre Gleichung lautet ${V('y')} = ${V('a')}${V('x')}² + ${V('b')}${V('x')} + ${V('c')}.` },
   'schleuder:1': { h: `${V('c')} ist die Abwurfhöhe, ${V('b')} die Richtung, ${V('a')} die Kraft.`, s: `Wer fester schießt, bringt ${V('a')} näher an null, und die Bahn wird weiter.` },
   'schleuder:6': { h: 'Treffen heißt: die passende Parabel einstellen.', s: 'Nach jedem Schuss steht ihre Gleichung da.' },
@@ -3481,71 +3497,6 @@ function bLab(s, withPredict, s2) {
   upd(); return h('div', {}, parts);
 }
 
-/* ================= 6 · Parameter-Detektiv ================= */
-station({
-  id: 'detektiv', part: 2, short: 'Parameter-Detektiv', title: 'Parameter-Detektiv',
-  hook: { q: 'Drei Blicke, drei Vorzeichen. Schaffst du es in zehn Sekunden?', t: 'Bei der Matura steht oft nur ein Graph da, und gefragt ist, ob a, b und c positiv, negativ oder null sind. Mit der richtigen Reihenfolge genügen drei Blicke: offen nach oben oder unten? Wo ist der Schnittpunkt mit der senkrechten Achse? Steht der Scheitel in der Mitte?' },
-  regie: ['Schritt 1 eignet sich als Aufwärmrunde zu Stundenbeginn, auch an späteren Tagen.'],
-  steps: [
-    {
-      t: 'Vorzeichen ablesen', kind: 'spiel', why: 'Jeder Graph ist neu ausgewürfelt. Entscheide zuerst a, dann c, zuletzt b: Das ist die Reihenfolge von leicht nach schwer.',
-      task: 'Schaffe fünf richtige Graphen in Folge.',
-      build(el, s) {
-        const pl = qplot({ x0: -5, x1: 5, y0: -7, y1: 7, H: 380, ax: { labels: false } }), cv = pl.path('curve', { stroke: 'var(--dx)', 'stroke-width': 4 }), mk = pl.dot('top', { fill: 'var(--dy)', r: 7 }), ax = pl.line('over', { stroke: 'var(--gold)', 'stroke-width': 2, 'stroke-dasharray': '6 6' });
-        let P = null, ans = {}; const st = streakBar(5), fb = h('div', { class: 'hint', hidden: true });
-        const sg = k => seg([['+', 'positiv'], ['0', 'null'], ['-', 'negativ']].filter(o => !(k === 'a' && o[0] === '0')), null, v => { ans[k] = v; }, k);
-        const S_ = { a: sg('a'), b: sg('b'), c: sg('c') };
-        const sign = v => Math.abs(v) < 1e-9 ? '0' : v > 0 ? '+' : '-';
-        const roll = () => {
-          const A = [-2, -1, -.5, .5, 1, 2][Math.floor(Math.random() * 6)]; let B, C, xs, ys, n = 0;
-          do { B = Math.random() < .25 ? 0 : [-3, -2, -1, 1, 2, 3][Math.floor(Math.random() * 6)]; C = [-3, -2, -1, 0, 1, 2, 3][Math.floor(Math.random() * 7)]; xs = -B / (2 * A); ys = C - B * B / (4 * A); n++; } while ((Math.abs(xs) > 3.5 || Math.abs(ys) > 5.5) && n < 50);
-          P = { A, B, C, xs, ys }; ans = {}; Object.values(S_).forEach(x => x.set(null)); cv.f(x => A * x * x + B * x + C); mk.at(0, C); ax.style.display = 'none'; fb.hidden = true; chkB.disabled = false;
-        };
-        const check = () => {
-          if (!ans.a || !ans.b || !ans.c) { toast('In jeder Zeile eine Antwort wählen.'); return; }
-          const okA = ans.a === sign(P.A), okB = ans.b === sign(P.B), okC = ans.c === sign(P.C), ok = okA && okB && okC; ax.to(P.xs, -7, P.xs, 7); ax.style.display = '';
-          fb.hidden = false; fb.innerHTML = `${ok ? '<b>Richtig.</b> ' : '<b>Nicht ganz.</b> '}` +
-            `<br>${okA ? '✓' : '✗'} Nach ${P.A > 0 ? 'oben' : 'unten'} offen, also a ${P.A > 0 ? '&gt;' : '&lt;'} 0.` +
-            `<br>${okC ? '✓' : '✗'} Schnitt mit der senkrechten Achse bei y = ${fmt(P.C, 0)}, also c ${P.C > 0 ? '&gt; 0' : P.C < 0 ? '&lt; 0' : '= 0'}.` +
-            `<br>${okB ? '✓' : '✗'} ${P.B === 0 ? 'Der Scheitel steht auf der senkrechten Achse, also b = 0.' : `Der Scheitel liegt ${P.xs < 0 ? 'links' : 'rechts'} der senkrechten Achse. ${P.xs < 0 ? 'Links heißt: a und b haben dasselbe Vorzeichen' : 'Rechts heißt: a und b haben verschiedene Vorzeichen'}, also b ${P.B > 0 ? '&gt;' : '&lt;'} 0.`}` +
-            `<br><small>Die Funktion war f(x) = ${qtTxt(P.A, P.B, P.C)}.</small>`;
-          chkB.disabled = true; if (ok) { if (st.hit()) s.done('<b>Fünf in Folge.</b> Detektivabzeichen verdient.'); } else st.miss();
-        };
-        const chkB = btn('Prüfen', check, 'primary');
-        el.append(st, h('div', { class: 'cols' }, stage(pl.svg), h('div', { class: 'side' }, h('div', { class: 'dq' }, h('b', { html: 'a ist …' }), S_.a), h('div', { class: 'dq' }, h('b', { html: 'c ist …' }), S_.c), h('div', { class: 'dq' }, h('b', { html: 'b ist …' }), S_.b), h('div', { class: 'ansrow' }, chkB, btn('Nächster Graph', roll)))), fb);
-        roll();
-      },
-      ext: [ext('tueftler', 'Warum „links“ gleiches Vorzeichen bedeutet', { html: `<p>Der Scheitel liegt bei ${xx} = −${M('b')}/(2${M('a')}). Dieser Bruch ist negativ, also der Scheitel links, wenn ${M('b')}/${M('a')} positiv ist. Das passiert genau dann, wenn ${M('a')} und ${M('b')} dasselbe Vorzeichen haben.</p><p>Merkhilfe aus manchen Klassen: „Links gleich, rechts verschieden.“</p>` })]
-    },
-    {
-      t: 'Baue die Parabel', kind: 'spiel', why: 'Forme deine Parabel direkt im Graphen: rosa Griff für den Scheitel, gelber Griff für die Weite. Unter dem Bild steht, welche Funktionsgleichung du gerade gebaut hast.',
-      task: 'Baue drei Zielparabeln exakt nach.',
-      build(el, s) {
-        const T = [[1, 1, -4], [-.5, 2, 3], [2, -1, -2], [-1, 0, 4]]; let r = 0, won = 0, a = 1, u = 0, v = 0, lock = false;
-        const pl = qplot({ x0: -6, x1: 6, y0: -7, y1: 7, H: 400 }), tg = pl.path('under', { stroke: 'var(--gold)', 'stroke-width': 7, opacity: .55 }), cv = pl.path('curve', { stroke: 'var(--dx)', 'stroke-width': 3.5 });
-        const G1 = grip(pl, 'var(--dy)', 'S'), G2 = grip(pl, 'var(--gold)'), rounds = h('div', { class: 'rounds' }), say = h('div', { class: 'say' }), eq = h('div', { class: 'term' });
-        const tf = t => x => t[0] * (x - t[1]) * (x - t[1]) + t[2];
-        const drawR = () => { rounds.innerHTML = ''; for (let i = 0; i < 3; i++) rounds.append(h('span', { class: 'rd' + (i < won ? ' won' : i === won ? ' now' : '') }, 'Ziel ' + (i + 1))); };
-        const upd = () => {
-          const b = -2 * a * u, c = a * u * u + v; cv.f(x => a * x * x + b * x + c); G1.at(u, v); G2.at(u + 1, v + a); eq.innerHTML = `${M('f')}(${xx}) = ${qt(a, b, c)}`; const t = T[r];
-          if (!lock && won < 3 && Math.abs(a - t[0]) < 1e-9 && Math.abs(u - t[1]) < 1e-9 && Math.abs(v - t[2]) < 1e-9) { lock = true; won++; drawR(); say.innerHTML = `<b>Genau getroffen.</b><small>Die Zielparabel war f(x) = ${qtTxt(t[0], -2 * t[0] * t[1], t[0] * t[1] * t[1] + t[2])}.</small>`; if (won >= 3) s.done(); else setTimeout(() => { r++; lock = false; tg.f(tf(T[r])); say.innerHTML = 'Neues Ziel.'; }, 1300); }
-        };
-        handles(pl, [{ at: () => [u, v], move: (x, y) => { u = snap(x, .5, -5, 5); v = snap(y, .5, -6.5, 6.5); upd(); } }, { at: () => [u + 1, v + a], move: (x, y) => { let k = snap(y - v, .25, -4, 4); if (Math.abs(k) < .2) k = a > 0 ? .25 : -.25; a = k; upd(); } }]);
-        tg.f(tf(T[0])); say.innerHTML = 'Lege deine Kurve genau auf die gelbe.<small>Tipp: Zuerst den Scheitel, dann die Weite. Der gelbe Griff muss eine Einheit rechts vom Scheitel auf der Zielkurve liegen.</small>';
-        el.append(stage(eq, pl.svg), rounds, h('div', { class: 'block' }, say)); drawR(); upd();
-      }
-    },
-    {
-      t: 'Der Spickzettel', kind: 'verstehe', why: 'Alles aus Teil 2 auf einer Seite. Diese Reihenfolge hilft bei jeder Prüfungsaufgabe.',
-      build(el) {
-        el.append(table(['Parameter', 'worauf man schaut', 'was man abliest'], [[M('a'), 'Öffnung und Weite', 'oben offen: a &gt; 0, unten offen: a &lt; 0. Enger als die Normalparabel: |a| &gt; 1'], [M('c'), 'Schnitt mit der senkrechten Achse', 'oberhalb: c &gt; 0, im Ursprung: c = 0, unterhalb: c &lt; 0'], [M('b'), 'Lage des Scheitels', 'auf der senkrechten Achse: b = 0. Links: a und b gleiches Vorzeichen, rechts: verschiedene']]),
-          prose('a und c liest man direkt ab, b nur indirekt über den Scheitel. Bei einer Prüfungsaufgabe lohnt es sich deshalb, zuerst die beiden leichten Entscheidungen zu treffen und b zuletzt.'),
-          anna('Kann man aus dem Graphen auch die genauen Zahlen ablesen, nicht nur die Vorzeichen? Ja, wenn man drei Punkte genau kennt. Das ist ein Thema für die 6. Klasse.'));
-      }
-    }
-  ]
-});
-
 /* ================= 7 · Die Schleuder ================= */
 station({
   id: 'schleuder', part: 2, short: 'Die Schleuder', title: 'Die Schleuder: Dosenwerfen mit Parabeln',
@@ -4187,10 +4138,6 @@ const EXPL = {
     1: ['Eine Parabel aus Scheiteln', '<p>Alle Scheitel liegen auf y = −x². Daraus folgt: Bei a = 1 und c = 0 liegt der Scheitel nie über null, egal welches b man wählt. Je größer |b|, desto tiefer.</p>'],
     2: ['Woher <span class="frac"><span>−<span class="m">b</span></span><span>2<span class="m">a</span></span></span> kommt', '<p>Bei f(x) = ax² + bx + c ist f(0) = c. Denselben Wert c nimmt die Parabel noch an einer zweiten Stelle an: ax² + bx = 0 hat die Lösungen 0 und −b/a. Weil die Parabel symmetrisch ist, liegt ihre Achse genau in der Mitte, bei <span class="frac"><span>−<span class="m">b</span></span><span>2<span class="m">a</span></span></span>.</p><p>Gerechnet wird in zwei Schritten: zuerst die Stelle x<sub>S</sub> = <span class="frac"><span>−<span class="m">b</span></span><span>2<span class="m">a</span></span></span>, dann die Höhe y<sub>S</sub> = f(x<sub>S</sub>) durch Einsetzen.</p>']
   },
-  detektiv: {
-    0: ['Drei Blicke in fester Reihenfolge', '<p>Erstens: Ist die Parabel oben oder unten offen? Das ist das Vorzeichen von a. Zweitens: Wo schneidet sie die senkrechte Achse? Das ist c. Drittens, am schwierigsten: Liegt der Scheitel links, rechts oder auf der senkrechten Achse? Auf der Achse heißt b = 0. Links heißt, a und b haben dasselbe Vorzeichen, rechts heißt, verschiedene.</p>'],
-    1: ['Scheitel und Weite legen alles fest', '<p>Eine Parabel ist durch ihren Scheitel und ihr a vollständig bestimmt. Der rosa Griff legt den Scheitel fest. Der gelbe sitzt eine Einheit rechts davon und liegt um genau a höher oder tiefer. Aus diesen drei Angaben berechnet das Programm b und c der Funktionsgleichung.</p>']
-  },
   schleuder: {
     0: ['Warum jeder Schuss eine Parabel ist', '<p>Der Knödel verlässt die Schleuder mit einer bestimmten Geschwindigkeit. Waagrecht behält er sie bei, senkrecht wird er von der Erde zuerst gebremst und dann nach unten beschleunigt. Rechnet man das durch, ist die Höhe y eine quadratische Funktion der Weite x: y = ax² + bx + c.</p><p>Der Ursprung liegt genau unter der Schleuder. Dann bekommt jede der drei Zahlen eine Bedeutung im Spiel. Der nächste Schritt zeigt alle drei zugleich.</p>'],
     1: ['Drei Zahlen, drei Handgriffe', '<p>Die Höhe der Schleuder steckt in c, der Winkel beim Abschuss in b, die Kraft in a. Wer die Schleuder hinaufschiebt, ändert nur c. Wer steiler zieht, ändert vor allem b. Wer fester zieht, macht den Knödel schneller, und a rückt näher an null.</p><p>Ganz unabhängig sind a und b allerdings nicht: Ein steilerer Zug bei gleicher Kraft macht den Knödel waagrecht langsamer, deshalb ändert sich a dabei mit.</p>'],
@@ -4243,7 +4190,6 @@ const MODEMAP = {
   pa: { L: [0, 10, 2], S: [0, 1, 10, 2] },
   pc: { L: [0, 10], S: [0, 10, 1] },
   pb: { L: [0, 2, 10], S: [0, 2, 10] },
-  detektiv: { L: [1, 2], S: [0, 1, 2] },
   schleuder: { L: [0, 1, 10], S: [0, 1, 10] },
   wurf: { L: [0], S: [0, 2] },
   brems: { L: [0, 1, 2], S: [0, 1, 2] },
@@ -4263,7 +4209,6 @@ const REGIE_L = {
   normal: ['„Punkte setzen“ eignet sich zum Vorrechnen an der Tafel: Wertetabelle zuerst, dann tippen lassen.'],
   pa: ['Am Griff (1 | a) zuerst nur das Vorzeichen besprechen, dann den Betrag.'],
   pb: ['Die Formel <span class="frac"><span>−<span class="m">b</span></span><span>2<span class="m">a</span></span></span> erst nach der Beobachtung am Graphen zeigen.'],
-  detektiv: ['Beim Nachbauen zuerst die Klasse ansagen lassen, wohin die beiden Griffe müssen, dann ziehen.'],
   schleuder: ['Am Beamer vorführen: ziehen, kurz halten, die Vorschau samt Gleichung besprechen, dann loslassen.', 'Die Tabelle unter dem Spiel sammelt die letzten Schüsse. Gut zum Vergleichen: Was ändert sich, was bleibt gleich?', 'Das freie Spiel am Ende eignet sich für die iPads.'],
   wurf: ['Den Schlagball werfen lassen, bevor gerechnet wird. Was ist im Modell 2,43, was 48,06?'],
   brems: ['Den Einstieg ehrlich abstimmen lassen, die meisten tippen auf 50 m.', 'Die Faustformel stammt aus der Fahrschule (ADAC): Reaktionsweg (v : 10) · 3, Bremsweg (v : 10)².'],
@@ -4293,10 +4238,6 @@ const LW = {
   },
   pb: {
     0: ol('Zieh den rosa Scheitel ganz nach links, dann ganz nach rechts. Der Regler b bewegt sich mit.', 'Liegt der Scheitel links, ist b positiv, liegt er rechts, ist b negativ. Bei a = 1 gilt x<sub>S</sub> = −b/2.', 'Achte auf die Höhe: Je weiter der Scheitel zur Seite wandert, desto tiefer liegt er.')
-  },
-  detektiv: {
-    0: ol('<b>a:</b> Nach oben offen heißt a positiv, nach unten offen a negativ.', '<b>c:</b> Lies den Schnittpunkt mit der senkrechten Achse ab (rosa Punkt). Oberhalb des Ursprungs ist c positiv, darunter negativ, im Ursprung null.', '<b>b:</b> Steht der Scheitel auf der senkrechten Achse, ist b = 0. Liegt er links, haben a und b dasselbe Vorzeichen, liegt er rechts, verschiedene.'),
-    1: ol('Lies den Scheitel der gelben Parabel ab und zieh den rosa Griff S genau darauf.', 'Geh vom Scheitel eine Einheit nach rechts. Um so viel, wie die gelbe Kurve dort höher (oder tiefer) liegt, so groß ist a.', 'Zieh den gelben Griff auf diese Höhe. Beispiel: Scheitel (1 | −4), eine Einheit rechts liegt die Kurve bei −3, also a = 1.')
   },
   schleuder: {
     0: ol('Zieh den Knödel nach hinten, also nach links und etwas nach unten.', 'Halte ihn fest und schau, ob die gestrichelte Bahn durch die Dosen geht. Mehr Zug heißt weiter, tiefer ziehen heißt steiler.', 'Lass los. Steht noch eine Dose, verändere Zug oder Winkel nur ein wenig.'),
@@ -5573,6 +5514,286 @@ station({
   const pb = ST.find(d => d.id === 'pb'), sf = ST.find(d => d.id === 'sform');
   if (pb && sf) { const i = pb.steps.findIndex(q => q.oi === 10); if (i >= 0) { const st = pb.steps.splice(i, 1)[0]; st.oi = 3; st.t = 'Die Meise fliegt die Scheitelform'; st.why = `Jetzt die Probe aufs Exempel: ${M('a')} = −0,1 ist fest, du tippst nur den Scheitel ein, und die Meise fliegt genau diese Parabel.`; const b0 = st.build; st.build = (el, s) => { const tmp = h('div'); b0(tmp, s); [...tmp.children].filter(c => c.classList.contains('stage') || c.querySelector && c.querySelector('.fwst')).forEach(c => el.append(c)); if (!el.children.length) [...tmp.children].forEach(c => el.append(c)); }; sf.steps.push(st); } }
 })();
+
+/* ================= Parameter-Detektiv: die Gleichung aus dem Bild (Teil 2, nach der Scheitelform) ================= */
+/* Lernziel: aus einem Graphen die Gleichung genau ablesen. Scheitel ablesen, a über einen Schritt
+   (allgemein: Höhenunterschied : Abstand²), Probe mit (0 | c). Zum Schluss die schnelle Vorzeichenprüfung. */
+const DTR = (p, q) => p + Math.floor(Math.random() * (q - p + 1));
+const DTP = v => v < 0 ? `(${fmt(v, 2)})` : fmt(v, 2);
+const dtInt = v => Math.abs(v - Math.round(v)) < 1e-9;
+const DTO = '#C27510';
+function dtLab(pl, g, x, y, txt, col, dx = 12, dy = -12, anc = 'start') { return S('text', { x: pl.X(x) + dx, y: pl.Y(y) + dy, 'text-anchor': anc, class: 'lb', style: `fill:${col}`, text: txt }, g); }
+/* Schritt vom Scheitel: waagrecht (gold), dann senkrecht bis zur Kurve (rosa) */
+function dtStep(pl, g, xs, ys, x1, y1, o = {}) {
+  const dx = x1 - xs, up = y1 >= ys;
+  parrow(pl, g, xs, ys, x1, ys, 'var(--gold)', o.hx || '', up ? 26 : -12);
+  parrow(pl, g, x1, ys, x1, y1, KC.a, '');
+  if (o.hy) dtLab(pl, g, x1, (ys + y1) / 2, o.hy, KC.a, dx >= 0 ? 12 : -12, 5, dx >= 0 ? 'start' : 'end');
+  if (o.dot !== false) S('circle', { cx: pl.X(x1), cy: pl.Y(y1), r: 7, fill: KC.a, stroke: 'var(--halo)', 'stroke-width': 2.5 }, g);
+}
+function dtRows(box, rows) { rows.forEach(r => box.append(h('div', { class: 'ovl cur', style: 'animation:none' }, h('div', { class: 'ce', html: r[0] }), r[1] ? h('div', { class: 'cw', html: r[1] }) : null))); }
+function dtInput(lab) { return h('input', { class: 'num sm', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': lab.replace(/<[^>]+>/g, '') }); }
+
+station({
+  id: 'detektiv', part: 2, short: 'Parameter-Detektiv', title: 'Parameter-Detektiv: die Gleichung aus dem Bild',
+  hook: { q: 'Auf dem Blatt ist nur eine Kurve. Wie kommt man an ihre Gleichung?', t: 'Bei Schularbeit und Matura steht oft nur ein Graph da. Den Scheitel liest man ab, damit fehlt für die Scheitelform nur noch a. Dafür reicht ein einziger Schritt: vom Scheitel eine Einheit zur Seite, und der Höhenunterschied ist a. Liegt dieser Punkt zwischen den Gitterlinien, nimmt man einen anderen, den man genau ablesen kann.' },
+  regie: ['Schritt 1 am Beamer: den rosa Punkt ziehen und die Klasse a ansagen lassen, bevor jemand ins Fenster schaut.', 'Der Fall in Schritt 3 eignet sich für Gruppen: Wer hat die Gleichung samt Probe zuerst?'],
+  steps: [
+    {
+      oi: 3, t: 'Ein Schritt vom Scheitel', kind: 'entdecke',
+      why: 'Zieh den Scheitel und den rosa Punkt. Der rosa Punkt sitzt immer genau eine Einheit rechts vom Scheitel auf der Parabel. Das Fenster zeigt, warum sein Höhenunterschied zum Scheitel genau a ist.',
+      task: 'Lies danach bei drei Parabeln a selbst ab.',
+      lw: ol('Such den Scheitel und lies seine Koordinaten ab.', 'Geh von dort genau eine Einheit nach rechts, bis du senkrecht unter oder über der Kurve stehst.', 'Zähl, um wie viel die Kurve dort höher oder tiefer liegt als der Scheitel. Diese Zahl ist a, mit Minus, wenn es nach unten geht.'),
+      build(el, s) {
+        let a = 2, xs = -3, ys = -5, mode = 'zeig', got = 0, miss = 0, stair = false;
+        const AS = [-2, -1, -.5, .5, 1, 2];
+        const pl = qplot({ x0: -8, x1: 12, y0: -8, y1: 8, W: 1000, H: 560, ax: { xt: 1, yt: 1 } });
+        const gh = pl.path('under', { stroke: 'var(--ink-3)', 'stroke-width': 2, 'stroke-dasharray': '6 6', opacity: .65 });
+        const cv = pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 4 }), g = S('g', {}, pl.g.top), gS = grip(pl, KC.s), gA = grip(pl, KC.a);
+        const body = h('div', { class: 'ovbody' }), nav = h('div', { class: 'ovnav' }), panel = h('div', { class: 'ovp dt' }, body, nav);
+        const f = x => a * (x - xs) ** 2 + ys;
+        const cmp = () => {
+          const r = Math.abs(a), w = Math.abs(r - 1) < 1e-9 ? 'genauso weit' : r > 1 ? `${fmt(r, 2)}-mal so steil, also enger` : 'flacher, also weiter';
+          return `${a < 0 ? 'Der Punkt liegt tiefer als der Scheitel, deshalb ist a negativ. ' : ''}Die gestrichelte Normalparabel ändert sich bei diesem Schritt um 1, diese um ${fmt(r, 2)}: ${w}.`;
+        };
+        function drawStair() {
+          [1, -1].forEach(sd => { for (let k = 1; k <= 3; k++) {
+            const x0 = xs + sd * (k - 1), x1 = xs + sd * k, y0 = f(x0), y1 = f(x1); if (y1 < pl.y0 || y1 > pl.y1) break;
+            S('line', { x1: pl.X(x0), x2: pl.X(x1), y1: pl.Y(y0), y2: pl.Y(y0), stroke: 'var(--gold)', 'stroke-width': 2.5, opacity: .8 }, g);
+            S('line', { x1: pl.X(x1), x2: pl.X(x1), y1: pl.Y(y0), y2: pl.Y(y1), stroke: KC.a, 'stroke-width': 2.5, opacity: .8 }, g);
+            if (sd > 0 && k > 1) dtLab(pl, g, x1, (y0 + y1) / 2, fmt((2 * k - 1) * a, 2), KC.a, 9, 5);
+          } });
+        }
+        function drawShow() {
+          cv.f(f); gh.f(x => Math.sign(a) * (x - xs) ** 2 + ys); gh.style.display = '';
+          gS.style.display = gA.style.display = ''; gS.at(xs, ys); gA.at(xs + 1, ys + a);
+          g.innerHTML = ''; if (stair) drawStair();
+          dtStep(pl, g, xs, ys, xs + 1, ys + a, { hx: '1', hy: 'a = ' + fmt(a, 2), dot: false });
+          dtLab(pl, g, xs, ys, `S(${fmt(xs, 0)} | ${fmt(ys, 0)})`, KC.s, -8, a > 0 ? 26 : -14, 'end');
+          body.innerHTML = ''; nav.innerHTML = '';
+          dtRows(body, [
+            [`${M('f')}(${xx}) = ${M('a')} · (${xx} − ${XS})² + ${YS}`, `Scheitelform, hier mit S(${fmt(xs, 0)} | ${fmt(ys, 0)})`],
+            [`${M('f')}(${XS} + 1) = ${M('a')} · <span class="hl">1²</span> + ${YS} = ${YS} + ${M('a')}`, 'eine Einheit rechts vom Scheitel: Die Klammer ist 1, und 1² = 1'],
+            [`${M('a')} = ${fmt(ys + a, 2)} − ${DTP(ys)} = <b class="ka">${fmt(a, 2)}</b>`, 'Höhe des rosa Punkts minus Höhe des Scheitels']]);
+          body.append(h('p', { class: 'dtcmp', html: stair ? `<b>Treppe:</b> Je eine Einheit zur Seite geht es um ${fmt(a, 2)}, ${fmt(3 * a, 2)}, ${fmt(5 * a, 2)} weiter, also ${fmt(a, 2)}-mal 1, 3, 5 wie bei der Normalparabel in Station 2. So zeichnet man jede Parabel ohne Wertetabelle.` : cmp() }));
+          body.append(h('div', { class: 'dtres', html: sfHtml(a, xs, ys) }));
+          nav.append(btn('Jetzt du: a ablesen', newTask, 'primary'));
+        }
+        function newTask() {
+          let na, nx, ny; do { na = AS[DTR(0, 5)]; nx = DTR(-6, 0); ny = na > 0 ? DTR(-6, 1) : DTR(-1, 6); } while (na === a && nx === xs);
+          const from = { a, xs, ys }; mode = 'auf'; miss = 0; stair = false; trB.innerHTML = 'Treppe zeigen'; g.innerHTML = ''; gS.style.display = gA.style.display = gh.style.display = 'none';
+          body.innerHTML = ''; nav.innerHTML = ''; trB.disabled = true;
+          tween(.8, u => { const q = ease(u); a = lerp(from.a, na, q); xs = lerp(from.xs, nx, q); ys = lerp(from.ys, ny, q); cv.f(f); }, () => { a = na; xs = nx; ys = ny; draw(); });
+        }
+        function reveal(won, fb) {
+          g.innerHTML = ''; dtStep(pl, g, xs, ys, xs + 1, ys + a, { hx: '1', hy: 'a = ' + fmt(a, 2) });
+          S('circle', { cx: pl.X(xs), cy: pl.Y(ys), r: 8, fill: KC.s, stroke: 'var(--halo)', 'stroke-width': 3 }, g);
+          fb.className = 'fb' + (won ? ' ok' : ''); fb.innerHTML = (won ? 'Richtig. ' : 'So geht es: ') + `Eine Einheit rechts vom Scheitel liegt die Kurve um ${fmt(Math.abs(a), 2)} ${a > 0 ? 'höher' : 'tiefer'}, also ${M('a')} = ${fmt(a, 2)}.`;
+          body.append(h('div', { class: 'dtres', html: sfHtml(a, xs, ys) }));
+          nav.innerHTML = '';
+          if (got >= 3) nav.append(btn('Zurück zum Ziehen', () => { mode = 'zeig'; draw(); }), btn('Noch eine', newTask, 'primary'));
+          else nav.append(h('span', { class: 'ovcnt' }, `${got} von 3`), btn('Nächste Parabel', newTask, 'primary'));
+        }
+        function drawTask() {
+          cv.f(f); body.innerHTML = ''; nav.innerHTML = ''; g.innerHTML = '';
+          const inp = dtInput('a'), fb = h('div', { class: 'fb' });
+          body.append(h('p', { class: 'ovq', html: `<b>Parabel ${got + 1} von 3.</b> Wie groß ist ${M('a')}?` }), h('p', { class: 'dtcmp', html: 'Such den Scheitel, geh eine Einheit nach rechts und schau, um wie viel die Kurve steigt oder fällt. Brüche wie 1/2 gehen auch.' }),
+            h('div', { class: 'ovin' }, h('label', {}, h('span', { html: M('a') + ' =' }), inp)), fb);
+          const check = () => {
+            const v = parseNum(inp.value); if (!isFinite(v)) { fb.className = 'fb no'; fb.textContent = 'Bitte eine Zahl eintippen.'; return; }
+            const ok = Math.abs(v - a) < .011; inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok);
+            if (ok) { got++; reveal(true, fb); if (got === 3) s.done('<b>Drei Parabeln.</b> Ein Schritt vom Scheitel zur Seite, und der Höhenunterschied ist a.'); return; }
+            miss++; fb.className = 'fb no';
+            fb.innerHTML = Math.abs(v + a) < .011 ? 'Fast: Achte auf die Richtung. Geht die Kurve vom Scheitel aus nach unten, ist a negativ.' : 'Noch nicht. Zähl die Kästchen senkrecht vom Scheitel-Niveau bis zur Kurve, genau eine Einheit rechts vom Scheitel.';
+            if (!nav.querySelector('.dtsol')) { const b = btn('Lösung zeigen', () => reveal(false, fb)); b.classList.add('dtsol'); nav.prepend(b); }
+          };
+          inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') check(); });
+          nav.append(btn('Prüfen', check, 'primary'));
+        }
+        function draw() { trB.disabled = mode !== 'zeig'; if (mode === 'zeig') drawShow(); else drawTask(); }
+        handles(pl, [
+          { at: () => [xs, ys], off: () => mode !== 'zeig', move: (x, y) => { xs = snap(x, 1, -6, 1); ys = snap(y, 1, Math.ceil(Math.max(-6, -7.5 - a)), Math.floor(Math.min(6, 7.5 - a))); draw(); } },
+          { at: () => [xs + 1, ys + a], off: () => mode !== 'zeig', move: (x, y) => { let k = snap(y - ys, .5, Math.max(-3, -7.5 - ys), Math.min(3, 7.5 - ys)); if (Math.abs(k) < .25) k = a > 0 ? .5 : -.5; a = k; draw(); } }]);
+        const trB = btn('Treppe zeigen', () => { if (mode !== 'zeig') return; stair = !stair; trB.innerHTML = stair ? 'Treppe ausblenden' : 'Treppe zeigen'; draw(); });
+        el.append(h('div', { class: 'stage ovstage' }, h('div', { class: 'ovwrap' }, pl.svg, panel), toolbar(trB, h('span', { class: 'ghint' }, 'Scheitel und rosa Punkt ziehen'))));
+        draw();
+        el.append(erk('Warum ein Schritt genügt', `<p>In der Scheitelform f(x) = a · (x − x<sub>S</sub>)² + y<sub>S</sub> wird die Klammer null, wenn man den Scheitel einsetzt. Eine Einheit weiter rechts ist die Klammer 1, und 1² = 1. Übrig bleibt f(x<sub>S</sub> + 1) = y<sub>S</sub> + a. Der Punkt liegt also genau um a höher als der Scheitel, bei negativem a entsprechend tiefer.</p><p>Bei der Normalparabel ist a = 1: Eine Einheit neben dem Scheitel geht es um 1 hinauf. Jede andere Parabel geht dort um a hinauf. Daher kommt die Vorstellung „a-mal so steil wie die Normalparabel“.</p>`));
+      },
+      ext: [ext('tueftler', 'Nach links geht es genauso', { html: '<p>Eine Einheit links vom Scheitel ist die Klammer −1, und (−1)² = 1. Der Punkt links liegt deshalb gleich hoch wie der rechts. Das ist die Symmetrie der Parabel, diesmal in der Rechnung.</p>' })]
+    },
+    {
+      oi: 4, t: 'Wenn ein Schritt nicht reicht', kind: 'verstehe',
+      why: 'Manchmal liegt der Punkt neben dem Scheitel zwischen zwei Gitterlinien. Ablesen wäre dann Raten. Nimm einen anderen Punkt der Parabel, den du genau ablesen kannst. Die Rechnung bleibt dieselbe.',
+      task: 'Finde in beiden Beispielen zwei Punkte, die zum selben a führen.',
+      build(el, s) {
+        const EX = [
+          { xs: 1, ys: -4, a: .25, P: { eins: [2, -3.75], gitter: [3, -3], c: [0, -3.75], null: [5, 0] } },
+          { xs: -2, ys: 5, a: -.75, P: { eins: [-1, 4.25], gitter: [2, -7], c: [0, 2], null: [-2 + Math.sqrt(20 / 3), 0] } }];
+        const KIND = [['eins', 'Ein Schritt', 'eine Einheit rechts vom Scheitel'], ['gitter', 'Gitterpunkt', 'Gitterpunkt der Kurve'], ['c', '(0 | <i>c</i>)', 'Schnitt mit der senkrechten Achse'], ['null', 'Nullstelle', 'Nullstelle']];
+        let e = 0, k = 'eins'; const found = [new Set(), new Set()], seen = [new Set(), new Set()];
+        const pl = qplot({ x0: -5, x1: 15, y0: -8, y1: 7, W: 1000, H: 560, ax: { xt: 1, yt: 1 } });
+        const cv = pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 4 }), g = S('g', {}, pl.g.top);
+        const pick = h('div', { class: 'dtpick' }), body = h('div', { class: 'ovbody' }), foot = h('span', { class: 'ghint' });
+        const panel = h('div', { class: 'ovp dt' }, h('div', { class: 'dtrule', html: `${M('a')} = Höhenunterschied : Abstand²<small>beides vom Scheitel aus gemessen</small>` }), pick, body);
+        const bs = KIND.map(([kk, t]) => { const b = h('button', { type: 'button', 'aria-pressed': 'false', html: t }); b.onclick = () => { k = kk; draw(); }; pick.append(b); return b; });
+        function draw() {
+          const E = EX[e], f = x => E.a * (x - E.xs) ** 2 + E.ys, [px, py] = E.P[k], ok = dtInt(px) && dtInt(py), name = KIND.find(q => q[0] === k)[2];
+          cv.f(f); g.innerHTML = ''; seen[e].add(k); if (ok) found[e].add(k);
+          S('circle', { cx: pl.X(E.xs), cy: pl.Y(E.ys), r: 8, fill: KC.s, stroke: 'var(--halo)', 'stroke-width': 3 }, g);
+          dtLab(pl, g, E.xs, E.ys, `S(${fmt(E.xs, 0)} | ${fmt(E.ys, 0)})`, KC.s, -8, E.a > 0 ? 26 : -14, 'end');
+          body.innerHTML = '';
+          if (ok) {
+            const dx = px - E.xs, dy = py - E.ys;
+            dtStep(pl, g, E.xs, E.ys, px, py, { hx: fmt(Math.abs(dx), 0), hy: `${fmt(Math.abs(dy), 2)} ${dy > 0 ? 'hinauf' : 'hinunter'}` });
+            dtLab(pl, g, px, py, `P(${fmt(px, 0)} | ${fmt(py, 0)})`, KC.a, py > E.ys ? 12 : 12, py > E.ys ? -12 : 24);
+            dtRows(body, [
+              [`S(${fmt(E.xs, 0)} | ${fmt(E.ys, 0)}), P(${fmt(px, 0)} | ${fmt(py, 0)})`, `${name}, genau ablesbar`],
+              [`Abstand: ${fmt(px, 0)} − ${DTP(E.xs)} = ${fmt(dx, 0)}<br>Höhenunterschied: ${fmt(py, 0)} − ${DTP(E.ys)} = ${fmt(dy, 0)}`, dx < 0 ? 'Nach links ist der Abstand negativ, quadriert wird er wieder positiv.' : ''],
+              [`${M('a')} = ${fmt(dy, 0)} : ${DTP(dx)}² = ${fmt(dy, 0)} : ${fmt(dx * dx, 0)} = <b class="ka">${fmt(E.a, 2)}</b>`, dy < 0 ? 'negativ, weil der Punkt tiefer liegt als der Scheitel' : ''],
+              [sfHtml(E.a, E.xs, E.ys), '']]);
+          } else {
+            S('circle', { cx: pl.X(px), cy: pl.Y(py), r: 11, fill: 'none', stroke: 'var(--fall)', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }, g);
+            dtLab(pl, g, px, py, '?', 'var(--fall)', 16, -10);
+            const txt = k === 'null' ? `Die Parabel schneidet die waagrechte Achse zwischen ${fmt(Math.floor(px), 0)} und ${fmt(Math.ceil(px), 0)}. Wo genau, sieht man nicht.`
+              : `Bei ${xx} = ${fmt(px, 0)} geht die Kurve zwischen ${fmt(Math.floor(py), 0)} und ${fmt(Math.ceil(py), 0)} durch. Das kann man nicht sicher ablesen.`;
+            dtRows(body, [[k === 'null' ? 'P(? | 0)' : `P(${fmt(px, 0)} | ?)`, txt + ' Also einen anderen Punkt nehmen: Brauchbar ist nur einer, der genau auf zwei Gitterlinien liegt.']]);
+          }
+          bs.forEach((b, i) => { const kk = KIND[i][0], [qx, qy] = E.P[kk], good = dtInt(qx) && dtInt(qy); b.setAttribute('aria-pressed', String(kk === k)); b.classList.toggle('ok', found[e].has(kk)); b.classList.toggle('no', seen[e].has(kk) && !good); });
+          foot.innerHTML = `Brauchbare Punkte in Beispiel ${e + 1}: ${found[e].size}` + (found[e].size >= 2 ? ', alle mit demselben a' : '');
+          if (found[0].size >= 2 && found[1].size >= 2) s.done('<b>Gleiches a von verschiedenen Punkten.</b> Es kommt nur darauf an, dass man den Punkt genau ablesen kann.');
+        }
+        const eSeg = seg([[0, 'Beispiel 1'], [1, 'Beispiel 2']], 0, v => { e = v; k = 'eins'; draw(); }, 'Beispiel');
+        el.append(h('div', { class: 'stage ovstage' }, h('div', { class: 'ovwrap' }, pl.svg, panel), toolbar(eSeg, foot)));
+        draw();
+        el.append(erk('Warum durch das Quadrat?', `<p>Aus der Scheitelform f(x) = a · (x − x<sub>S</sub>)² + y<sub>S</sub> wird, wenn man y<sub>S</sub> auf die andere Seite bringt: f(x) − y<sub>S</sub> = a · (x − x<sub>S</sub>)². Links steht der Höhenunterschied zum Scheitel, rechts a mal das Quadrat des waagrechten Abstands. Dividiert man durch dieses Quadrat, bleibt a.</p><p>Der Schritt um eine Einheit ist der Sonderfall mit Abstand 1. Bei zwei Einheiten Abstand ist der Höhenunterschied 4a, bei drei Einheiten 9a. Ob der Punkt links oder rechts liegt, ist egal, weil das Quadrat das Vorzeichen schluckt.</p>`));
+      },
+      ext: [ext('tueftler', 'Wenn auch der Scheitel zwischen den Gitterlinien liegt', { html: '<p>Zwei Punkte gleicher Höhe verraten die Symmetrieachse: Sie liegt genau in der Mitte zwischen ihnen. Für a selbst helfen die Punkte bei x = −1, 0 und 1. Es gilt f(1) = a + b + c und f(−1) = a − b + c. Zusammengezählt ergibt das 2a + 2c, also a = (f(1) + f(−1)) : 2 − c. Abgezogen ergibt es 2b, also b = (f(1) − f(−1)) : 2.</p><p>Beispiel: f(−1) = 4, f(0) = 1, f(1) = 2. Dann ist a = (2 + 4) : 2 − 1 = 2 und b = (2 − 4) : 2 = −1.</p>' })]
+    },
+    {
+      oi: 5, t: 'Der Fall: Gleichung gesucht', kind: 'spiel',
+      why: 'Nur der Graph ist bekannt. Lies den Scheitel ab, bestimme a und tippe die drei Zahlen ins Fenster. Danach prüft der Schnittpunkt mit der senkrechten Achse, ob deine Gleichung stimmt.',
+      task: 'Löse drei Fälle.',
+      lw: ol('Scheitel ablesen: x<sub>S</sub> und y<sub>S</sub>.', 'a bestimmen: vom Scheitel eine Einheit nach rechts und den Höhenunterschied ablesen. Liegt der Punkt zwischen den Gitterlinien, zwei Einheiten nach rechts gehen und den Höhenunterschied durch 2² = 4 dividieren.', 'Probe: f(0) = a · x<sub>S</sub>² + y<sub>S</sub> ausrechnen und mit dem Schnittpunkt auf der senkrechten Achse vergleichen.'),
+      build(el, s) {
+        const AS = [-2, -1, -.5, -.25, .25, .5, 1, 2];
+        let F = null, n = 0, solved = 0;
+        const pl = qplot({ x0: -7, x1: 13, y0: -8, y1: 8, W: 1000, H: 560, ax: { xt: 1, yt: 1 } });
+        const cv = pl.path('curve', { stroke: 'var(--ink)', 'stroke-width': 4 }), g = S('g', {}, pl.g.top), mk = marks(pl);
+        const body = h('div', { class: 'ovbody' }), nav = h('div', { class: 'ovnav' }), panel = h('div', { class: 'ovp dt' }, body, nav);
+        const stepN = a => [1, 2, 3].find(q => dtInt(a * q * q)) || 2;
+        function roll() {
+          let a, xs, ys, c, t = 0;
+          do { a = AS[DTR(0, 7)]; xs = DTR(-5, 1); ys = a > 0 ? DTR(-6, 2) : DTR(-2, 6); c = a * xs * xs + ys; t++; }
+          while ((xs === 0 || ys === 0 || Math.abs(a * xs * xs) < 1 || Math.abs(c) > 7 || (F && F.a === a && F.xs === xs && F.ys === ys)) && t < 400);
+          const prev = F; F = { a, xs, ys, b: -2 * a * xs, c }; n++; g.innerHTML = ''; mk.clear();
+          if (prev) tween(.8, u => { const q = ease(u), A = lerp(prev.a, a, q), X = lerp(prev.xs, xs, q), Y = lerp(prev.ys, ys, q); cv.f(x => A * (x - X) ** 2 + Y); });
+          else cv.f(x => a * (x - xs) ** 2 + ys);
+          ask();
+        }
+        function ask() {
+          body.innerHTML = ''; nav.innerHTML = ''; let miss = 0;
+          const L = [XS, YS, M('a')], ins = L.map(dtInput), fb = h('div', { class: 'fb' });
+          body.append(h('p', { class: 'ovq', html: `<b>Fall ${n}.</b> Wie lautet die Gleichung dieser Parabel?` }), h('div', { class: 'dtrule sm', html: `${M('f')}(${xx}) = ${M('a')} · (${xx} − ${XS})² + ${YS}` }),
+            h('div', { class: 'ovin' }, ins.map((inp, i) => h('label', {}, h('span', { html: L[i] + ' =' }), inp))), fb);
+          const check = () => {
+            const want = [F.xs, F.ys, F.a], v = ins.map(i => parseNum(i.value)); let ok = true;
+            ins.forEach((inp, i) => { const good = isFinite(v[i]) && Math.abs(v[i] - want[i]) < .011; inp.classList.toggle('ok', good); inp.classList.toggle('no', !good); if (!good) ok = false; });
+            if (ok) { solved++; solve(true, fb); return; }
+            miss++; fb.className = 'fb no';
+            fb.innerHTML = Math.abs(v[0] + F.xs) < .011 && F.xs !== 0 ? `Achtung beim Vorzeichen: ${XS} ist die Stelle des Scheitels. Erst in der Klammer steht das Gegenzeichen.`
+              : !(Math.abs(v[0] - F.xs) < .011 && Math.abs(v[1] - F.ys) < .011) ? 'Der Scheitel stimmt noch nicht. Er ist der tiefste oder höchste Punkt der Kurve.'
+              : Math.abs(v[2] + F.a) < .011 ? 'Fast: Geht die Kurve vom Scheitel aus nach unten, ist a negativ.' : 'Der Scheitel stimmt. Für a hilft der Tipp.';
+            if (!nav.querySelector('.dtsol')) { const b = btn('Lösung zeigen', () => solve(false, fb)); b.classList.add('dtsol'); nav.prepend(b); }
+          };
+          const tip = () => {
+            const N = stepN(F.a), sd = F.xs + N === 0 ? -1 : 1, w = sd > 0 ? 'rechts' : 'links'; g.innerHTML = ''; dtStep(pl, g, F.xs, F.ys, F.xs + sd * N, F.ys + F.a * N * N, { hx: String(N) });
+            fb.className = 'fb'; fb.innerHTML = N === 1 ? `Geh vom Scheitel eine Einheit nach ${w}. Um wie viel steigt oder fällt die Kurve dort?` : `Eine Einheit neben dem Scheitel liegt die Kurve zwischen den Gitterlinien. Geh deshalb ${N} Einheiten nach ${w}, lies den Höhenunterschied ab und dividiere durch ${N}² = ${N * N}.`;
+          };
+          ins.forEach(i => i.addEventListener('keydown', ev => { if (ev.key === 'Enter') check(); }));
+          nav.append(btn('Tipp', tip), btn('Prüfen', check, 'primary'));
+        }
+        function solve(won, fb) {
+          const { a, xs, ys, b, c } = F, N = stepN(a), dy = a * N * N, sd = xs + N === 0 ? -1 : 1, w = sd > 0 ? 'rechts' : 'links';
+          g.innerHTML = ''; dtStep(pl, g, xs, ys, xs + sd * N, ys + dy, { hx: String(N), hy: `${fmt(Math.abs(dy), 2)} ${dy > 0 ? 'hinauf' : 'hinunter'}` });
+          S('circle', { cx: pl.X(xs), cy: pl.Y(ys), r: 8, fill: KC.s, stroke: 'var(--halo)', 'stroke-width': 3 }, g);
+          dtLab(pl, g, xs, ys, `S(${fmt(xs, 0)} | ${fmt(ys, 0)})`, KC.s, -8, a > 0 ? 26 : -14, 'end');
+          mk.clear(); mk.pt(0, c, KC.c, `(0 | ${fmt(c, 2)})`, -16, 'start');
+          body.innerHTML = '';
+          body.append(h('p', { class: 'ovq', html: won ? `<b>Fall ${n} gelöst.</b>` : `<b>Fall ${n}:</b> So wäre es gegangen.` }));
+          dtRows(body, [
+            [`${M('a')} = ${fmt(dy, 2)} : ${N}² = ${fmt(a, 2)}`, (N === 1 ? `eine Einheit ${w}` : `${N} Einheiten ${w}`) + ' vom Scheitel' + (N > 1 ? `, Höhenunterschied durch ${N}²` : '') + (sd < 0 ? '. Nach links geht es genauso, weil (−1)² = 1.' : '')],
+            [sfHtml(a, xs, ys), `Scheitelform mit S(${fmt(xs, 0)} | ${fmt(ys, 0)})`],
+            [`${M('f')}(0) = ${fmt(a, 2)} · ${DTP(-xs)}²${ys ? ` ${ys < 0 ? '−' : '+'} ${fmt(Math.abs(ys), 0)}` : ''} = ${fmt(c, 2)}`, `Probe: Der Graph schneidet die senkrechte Achse bei ${fmt(c, 2)}. Es passt.`],
+            [gfHtml(a, b, c), 'allgemeine Form, ausmultipliziert wie in Station 6']]);
+          nav.innerHTML = '';
+          nav.append(h('span', { class: 'ovcnt' }, `gelöst: ${Math.min(solved, 3)} von 3`), btn(solved >= 3 ? 'Noch ein Fall' : 'Nächster Fall', roll, 'primary'));
+          if (won && solved === 3) s.done('<b>Drei Fälle gelöst.</b> Scheitel ablesen, a über einen Schritt, Probe mit (0 | c).');
+        }
+        el.append(h('div', { class: 'stage ovstage' }, h('div', { class: 'ovwrap' }, pl.svg, panel), toolbar(h('span', { class: 'ghint' }, 'Kästchen zählen: Eine Gitterlinie ist eine Einheit.'))));
+        roll();
+        el.append(erk('Wie eine Detektivin vorgeht', '<p>Zuerst die sicheren Spuren: Der Scheitel steht direkt im Bild. Dann a, über einen Schritt oder einen anderen gut ablesbaren Punkt. Damit ist die Scheitelform fertig.</p><p>Zum Schluss die Probe mit einem Punkt, den man noch nicht verwendet hat, am besten (0 | c). Setzt man x = 0 in die gefundene Gleichung ein, muss genau der Wert herauskommen, bei dem der Graph die senkrechte Achse schneidet. Passt er nicht, steckt der Fehler meist im Vorzeichen von x<sub>S</sub> oder von a.</p>'));
+      }
+    },
+    {
+      oi: 0, t: 'Nur die Vorzeichen', kind: 'spiel',
+      why: 'Manche Prüfungsaufgaben fragen nur, ob a, b und c positiv, negativ oder null sind. Dafür genügen drei Blicke in fester Reihenfolge: Ist die Kurve oben oder unten offen? Wo schneidet sie die senkrechte Achse? Steigt oder fällt sie genau dort?',
+      task: 'Schaffe fünf richtige Graphen in Folge.',
+      lw: ol('<b>a:</b> Nach oben offen heißt a positiv, nach unten offen a negativ.', '<b>c:</b> Lies den Schnittpunkt mit der senkrechten Achse ab (rosa Punkt). Oberhalb des Ursprungs ist c positiv, darunter negativ, im Ursprung null.', '<b>b:</b> Schau, ob die Kurve an genau dieser Stelle steigt oder fällt, von links nach rechts gelesen. Steigt sie, ist b positiv, fällt sie, ist b negativ. Läuft sie dort waagrecht, liegt der Scheitel auf der Achse und b = 0.'),
+      build(el, s) {
+        const pl = qplot({ x0: -5, x1: 5, y0: -7, y1: 7, H: 380, ax: { labels: false } }), cv = pl.path('curve', { stroke: 'var(--dx)', 'stroke-width': 4 }), mk = pl.dot('top', { fill: 'var(--dy)', r: 7 });
+        const tn = pl.line('over', { stroke: DTO, 'stroke-width': 3.5, 'stroke-linecap': 'round' });
+        let P = null, ans = {}; const st = streakBar(5), fb = h('div', { class: 'hint', hidden: true });
+        const sg = k => seg([['+', 'positiv'], ['0', 'null'], ['-', 'negativ']].filter(o => !(k === 'a' && o[0] === '0')), null, v => { ans[k] = v; }, k);
+        const S_ = { a: sg('a'), b: sg('b'), c: sg('c') };
+        const sign = v => Math.abs(v) < 1e-9 ? '0' : v > 0 ? '+' : '-';
+        const roll = () => {
+          const A = [-2, -1, -.5, .5, 1, 2][Math.floor(Math.random() * 6)]; let B, C, xs, ys, n = 0;
+          do { B = Math.random() < .25 ? 0 : [-3, -2, -1, 1, 2, 3][Math.floor(Math.random() * 6)]; C = [-3, -2, -1, 0, 1, 2, 3][Math.floor(Math.random() * 7)]; xs = -B / (2 * A); ys = C - B * B / (4 * A); n++; } while ((Math.abs(xs) > 3.5 || Math.abs(ys) > 5.5) && n < 50);
+          P = { A, B, C, xs, ys }; ans = {}; Object.values(S_).forEach(x => x.set(null)); cv.f(x => A * x * x + B * x + C); mk.at(0, C); tn.style.display = 'none'; fb.hidden = true; chkB.disabled = false;
+        };
+        const check = () => {
+          if (!ans.a || !ans.b || !ans.c) { toast('In jeder Zeile eine Antwort wählen.'); return; }
+          const okA = ans.a === sign(P.A), okB = ans.b === sign(P.B), okC = ans.c === sign(P.C), ok = okA && okB && okC;
+          const d = 1.3 / Math.sqrt(1 + P.B * P.B / 4); tn.to(-d, P.C - P.B * d, d, P.C + P.B * d); tn.style.display = '';
+          fb.hidden = false; fb.innerHTML = `${ok ? '<b>Richtig.</b> ' : '<b>Nicht ganz.</b> '}` +
+            `<br>${okA ? '✓' : '✗'} Nach ${P.A > 0 ? 'oben' : 'unten'} offen, also a ${P.A > 0 ? '&gt;' : '&lt;'} 0.` +
+            `<br>${okC ? '✓' : '✗'} Schnitt mit der senkrechten Achse bei y = ${fmt(P.C, 0)}, also c ${P.C > 0 ? '&gt; 0' : P.C < 0 ? '&lt; 0' : '= 0'}.` +
+            `<br>${okB ? '✓' : '✗'} ${P.B === 0 ? 'Dort läuft die Kurve waagrecht, der Scheitel liegt auf der Achse, also b = 0.' : `Dort ${P.B > 0 ? 'steigt' : 'fällt'} die Kurve (orange Linie), also b ${P.B > 0 ? '&gt;' : '&lt;'} 0.`}` +
+            `<br><small>Die Funktion war f(x) = ${qtTxt(P.A, P.B, P.C)}.</small>`;
+          chkB.disabled = true; if (ok) { if (st.hit()) s.done('<b>Fünf in Folge.</b> Drei Blicke, drei Vorzeichen.'); } else st.miss();
+        };
+        const chkB = btn('Prüfen', check, 'primary');
+        const dq = (k, t, hint) => h('div', { class: 'dq' }, h('b', { html: t }), h('small', { class: 'dqh', html: hint }), S_[k]);
+        el.append(st, h('div', { class: 'cols' }, stage(pl.svg), h('div', { class: 'side' }, dq('a', 'a ist …', 'oben oder unten offen?'), dq('c', 'c ist …', 'Wo schneidet die Kurve die senkrechte Achse?'), dq('b', 'b ist …', 'Steigt oder fällt sie genau dort? Von links nach rechts lesen.'), h('div', { class: 'ansrow' }, chkB, btn('Nächster Graph', roll)))), fb);
+        roll();
+        el.append(erk('Drei Blicke in fester Reihenfolge', '<p>Erstens: Ist die Parabel oben oder unten offen? Das ist das Vorzeichen von a. Zweitens: Wo schneidet sie die senkrechte Achse? Das ist c. Drittens: Steigt die Kurve genau an dieser Stelle, ist b positiv. Fällt sie, ist b negativ. Läuft sie dort waagrecht, liegt der Scheitel auf der Achse, und b = 0.</p>'));
+      },
+      ext: [ext('tueftler', 'Warum b die Richtung an der senkrechten Achse ist', { html: '<p>Nahe bei x = 0 ist x² winzig: Bei x = 0,1 ist x² nur 0,01, bei x = 0,01 nur 0,0001. Ganz nahe an der senkrechten Achse fällt das Glied ax² deshalb kaum ins Gewicht, und die Parabel verhält sich fast wie die Gerade y = bx + c. Deren Steigung ist b.</p><p>Genau begründen lässt sich das mit der Differentialrechnung in der 7. Klasse. In der Schleuder ist es dieselbe Idee: b ist die Richtung beim Abschuss.</p>' }),
+        ext('tueftler', 'Die zweite Regel: links gleich, rechts verschieden', { html: `<p>Der Scheitel liegt bei x = −b : (2a). Dieser Bruch ist negativ, der Scheitel also links, wenn b : a positiv ist. Das passiert genau dann, wenn a und b dasselbe Vorzeichen haben.</p><p>Merkhilfe aus manchen Klassen: „Links gleich, rechts verschieden.“ Beide Regeln führen zum selben Ergebnis. Die Steigungsregel kommt ohne Rechnen aus.</p>` })]
+    },
+    {
+      oi: 2, t: 'Der Spickzettel', kind: 'verstehe', why: 'Alles zum Ablesen auf einer Seite, in der Reihenfolge, in der man vorgeht.',
+      build(el) {
+        el.append(table(['', 'worauf man schaut', 'was man abliest'], [
+          ['S', 'Scheitel: tiefster oder höchster Punkt', 'beide Koordinaten direkt am Gitter'],
+          [M('a'), 'vom Scheitel einen Schritt nach rechts', `Der Höhenunterschied ist ${M('a')}. Liegt der Punkt zwischen den Gitterlinien: ${M('a')} = Höhenunterschied : Abstand², gemessen zu einem Punkt, den man genau ablesen kann.`],
+          [M('c'), 'Schnitt mit der senkrechten Achse', `${M('c')} = ${M('f')}(0). Eignet sich gut als Probe.`],
+          [M('b'), 'Richtung der Kurve an der senkrechten Achse', `steigt: ${M('b')} &gt; 0, fällt: ${M('b')} &lt; 0, waagrecht: ${M('b')} = 0. Genau: ${M('b')} = −2 · ${M('a')} · x<sub>S</sub>`]]),
+          prose('Mit Scheitel und a steht die Scheitelform da. Die allgemeine Form bekommt man durch Ausmultiplizieren, und der Schnittpunkt (0 | c) bestätigt das Ergebnis.'),
+          anna('Muss der Schritt immer nach rechts gehen? Nein. Eine Einheit nach links führt zum selben Höhenunterschied, weil (−1)² = 1 ist. Man nimmt die Seite, auf der man besser ablesen kann.'));
+      }
+    }
+  ]
+});
+/* Lehrer- und Schülermodul, Kernbotschaften, Regie */
+MODEMAP.detektiv = { L: [3, 4, 5, 0], S: [3, 4, 5, 0, 2] };
+REGIE_L.detektiv = ['Schritt 1 am Beamer: den rosa Punkt ziehen und die Klasse a ansagen lassen, bevor jemand ins Fenster schaut.', 'Der Fall in Schritt 3 eignet sich für Gruppen: Wer hat die Gleichung samt Probe zuerst?'];
+Object.assign(KERN, {
+  'detektiv:3': { h: `Ein Schritt vom Scheitel zur Seite: Der Höhenunterschied ist ${V('a')}.`, s: `Denn ${V('f')}(${V('x')}<sub>S</sub> + 1) = ${V('a')} · 1² + ${V('y')}<sub>S</sub>. Die Normalparabel steigt dort um 1, diese Parabel um ${V('a')}.` },
+  'detektiv:4': { h: `${V('a')} = Höhenunterschied : Abstand²`, s: `Gemessen vom ${G('scheitel', 'Scheitel')} aus, zu einem Punkt, den man genau ablesen kann: Gitterpunkt, (0 | ${V('c')}) oder Nullstelle.` },
+  'detektiv:5': { h: 'Scheitel, dann a, dann die Probe.', s: `Mit S und ${V('a')} steht die Scheitelform da. Der Schnittpunkt (0 | ${V('c')}) mit der senkrechten Achse prüft das Ergebnis.` },
+  'detektiv:0': { h: 'Für die Vorzeichen genügen drei Blicke.', s: `Oben oder unten offen: ${V('a')}. Schnitt mit der senkrechten Achse: ${V('c')}. Steigt oder fällt die Kurve genau dort: ${V('b')}.` }
+});
 
 
 /* ================= Die Diskriminante (Ende von Teil 3) ================= */
